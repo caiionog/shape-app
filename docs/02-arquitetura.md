@@ -11,7 +11,7 @@
 | Animação | Motion (`motion/react`) | Transições de tela, indicadores com `layoutId`, sheets com mola. |
 | Dados locais | Dexie 4 (IndexedDB) + `dexie-react-hooks` | Offline; `useLiveQuery` re-renderiza quando o banco muda. |
 | Gráficos | Recharts 3 | Peso, fadiga, calorias. Carregado sob demanda (lazy) na aba Evolução. |
-| 3D | WebGL2 puro (shader próprio, sem biblioteca) | Corpo 3D por raymarching de SDF; ~11 kB comprimidos. Ver [06](06-corpo-e-metas.md). |
+| 3D | WebGL2 puro (shader próprio, sem biblioteca) | Corpo 3D por raymarching de SDF, shader gerado da lista de grupos de `anatomia.ts`; ~8,5 kB comprimidos. Ver [06](06-corpo-e-metas.md). |
 | PWA | vite-plugin-pwa (Workbox) | Manifesto, ícones, service worker com cache de todos os assets. |
 | Ícones | lucide-react | Traço fino, consistente. |
 | Fonte | Inter Variable (`@fontsource-variable/inter`) | Embutida, funciona offline. |
@@ -40,7 +40,7 @@ app/
     │   ├── hooks.ts      consultas reativas e metas do dia
     │   ├── science.ts    TMB, GET, metas, tendência de peso, volume, fadiga
     │   ├── corpo.ts      % gordura, estado corporal, meta, recomendação de objetivo
-    │   ├── anatomia.ts   medidas do corpo 3D a partir de gordura, músculo e sexo
+    │   ├── anatomia.ts   músculos e medidas do corpo 3D (gordura, músculo, sexo) e geração do GLSL dos grupos
     │   ├── shaderCorpo.ts shader WebGL2 do corpo (raymarching de SDF)
     │   ├── motor3d.ts    contexto WebGL compartilhado e estado do giro
     │   ├── periodizacao.ts mesociclos, RIR, volume, deload, DUP

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { Hand, Pause, RotateCw } from 'lucide-react'
 import { anatomia } from '../lib/anatomia'
 import { Giro, VISTAS, corLinear, obterMotor, suporta3D, type Cena, type Visualizador } from '../lib/motor3d'
@@ -19,8 +19,8 @@ export function useGiro(auto = true) {
  * Corpo 3D paramétrico. Gira arrastando (mouse ou dedo), com as setas do teclado,
  * pelos botões Frente/Lado/Costas ou sozinho. Sem WebGL2, mostra o personagem em 2D.
  */
-export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', giro, className, rotulo }: {
-  sexo: Sexo; gordura: number; musculo: number; alturaCm?: number; tom?: 'lime' | 'cyan'; giro: Giro; className?: string; rotulo?: string
+export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', giro, className, rotulo, estilo }: {
+  sexo: Sexo; gordura: number; musculo: number; alturaCm?: number; tom?: 'lime' | 'cyan'; giro: Giro; className?: string; rotulo?: string; estilo?: CSSProperties
 }) {
   const caixa = useRef<HTMLDivElement>(null)
   const tela = useRef<HTMLCanvasElement>(null)
@@ -109,7 +109,7 @@ export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', 
 
   if (modo === '2d') {
     return (
-      <div className={cn('flex items-center justify-center', className)}>
+      <div className={cn('flex items-center justify-center', className)} style={estilo}>
         <Personagem sexo={sexo} gordura={gordura} musculo={musculo} alturaCm={alturaCm} tom={tom} className="h-full w-auto" />
       </div>
     )
@@ -118,6 +118,7 @@ export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', 
   return (
     <div
       ref={caixa}
+      style={estilo}
       role="img"
       tabIndex={0}
       aria-label={`${rotulo ?? 'Personagem'} em 3D. Arraste ou use as setas para girar.`}

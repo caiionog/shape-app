@@ -38,7 +38,11 @@ O personagem é um **corpo 3D paramétrico** que gira. Dois controles de 0 a 1 d
 - **gordura** = `(%gordura − ajuste_sexo − 6) / 28`: alarga cintura, quadril, coxas e braços, cria barriga e flancos, engrossa pescoço e queixo e apaga os gomos do abdômen;
 - **músculo** = `(FFMI − 17) / 8` (H) ou `(FFMI − 14) / 8` (M), ou derivado do IMC: alarga ombros, dorsais (V), peitoral, deltoides, trapézio, braços, quadríceps e panturrilhas.
 
-O sexo muda as proporções: ombros mais estreitos, cintura mais fina, quadril mais largo, **seios e glúteos grandes** (continuam grandes no corpo atlético, como pedido), top esportivo e rabo de cavalo. A altura escala o corpo (0,94–1,06). O corpo atual tem luz de contorno verde e o da meta, ciano.
+O sexo muda as proporções. Na mulher: ombros e trapézio menores, deltoides mais delicados, cintura mais fina, pelve mais larga com o ponto mais largo mais baixo (curva longa da cintura ao quadril), **seios em gota e glúteos grandes e redondos** (continuam grandes no corpo atlético, como pedido), coxas mais cheias por fora, joelhos mais juntos, rosto menor com queixo e mandíbula mais finos, top esportivo e rabo de cavalo. No homem, a musculatura aparece por grupos (lista abaixo) e some aos poucos com a gordura. A altura escala o corpo (0,94–1,06). O corpo atual tem luz de contorno verde e o da meta, ciano.
+
+**Músculos modelados (v0.4):** peitoral com inserção no ombro, deltoide em três cabeças (anterior, lateral, posterior), trapézio, esternocleidomastoideo, serrátil anterior, abdômen em três fileiras de gomos com linha alba, oblíquos, linhas do "V" (ligamento inguinal), dorsais, escápula, eretores da coluna, glúteo máximo e médio, bíceps, braquial, tríceps (cabeças longa e lateral), braquiorradial e flexores do antebraço, mão com quatro dedos e polegar, quadríceps (vasto lateral, reto femoral e vasto medial em gota), adutores, posteriores da coxa, patela, tibial anterior, gastrocnêmio em duas cabeças, calcanhar e dedos do pé. A definição (`def`) cresce com o músculo, cai com a gordura e é mais suave na mulher.
+
+**Rosto:** estilo manequim esculpido (testa, órbitas rasas, maçãs, nariz, lábios discretos, queixo, orelhas), sem globo ocular. Olhos detalhados viravam uma máscara no tamanho em que o corpo aparece no app.
 
 ### Como girar
 
@@ -51,12 +55,16 @@ O sexo muda as proporções: ombros mais estreitos, cintura mais fina, quadril m
 
 ### Como é feito
 
-- **Sem biblioteca 3D.** O corpo é um campo de distância (SDF) desenhado por *raymarching* num shader WebGL2 (`src/lib/shaderCorpo.ts`). Isso deixa a pele contínua e orgânica e custa ~29 kB no pacote (11 kB comprimidos), contra ~150 kB comprimidos do three.js.
-- `src/lib/anatomia.ts` monta o corpo com 22 elipsoides e 8 cones arredondados num esqueleto de 1,75 m (cabeça, tronco, peitoral ou seios, dorsais, deltoides, glúteos, braços, mãos, coxas, panturrilhas, pés). As partes se fundem com união suave (`smin`). Gomos do abdômen, sulco da coluna e umbigo são deslocamentos pequenos na superfície. Tudo que depende de gordura, músculo e sexo é calculado uma vez em TypeScript e vai para o shader como *uniforms*.
+- **Sem biblioteca 3D.** O corpo é um campo de distância (SDF) desenhado por *raymarching* num shader WebGL2 (`src/lib/shaderCorpo.ts`). Isso deixa a pele contínua e orgânica e custa ~29 kB no pacote (11 kB comprimidos), contra ~150 kB comprimidos do three.js. O motor com a anatomia e o shader ocupa ~22 kB (8,5 kB comprimidos).
+- `src/lib/anatomia.ts` monta o corpo com **52 elipsoides e 17 cones arredondados** num esqueleto de 1,75 m, organizados em **10 grupos** (tronco superior, tronco inferior, cabeça, cabelo, braço, antebraço, mão, coxa, perna, pé). Dentro do grupo as partes se fundem com união suave (`smin`); depois os grupos se fundem entre si, com suavidade que cresce com a gordura. Gomos do abdômen, serrátil, linhas do "V", sulco da coluna, eretores e umbigo são deslocamentos pequenos na superfície (`relevo` no shader).
+- **O código GLSL dos grupos é gerado** a partir da lista `GRUPOS` em `anatomia.ts` (`glslGrupos` e `glslFuncoes`). Para criar um músculo: some o nome em `NOMES_E` ou `NOMES_C`, ponha no grupo e defina a medida em `anatomia()`. Não há índice para manter igual à mão.
+- Os parâmetros (centro, raios, rotação e suavidade de cada primitiva, mais a cápsula de cada grupo) vão para o shader num **bloco de uniforms** (UBO, `std140`), calculado uma vez em TypeScript para cada combinação de sexo, gordura e músculo. O bloco evita o limite de vetores de uniform comuns em celulares.
+- **Espelho suave:** as partes pares são descritas só do lado esquerdo e o shader espelha com `sqrt(x² + ε²)` no lugar de `|x|`, o que tira o vinco no meio do rosto, do peito e do top.
+- **Volumes envolventes:** cada grupo tem uma cápsula; longe dela o shader devolve a distância até a cápsula, sem calcular as partes. Na faixa final da margem o valor passa aos poucos para a distância da cápsula, para o campo não saltar (um salto ali aparecia como pontos claros nas junções, como coxa e quadril em corpos com mais gordura). A margem cresce com a suavidade da união.
 - Luz de estúdio: luz principal com sombra suave, preenchimento azulado, contorno na cor de destaque, oclusão de ambiente, mapeamento de tons ACES e antisserrilhado pela distância mínima ao raio. A sombra no chão é calculada pelo próprio corpo.
 - **Desempenho:** um único contexto WebGL fora da tela (`src/lib/motor3d.ts`) desenha todos os corpos e cada visualizador copia a imagem para seu canvas, então o shader compila uma vez só. O corpo só é redesenhado quando gira ou muda; para fora da tela (IntersectionObserver) ou com a aba oculta. Volumes envolventes por grupo (cabeça, tronco, braço, perna) evitam calcular partes longe do raio. Se o aparelho não acompanha, a resolução cai enquanto o corpo gira e volta ao parar.
 - **Sem WebGL2**, ou se o contexto for perdido, o app mostra o personagem 2D em SVG (`src/components/Personagem.tsx`).
-- Para ver todas as variações lado a lado: `npm run dev` e abra `http://localhost:5173/dev/galeria.html` (aceita `?yaw=1.57` e `?so=Mulher`).
+- Para ver todas as variações lado a lado: `npm run dev` e abra `http://localhost:5173/dev/galeria.html` (aceita `?yaw=1.57`, `?so=Mulher` e o tamanho de cada corpo com `?w=600&h=840`).
 
 ## Meta
 

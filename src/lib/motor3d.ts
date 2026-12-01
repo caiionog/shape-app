@@ -21,6 +21,7 @@ class Motor {
   private prog: WebGLProgram
   private locs: Locs = {}
   private pronto = false
+  private ubo: WebGLBuffer | null = null
   private paralelo: { COMPLETION_STATUS_KHR: number } | null
   perdido = false
   private aoPerder = new Set<() => void>()
@@ -64,14 +65,21 @@ class Motor {
       }
     }
     if (!gl.getProgramParameter(this.prog, gl.LINK_STATUS)) {
-      console.warn('Corpo 3D: shader falhou', gl.getProgramInfoLog(this.prog))
+      console.warn('Corpo 3D: shader falhou', gl.getProgramInfoLog(this.prog), gl.getAttachedShaders(this.prog)?.map((sh) => gl.getShaderInfoLog(sh)).join('\n'))
       return false
     }
     gl.useProgram(this.prog)
-    for (const n of ['uE', 'uC', 'uB', 'uAbs', 'uTop', 'uShort', 'uHair', 'uEye', 'uExtra', 'uCam', 'uAccent', 'uRes', 'uZero']) {
+    for (const n of ['uRelevo', 'uExtra', 'uTop', 'uShort', 'uHair', 'uLim', 'uCam', 'uAccent', 'uRes', 'uZero']) {
       this.locs[n] = gl.getUniformLocation(this.prog, n)
     }
     gl.uniform1i(this.locs.uZero, 0)
+    // Medidas do corpo num bloco de uniforms (cabe muito mais que uniforms soltos)
+    const bloco = gl.getUniformBlockIndex(this.prog, 'Corpo')
+    gl.uniformBlockBinding(this.prog, bloco, 0)
+    this.ubo = gl.createBuffer()
+    gl.bindBuffer(gl.UNIFORM_BUFFER, this.ubo)
+    gl.bufferData(gl.UNIFORM_BUFFER, gl.getActiveUniformBlockParameter(this.prog, bloco, gl.UNIFORM_BLOCK_DATA_SIZE), gl.DYNAMIC_DRAW)
+    gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, this.ubo)
     this.pronto = true
     return true
   }
@@ -92,15 +100,14 @@ class Motor {
     const L = this.locs
     const a = cena.anat
     gl.viewport(0, 0, w, h)
-    gl.uniform4fv(L.uE, a.elipsoides)
-    gl.uniform4fv(L.uC, a.cones)
-    gl.uniform4fv(L.uB, a.grupos)
-    gl.uniform4fv(L.uAbs, a.abdominais)
+    gl.bindBuffer(gl.UNIFORM_BUFFER, this.ubo)
+    gl.bufferSubData(gl.UNIFORM_BUFFER, 0, a.dados)
+    gl.uniform4fv(L.uRelevo, a.relevo)
+    gl.uniform4fv(L.uExtra, a.extra)
     gl.uniform4fv(L.uTop, a.roupaTop)
     gl.uniform4fv(L.uShort, a.roupaShort)
     gl.uniform4fv(L.uHair, a.cabelo)
-    gl.uniform4fv(L.uEye, a.olho)
-    gl.uniform4fv(L.uExtra, a.extra)
+    gl.uniform4fv(L.uLim, a.limites)
     // Em telas estreitas a câmera recua para o corpo caber de lado
     const aspecto = w / h
     const dist = 5.3 * Math.max(1, 0.62 / aspecto)

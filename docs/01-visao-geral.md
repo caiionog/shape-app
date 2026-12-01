@@ -32,4 +32,5 @@
 | 01/12/2026 | Primeira versão do app (v0.1) | Este repositório |
 | 01/12/2026 | v0.2: sem emojis, periodização, personagem, estimativa de gordura, meta de peso e de estado, recomendação de objetivo | Este repositório |
 | 01/12/2026 | v0.3: personagem 3D que gira (arrastar, Frente/Lado/Costas, giro automático), mulher atlética com seios e glúteos grandes | Este repositório |
+| 01/12/2026 | v0.4: corpo 3D refeito com referências de escultura anatômica: homem com grupos musculares, mulheres mais femininas (cintura, quadril, seios em gota, glúteos), rosto de manequim | Este repositório |
 | — | Hospedagem no Cloudflare Pages: **adiada a pedido do Caio** | — |

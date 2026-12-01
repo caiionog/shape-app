@@ -25,7 +25,7 @@ React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion,
 
 ## Corpo 3D
 - Medidas em `src/lib/anatomia.ts` (só TypeScript), shader em `src/lib/shaderCorpo.ts`, contexto WebGL único e giro em `src/lib/motor3d.ts`, componente em `src/components/Corpo3D.tsx`.
-- Os índices de elipsoides e cones em `anatomia.ts` (objetos `E` e `C`) precisam bater com os números usados no shader.
+- O GLSL dos grupos é gerado de `GRUPOS` em `anatomia.ts` (`glslGrupos`/`glslFuncoes`); os parâmetros vão num bloco de uniforms. Para um músculo novo: nome em `NOMES_E`/`NOMES_C`, membro no grupo e medida em `anatomia()`.
 - Para conferir mudanças visuais: `npm run dev` e abra `/dev/galeria.html` (todas as variações; `?yaw=` fixa o ângulo).
 - Sem WebGL2, o app cai no SVG de `components/Personagem.tsx`.
 
