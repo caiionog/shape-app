@@ -1,0 +1,2351 @@
+{
+  "meta": {
+    "versao": "1.0.0",
+    "gerado_em": "2026-12-01",
+    "idioma": "pt-BR",
+    "descricao": "Exercícios de musculação com grupos musculares primários e secundários, para contar volume semanal (séries) e frequência por grupo.",
+    "regras_de_calculo": {
+      "credito_series": "Cada série conta 1,0 para cada músculo primário e 0,5 para cada secundário (contagem fracionada, Pelland et al. 2024/2025). O campo credito_series já traz esses valores prontos por exercício.",
+      "volume_semanal": "Soma de credito_series × séries feitas, por grupo, nos últimos 7 dias. Comparar com grupos_musculares[].series_semanais.",
+      "frequencia_semanal": "Nº de dias distintos nos últimos 7 em que o grupo recebeu crédito ≥ 1,0 (primário ou dois secundários). Recomendado ≥ 2x/semana (Schoenfeld, Ogborn & Krieger 2016).",
+      "classificacao": "abaixo: < minimo; ok: entre alvo_min e alvo_max; acima: > maximo_recuperavel; entre minimo e alvo_min = 'baixo'; entre alvo_max e maximo_recuperavel = 'alto'."
+    },
+    "fontes": [
+      "Schoenfeld, Ogborn & Krieger (2017) J Sports Sci: relação dose-resposta do volume semanal (≥10 séries/semana).",
+      "Schoenfeld, Ogborn & Krieger (2016) Sports Med: frequência de treino 2x/semana por grupo.",
+      "Pelland et al. (2024/2025) meta-regressão: contagem fracionada (secundário = 0,5).",
+      "Israetel, Hoffmann & Smith, Renaissance Periodization: marcos de volume (MV/MEV/MAV/MRV) por grupo, usados como referência aproximada."
+    ],
+    "aviso": "Faixas de volume são pontos de partida para intermediários; iniciantes progridem com menos e avançados podem tolerar mais. Ajuste pela fadiga informada.",
+    "valores_equipamento": [
+      "barra",
+      "halteres",
+      "maquina",
+      "cabo",
+      "smith",
+      "peso_corporal",
+      "kettlebell"
+    ],
+    "valores_tipo": [
+      "composto",
+      "isolado"
+    ],
+    "total_exercicios": 130
+  },
+  "grupos_musculares": [
+    {
+      "id": "peito",
+      "nome": "Peito",
+      "regiao": "superior",
+      "series_semanais": {
+        "minimo": 8,
+        "alvo_min": 12,
+        "alvo_max": 20,
+        "maximo_recuperavel": 22
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "costas",
+      "nome": "Costas",
+      "regiao": "superior",
+      "series_semanais": {
+        "minimo": 8,
+        "alvo_min": 12,
+        "alvo_max": 20,
+        "maximo_recuperavel": 25
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "ombros",
+      "nome": "Ombros",
+      "regiao": "superior",
+      "series_semanais": {
+        "minimo": 6,
+        "alvo_min": 12,
+        "alvo_max": 20,
+        "maximo_recuperavel": 26
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "biceps",
+      "nome": "Bíceps",
+      "regiao": "superior",
+      "series_semanais": {
+        "minimo": 6,
+        "alvo_min": 10,
+        "alvo_max": 18,
+        "maximo_recuperavel": 26
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "triceps",
+      "nome": "Tríceps",
+      "regiao": "superior",
+      "series_semanais": {
+        "minimo": 4,
+        "alvo_min": 8,
+        "alvo_max": 16,
+        "maximo_recuperavel": 18
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "antebraco",
+      "nome": "Antebraço",
+      "regiao": "superior",
+      "series_semanais": {
+        "minimo": 2,
+        "alvo_min": 6,
+        "alvo_max": 14,
+        "maximo_recuperavel": 20
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "trapezio",
+      "nome": "Trapézio",
+      "regiao": "superior",
+      "series_semanais": {
+        "minimo": 2,
+        "alvo_min": 6,
+        "alvo_max": 16,
+        "maximo_recuperavel": 26
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "quadriceps",
+      "nome": "Quadríceps",
+      "regiao": "inferior",
+      "series_semanais": {
+        "minimo": 8,
+        "alvo_min": 12,
+        "alvo_max": 18,
+        "maximo_recuperavel": 20
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "posteriores",
+      "nome": "Posteriores de coxa",
+      "regiao": "inferior",
+      "series_semanais": {
+        "minimo": 4,
+        "alvo_min": 10,
+        "alvo_max": 16,
+        "maximo_recuperavel": 20
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "gluteos",
+      "nome": "Glúteos",
+      "regiao": "inferior",
+      "series_semanais": {
+        "minimo": 2,
+        "alvo_min": 6,
+        "alvo_max": 16,
+        "maximo_recuperavel": 16
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "panturrilhas",
+      "nome": "Panturrilhas",
+      "regiao": "inferior",
+      "series_semanais": {
+        "minimo": 6,
+        "alvo_min": 10,
+        "alvo_max": 16,
+        "maximo_recuperavel": 20
+      },
+      "frequencia_semanal_recomendada": 2
+    },
+    {
+      "id": "abdomen",
+      "nome": "Abdômen / core",
+      "regiao": "core",
+      "series_semanais": {
+        "minimo": 2,
+        "alvo_min": 8,
+        "alvo_max": 20,
+        "maximo_recuperavel": 25
+      },
+      "frequencia_semanal_recomendada": 2
+    }
+  ],
+  "exercicios": [
+    {
+      "id": "supino_reto_barra",
+      "nome": "Supino reto com barra",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "ombros"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "triceps": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "supino_reto_halteres",
+      "nome": "Supino reto com halteres",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "ombros"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "triceps": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "supino_inclinado_barra",
+      "nome": "Supino inclinado com barra",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros",
+        "triceps"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "ombros": 0.5,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "supino_inclinado_halteres",
+      "nome": "Supino inclinado com halteres",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros",
+        "triceps"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "ombros": 0.5,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "supino_declinado_barra",
+      "nome": "Supino declinado com barra",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "triceps"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "supino_maquina",
+      "nome": "Supino reto na máquina",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "ombros"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "triceps": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "supino_inclinado_maquina",
+      "nome": "Supino inclinado na máquina",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros",
+        "triceps"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "ombros": 0.5,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "supino_smith",
+      "nome": "Supino reto no Smith",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "ombros"
+      ],
+      "equipamento": "smith",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "triceps": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "supino_inclinado_smith",
+      "nome": "Supino inclinado no Smith",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros",
+        "triceps"
+      ],
+      "equipamento": "smith",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "ombros": 0.5,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "flexao_bracos",
+      "nome": "Flexão de braços",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "ombros",
+        "abdomen"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "triceps": 0.5,
+        "ombros": 0.5,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "paralelas_peito",
+      "nome": "Mergulho nas paralelas (foco peito)",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "ombros"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "peito": 1.0,
+        "triceps": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "crucifixo_halteres",
+      "nome": "Crucifixo reto com halteres",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros"
+      ],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "peito": 1.0,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "crucifixo_inclinado_halteres",
+      "nome": "Crucifixo inclinado com halteres",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros"
+      ],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "peito": 1.0,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "crucifixo_maquina",
+      "nome": "Crucifixo na máquina (peck deck)",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "peito": 1.0
+      }
+    },
+    {
+      "id": "crossover_polia_alta",
+      "nome": "Crossover na polia alta",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros"
+      ],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "peito": 1.0,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "crossover_polia_baixa",
+      "nome": "Crossover na polia baixa",
+      "musculos_primarios": [
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros"
+      ],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "peito": 1.0,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "pullover_halter",
+      "nome": "Pullover com halter",
+      "musculos_primarios": [
+        "peito",
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "triceps"
+      ],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "peito": 1.0,
+        "costas": 1.0,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "barra_fixa_pronada",
+      "nome": "Barra fixa pronada",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "antebraco"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "barra_fixa_supinada",
+      "nome": "Barra fixa supinada (chin-up)",
+      "musculos_primarios": [
+        "costas",
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "barra_fixa_graviton",
+      "nome": "Barra fixa no graviton (assistida)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5
+      }
+    },
+    {
+      "id": "puxada_frente_aberta",
+      "nome": "Puxada frontal aberta (pulley)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "antebraco"
+      ],
+      "equipamento": "cabo",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "puxada_frente_triangulo",
+      "nome": "Puxada frontal com triângulo",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "antebraco"
+      ],
+      "equipamento": "cabo",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "puxada_supinada",
+      "nome": "Puxada frontal supinada",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps"
+      ],
+      "equipamento": "cabo",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5
+      }
+    },
+    {
+      "id": "remada_curvada_barra",
+      "nome": "Remada curvada com barra",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapezio",
+        "posteriores",
+        "ombros"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "trapezio": 0.5,
+        "posteriores": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "remada_curvada_supinada",
+      "nome": "Remada curvada supinada (Yates)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapezio"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "trapezio": 0.5
+      }
+    },
+    {
+      "id": "remada_unilateral_halter",
+      "nome": "Remada unilateral com halter (serrote)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "ombros"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "remada_baixa_triangulo",
+      "nome": "Remada baixa sentada com triângulo",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapezio"
+      ],
+      "equipamento": "cabo",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "trapezio": 0.5
+      }
+    },
+    {
+      "id": "remada_maquina",
+      "nome": "Remada articulada na máquina",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapezio",
+        "ombros"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "trapezio": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "remada_cavalinho",
+      "nome": "Remada cavalinho (T-bar)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapezio",
+        "posteriores"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "trapezio": 0.5,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "remada_pendlay",
+      "nome": "Remada Pendlay",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "trapezio",
+        "posteriores"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "trapezio": 0.5,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "remada_seal",
+      "nome": "Remada apoiada no banco (seal row)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "ombros"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "pulldown_braco_reto",
+      "nome": "Pulldown com braços estendidos",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "triceps"
+      ],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "costas": 1.0,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "levantamento_terra",
+      "nome": "Levantamento terra convencional",
+      "musculos_primarios": [
+        "costas",
+        "posteriores",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "quadriceps",
+        "trapezio",
+        "antebraco",
+        "abdomen"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "obs": "Conta para costas (eretores) e cadeia posterior.",
+      "credito_series": {
+        "costas": 1.0,
+        "posteriores": 1.0,
+        "gluteos": 1.0,
+        "quadriceps": 0.5,
+        "trapezio": 0.5,
+        "antebraco": 0.5,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "levantamento_terra_sumo",
+      "nome": "Levantamento terra sumô",
+      "musculos_primarios": [
+        "gluteos",
+        "quadriceps",
+        "posteriores"
+      ],
+      "musculos_secundarios": [
+        "costas",
+        "trapezio",
+        "antebraco"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "gluteos": 1.0,
+        "quadriceps": 1.0,
+        "posteriores": 1.0,
+        "costas": 0.5,
+        "trapezio": 0.5,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "rack_pull",
+      "nome": "Rack pull (terra parcial)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "trapezio",
+        "gluteos",
+        "posteriores",
+        "antebraco"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "trapezio": 0.5,
+        "gluteos": 0.5,
+        "posteriores": 0.5,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "hiperextensao_lombar",
+      "nome": "Hiperextensão lombar (banco romano)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "gluteos",
+        "posteriores"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "obs": "Foco em eretores da espinha.",
+      "credito_series": {
+        "costas": 1.0,
+        "gluteos": 0.5,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "good_morning",
+      "nome": "Good morning",
+      "musculos_primarios": [
+        "posteriores"
+      ],
+      "musculos_secundarios": [
+        "gluteos",
+        "costas"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "posteriores": 1.0,
+        "gluteos": 0.5,
+        "costas": 0.5
+      }
+    },
+    {
+      "id": "desenvolvimento_barra",
+      "nome": "Desenvolvimento militar com barra (em pé)",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "trapezio",
+        "abdomen"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "ombros": 1.0,
+        "triceps": 0.5,
+        "trapezio": 0.5,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "desenvolvimento_halteres",
+      "nome": "Desenvolvimento com halteres sentado",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "triceps"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "ombros": 1.0,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "desenvolvimento_maquina",
+      "nome": "Desenvolvimento na máquina",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "triceps"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "ombros": 1.0,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "desenvolvimento_smith",
+      "nome": "Desenvolvimento no Smith",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "triceps"
+      ],
+      "equipamento": "smith",
+      "tipo": "composto",
+      "credito_series": {
+        "ombros": 1.0,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "desenvolvimento_arnold",
+      "nome": "Desenvolvimento Arnold",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "triceps"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "ombros": 1.0,
+        "triceps": 0.5
+      }
+    },
+    {
+      "id": "elevacao_lateral_halteres",
+      "nome": "Elevação lateral com halteres",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "trapezio"
+      ],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "ombros": 1.0,
+        "trapezio": 0.5
+      }
+    },
+    {
+      "id": "elevacao_lateral_cabo",
+      "nome": "Elevação lateral na polia",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "trapezio"
+      ],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "ombros": 1.0,
+        "trapezio": 0.5
+      }
+    },
+    {
+      "id": "elevacao_lateral_maquina",
+      "nome": "Elevação lateral na máquina",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "ombros": 1.0
+      }
+    },
+    {
+      "id": "elevacao_frontal",
+      "nome": "Elevação frontal com halteres",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "peito"
+      ],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "ombros": 1.0,
+        "peito": 0.5
+      }
+    },
+    {
+      "id": "crucifixo_invertido_halteres",
+      "nome": "Crucifixo invertido com halteres",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "costas",
+        "trapezio"
+      ],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "obs": "Deltoide posterior.",
+      "credito_series": {
+        "ombros": 1.0,
+        "costas": 0.5,
+        "trapezio": 0.5
+      }
+    },
+    {
+      "id": "crucifixo_invertido_maquina",
+      "nome": "Crucifixo invertido na máquina (peck deck inverso)",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "costas",
+        "trapezio"
+      ],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "obs": "Deltoide posterior.",
+      "credito_series": {
+        "ombros": 1.0,
+        "costas": 0.5,
+        "trapezio": 0.5
+      }
+    },
+    {
+      "id": "face_pull",
+      "nome": "Face pull",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "trapezio",
+        "costas"
+      ],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "obs": "Deltoide posterior e manguito.",
+      "credito_series": {
+        "ombros": 1.0,
+        "trapezio": 0.5,
+        "costas": 0.5
+      }
+    },
+    {
+      "id": "remada_alta",
+      "nome": "Remada alta",
+      "musculos_primarios": [
+        "ombros",
+        "trapezio"
+      ],
+      "musculos_secundarios": [
+        "biceps"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "ombros": 1.0,
+        "trapezio": 1.0,
+        "biceps": 0.5
+      }
+    },
+    {
+      "id": "encolhimento_barra",
+      "nome": "Encolhimento com barra",
+      "musculos_primarios": [
+        "trapezio"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "barra",
+      "tipo": "isolado",
+      "credito_series": {
+        "trapezio": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "encolhimento_halteres",
+      "nome": "Encolhimento com halteres",
+      "musculos_primarios": [
+        "trapezio"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "trapezio": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "encolhimento_maquina",
+      "nome": "Encolhimento na máquina / Smith",
+      "musculos_primarios": [
+        "trapezio"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "trapezio": 1.0
+      }
+    },
+    {
+      "id": "farmer_walk",
+      "nome": "Caminhada do fazendeiro (farmer's walk)",
+      "musculos_primarios": [
+        "antebraco",
+        "trapezio"
+      ],
+      "musculos_secundarios": [
+        "abdomen",
+        "panturrilhas"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "antebraco": 1.0,
+        "trapezio": 1.0,
+        "abdomen": 0.5,
+        "panturrilhas": 0.5
+      }
+    },
+    {
+      "id": "rosca_direta_barra",
+      "nome": "Rosca direta com barra",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "barra",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "rosca_direta_w",
+      "nome": "Rosca direta com barra W",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "barra",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "rosca_alternada_halteres",
+      "nome": "Rosca alternada com halteres",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "rosca_martelo",
+      "nome": "Rosca martelo",
+      "musculos_primarios": [
+        "biceps",
+        "antebraco"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0,
+        "antebraco": 1.0
+      }
+    },
+    {
+      "id": "rosca_scott",
+      "nome": "Rosca Scott",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "barra",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "rosca_scott_maquina",
+      "nome": "Rosca Scott na máquina",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0
+      }
+    },
+    {
+      "id": "rosca_concentrada",
+      "nome": "Rosca concentrada",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0
+      }
+    },
+    {
+      "id": "rosca_inclinada_halteres",
+      "nome": "Rosca inclinada com halteres",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0
+      }
+    },
+    {
+      "id": "rosca_polia",
+      "nome": "Rosca na polia baixa",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "rosca_bayesian",
+      "nome": "Rosca bayesiana na polia",
+      "musculos_primarios": [
+        "biceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "biceps": 1.0
+      }
+    },
+    {
+      "id": "triceps_pulley_barra",
+      "nome": "Tríceps pulley com barra",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "triceps": 1.0
+      }
+    },
+    {
+      "id": "triceps_corda",
+      "nome": "Tríceps na corda",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "triceps": 1.0
+      }
+    },
+    {
+      "id": "triceps_testa",
+      "nome": "Tríceps testa com barra W",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "barra",
+      "tipo": "isolado",
+      "credito_series": {
+        "triceps": 1.0
+      }
+    },
+    {
+      "id": "triceps_frances",
+      "nome": "Tríceps francês com halter",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "triceps": 1.0
+      }
+    },
+    {
+      "id": "triceps_overhead_cabo",
+      "nome": "Tríceps acima da cabeça na polia",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "triceps": 1.0
+      }
+    },
+    {
+      "id": "triceps_coice",
+      "nome": "Tríceps coice (kickback)",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "triceps": 1.0
+      }
+    },
+    {
+      "id": "supino_fechado",
+      "nome": "Supino fechado",
+      "musculos_primarios": [
+        "triceps",
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "triceps": 1.0,
+        "peito": 1.0,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "paralelas_triceps",
+      "nome": "Mergulho nas paralelas (foco tríceps)",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "peito",
+        "ombros"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "triceps": 1.0,
+        "peito": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "mergulho_banco",
+      "nome": "Mergulho no banco",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "ombros",
+        "peito"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "triceps": 1.0,
+        "ombros": 0.5,
+        "peito": 0.5
+      }
+    },
+    {
+      "id": "triceps_maquina",
+      "nome": "Tríceps na máquina",
+      "musculos_primarios": [
+        "triceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "triceps": 1.0
+      }
+    },
+    {
+      "id": "rosca_punho",
+      "nome": "Rosca de punho (flexão)",
+      "musculos_primarios": [
+        "antebraco"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "barra",
+      "tipo": "isolado",
+      "credito_series": {
+        "antebraco": 1.0
+      }
+    },
+    {
+      "id": "rosca_punho_inversa",
+      "nome": "Rosca de punho inversa (extensão)",
+      "musculos_primarios": [
+        "antebraco"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "barra",
+      "tipo": "isolado",
+      "credito_series": {
+        "antebraco": 1.0
+      }
+    },
+    {
+      "id": "rosca_inversa",
+      "nome": "Rosca inversa (pegada pronada)",
+      "musculos_primarios": [
+        "antebraco",
+        "biceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "barra",
+      "tipo": "isolado",
+      "credito_series": {
+        "antebraco": 1.0,
+        "biceps": 1.0
+      }
+    },
+    {
+      "id": "agachamento_livre",
+      "nome": "Agachamento livre com barra",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores",
+        "costas",
+        "abdomen"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "posteriores": 0.5,
+        "costas": 0.5,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "agachamento_frontal",
+      "nome": "Agachamento frontal",
+      "musculos_primarios": [
+        "quadriceps"
+      ],
+      "musculos_secundarios": [
+        "gluteos",
+        "costas",
+        "abdomen"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 0.5,
+        "costas": 0.5,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "agachamento_smith",
+      "nome": "Agachamento no Smith",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "smith",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "agachamento_hack",
+      "nome": "Agachamento hack (máquina)",
+      "musculos_primarios": [
+        "quadriceps"
+      ],
+      "musculos_secundarios": [
+        "gluteos"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 0.5
+      }
+    },
+    {
+      "id": "agachamento_goblet",
+      "nome": "Agachamento goblet",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "abdomen"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "agachamento_bulgaro",
+      "nome": "Agachamento búlgaro",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "agachamento_sumo",
+      "nome": "Agachamento sumô",
+      "musculos_primarios": [
+        "gluteos",
+        "quadriceps"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "gluteos": 1.0,
+        "quadriceps": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "pendulo",
+      "nome": "Agachamento no pêndulo",
+      "musculos_primarios": [
+        "quadriceps"
+      ],
+      "musculos_secundarios": [
+        "gluteos"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 0.5
+      }
+    },
+    {
+      "id": "leg_press_45",
+      "nome": "Leg press 45°",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "leg_press_horizontal",
+      "nome": "Leg press horizontal",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "afundo",
+      "nome": "Afundo (passada) com halteres",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "passada_andando",
+      "nome": "Passada andando (walking lunge)",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "subida_banco",
+      "nome": "Subida no banco (step-up)",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "cadeira_extensora",
+      "nome": "Cadeira extensora",
+      "musculos_primarios": [
+        "quadriceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "quadriceps": 1.0
+      }
+    },
+    {
+      "id": "sissy_squat",
+      "nome": "Sissy squat",
+      "musculos_primarios": [
+        "quadriceps"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "quadriceps": 1.0
+      }
+    },
+    {
+      "id": "agachamento_peso_corporal",
+      "nome": "Agachamento livre sem carga",
+      "musculos_primarios": [
+        "quadriceps",
+        "gluteos"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 1.0
+      }
+    },
+    {
+      "id": "stiff_barra",
+      "nome": "Stiff com barra",
+      "musculos_primarios": [
+        "posteriores",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "costas",
+        "antebraco"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "posteriores": 1.0,
+        "gluteos": 1.0,
+        "costas": 0.5,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "terra_romeno_halteres",
+      "nome": "Levantamento terra romeno com halteres",
+      "musculos_primarios": [
+        "posteriores",
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "costas",
+        "antebraco"
+      ],
+      "equipamento": "halteres",
+      "tipo": "composto",
+      "credito_series": {
+        "posteriores": 1.0,
+        "gluteos": 1.0,
+        "costas": 0.5,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "mesa_flexora",
+      "nome": "Mesa flexora (deitado)",
+      "musculos_primarios": [
+        "posteriores"
+      ],
+      "musculos_secundarios": [
+        "panturrilhas"
+      ],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "posteriores": 1.0,
+        "panturrilhas": 0.5
+      }
+    },
+    {
+      "id": "cadeira_flexora",
+      "nome": "Cadeira flexora (sentado)",
+      "musculos_primarios": [
+        "posteriores"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "posteriores": 1.0
+      }
+    },
+    {
+      "id": "flexora_em_pe",
+      "nome": "Flexora unilateral em pé",
+      "musculos_primarios": [
+        "posteriores"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "posteriores": 1.0
+      }
+    },
+    {
+      "id": "nordic_curl",
+      "nome": "Flexão nórdica (nordic curl)",
+      "musculos_primarios": [
+        "posteriores"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "posteriores": 1.0
+      }
+    },
+    {
+      "id": "elevacao_pelvica_barra",
+      "nome": "Elevação pélvica com barra (hip thrust)",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores",
+        "quadriceps"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "gluteos": 1.0,
+        "posteriores": 0.5,
+        "quadriceps": 0.5
+      }
+    },
+    {
+      "id": "elevacao_pelvica_maquina",
+      "nome": "Elevação pélvica na máquina",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "maquina",
+      "tipo": "composto",
+      "credito_series": {
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "ponte_gluteo",
+      "nome": "Ponte de glúteo",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "cadeira_abdutora",
+      "nome": "Cadeira abdutora",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "obs": "Glúteo médio.",
+      "credito_series": {
+        "gluteos": 1.0
+      }
+    },
+    {
+      "id": "cadeira_adutora",
+      "nome": "Cadeira adutora",
+      "musculos_primarios": [
+        "quadriceps"
+      ],
+      "musculos_secundarios": [
+        "gluteos"
+      ],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "obs": "Adutores contabilizados em quadríceps (o app não tem grupo próprio de adutores).",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "gluteos": 0.5
+      }
+    },
+    {
+      "id": "coice_gluteo_cabo",
+      "nome": "Coice de glúteo na polia",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "gluteo_maquina",
+      "nome": "Glúteo na máquina (kickback)",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [
+        "posteriores"
+      ],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "gluteos": 1.0,
+        "posteriores": 0.5
+      }
+    },
+    {
+      "id": "abducao_quadril_cabo",
+      "nome": "Abdução de quadril na polia",
+      "musculos_primarios": [
+        "gluteos"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "gluteos": 1.0
+      }
+    },
+    {
+      "id": "panturrilha_em_pe",
+      "nome": "Panturrilha em pé (máquina)",
+      "musculos_primarios": [
+        "panturrilhas"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "panturrilhas": 1.0
+      }
+    },
+    {
+      "id": "panturrilha_sentado",
+      "nome": "Panturrilha sentado (sóleo)",
+      "musculos_primarios": [
+        "panturrilhas"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "panturrilhas": 1.0
+      }
+    },
+    {
+      "id": "panturrilha_leg_press",
+      "nome": "Panturrilha no leg press",
+      "musculos_primarios": [
+        "panturrilhas"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "panturrilhas": 1.0
+      }
+    },
+    {
+      "id": "panturrilha_smith",
+      "nome": "Panturrilha no Smith",
+      "musculos_primarios": [
+        "panturrilhas"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "smith",
+      "tipo": "isolado",
+      "credito_series": {
+        "panturrilhas": 1.0
+      }
+    },
+    {
+      "id": "panturrilha_unilateral",
+      "nome": "Panturrilha unilateral com halter (degrau)",
+      "musculos_primarios": [
+        "panturrilhas"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "halteres",
+      "tipo": "isolado",
+      "credito_series": {
+        "panturrilhas": 1.0
+      }
+    },
+    {
+      "id": "abdominal_crunch",
+      "nome": "Abdominal crunch",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0
+      }
+    },
+    {
+      "id": "abdominal_infra",
+      "nome": "Abdominal infra (elevação de pernas no solo)",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0
+      }
+    },
+    {
+      "id": "elevacao_pernas_barra",
+      "nome": "Elevação de pernas na barra",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [
+        "antebraco"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0,
+        "antebraco": 0.5
+      }
+    },
+    {
+      "id": "abdominal_polia",
+      "nome": "Abdominal na polia (crunch ajoelhado)",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0
+      }
+    },
+    {
+      "id": "abdominal_maquina",
+      "nome": "Abdominal na máquina",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "maquina",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0
+      }
+    },
+    {
+      "id": "prancha",
+      "nome": "Prancha isométrica",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [
+        "ombros"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "obs": "Registre séries normalmente; tempo em 'reps' se quiser.",
+      "credito_series": {
+        "abdomen": 1.0,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "prancha_lateral",
+      "nome": "Prancha lateral",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [
+        "gluteos"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0,
+        "gluteos": 0.5
+      }
+    },
+    {
+      "id": "roda_abdominal",
+      "nome": "Roda abdominal (ab wheel)",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [
+        "costas",
+        "ombros"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0,
+        "costas": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "abdominal_obliquo",
+      "nome": "Abdominal oblíquo (bicicleta)",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0
+      }
+    },
+    {
+      "id": "pallof_press",
+      "nome": "Pallof press",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "cabo",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0
+      }
+    },
+    {
+      "id": "russian_twist",
+      "nome": "Russian twist",
+      "musculos_primarios": [
+        "abdomen"
+      ],
+      "musculos_secundarios": [],
+      "equipamento": "peso_corporal",
+      "tipo": "isolado",
+      "credito_series": {
+        "abdomen": 1.0
+      }
+    },
+    {
+      "id": "kettlebell_swing",
+      "nome": "Kettlebell swing",
+      "musculos_primarios": [
+        "gluteos",
+        "posteriores"
+      ],
+      "musculos_secundarios": [
+        "costas",
+        "ombros",
+        "abdomen"
+      ],
+      "equipamento": "kettlebell",
+      "tipo": "composto",
+      "credito_series": {
+        "gluteos": 1.0,
+        "posteriores": 1.0,
+        "costas": 0.5,
+        "ombros": 0.5,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "burpee",
+      "nome": "Burpee",
+      "musculos_primarios": [
+        "quadriceps",
+        "peito"
+      ],
+      "musculos_secundarios": [
+        "ombros",
+        "triceps",
+        "abdomen",
+        "gluteos"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "peito": 1.0,
+        "ombros": 0.5,
+        "triceps": 0.5,
+        "abdomen": 0.5,
+        "gluteos": 0.5
+      }
+    },
+    {
+      "id": "thruster",
+      "nome": "Thruster",
+      "musculos_primarios": [
+        "quadriceps",
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "gluteos",
+        "triceps",
+        "abdomen"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "quadriceps": 1.0,
+        "ombros": 1.0,
+        "gluteos": 0.5,
+        "triceps": 0.5,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "power_clean",
+      "nome": "Power clean",
+      "musculos_primarios": [
+        "posteriores",
+        "gluteos",
+        "trapezio"
+      ],
+      "musculos_secundarios": [
+        "quadriceps",
+        "costas",
+        "ombros"
+      ],
+      "equipamento": "barra",
+      "tipo": "composto",
+      "credito_series": {
+        "posteriores": 1.0,
+        "gluteos": 1.0,
+        "trapezio": 1.0,
+        "quadriceps": 0.5,
+        "costas": 0.5,
+        "ombros": 0.5
+      }
+    },
+    {
+      "id": "muscle_up",
+      "nome": "Muscle-up",
+      "musculos_primarios": [
+        "costas",
+        "triceps"
+      ],
+      "musculos_secundarios": [
+        "peito",
+        "biceps",
+        "ombros",
+        "abdomen"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "triceps": 1.0,
+        "peito": 0.5,
+        "biceps": 0.5,
+        "ombros": 0.5,
+        "abdomen": 0.5
+      }
+    },
+    {
+      "id": "flexao_pike",
+      "nome": "Flexão pike",
+      "musculos_primarios": [
+        "ombros"
+      ],
+      "musculos_secundarios": [
+        "triceps",
+        "peito"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "ombros": 1.0,
+        "triceps": 0.5,
+        "peito": 0.5
+      }
+    },
+    {
+      "id": "remada_invertida",
+      "nome": "Remada invertida (australiana)",
+      "musculos_primarios": [
+        "costas"
+      ],
+      "musculos_secundarios": [
+        "biceps",
+        "ombros"
+      ],
+      "equipamento": "peso_corporal",
+      "tipo": "composto",
+      "credito_series": {
+        "costas": 1.0,
+        "biceps": 0.5,
+        "ombros": 0.5
+      }
+    }
+  ]
+}

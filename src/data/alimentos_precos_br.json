@@ -1,0 +1,4673 @@
+{
+  "meta": {
+    "versao": "1.1.0",
+    "gerado_em": "2026-12-01",
+    "moeda": "BRL",
+    "pais": "BR",
+    "descricao": "Preço por kg de alimentos comuns em dietas de musculação, com macros por 100 g, para estimar o custo de uma dieta conforme o orçamento.",
+    "aviso": "Preços são ESTIMATIVAS de varejo e variam por cidade, loja, marca e época. Itens com fonte procon_* vêm de pesquisas oficiais; os demais são estimativas. Atualize periodicamente.",
+    "regras_de_calculo": {
+      "brl_por_kg": "Preço pago por kg do produto como é comprado (com casca, osso etc.).",
+      "fator_aproveitamento": "Fração comestível do produto comprado (0 a 1). Para líquidos e enlatados indica o peso útil.",
+      "brl_por_kg_comestivel": "brl_por_kg / fator_aproveitamento",
+      "brl_por_100g_proteina": "Custo para obter 100 g de proteína com esse alimento (null quando a proteína < 5 g/100 g).",
+      "brl_por_1000_kcal": "Custo de 1000 kcal (null quando o alimento tem < 20 kcal/100 g).",
+      "macros": "Valores por 100 g da parte comestível, no estado indicado (cru, salvo indicação). Fonte principal: TACO 4ª ed. (NEPA/Unicamp); USDA FoodData Central quando não há na TACO; rótulo médio para produtos industrializados."
+    },
+    "qualidade": {
+      "limpo": "Alimento in natura ou minimamente processado. Base de qualquer dieta.",
+      "moderado": "Processado ou calórico, mas aceitável com moderação.",
+      "sujo": "Ultraprocessado, fast food, doces, embutidos e bebidas açucaradas. Usado só no bulking sujo/agressivo, para bater calorias com custo baixo.",
+      "campo_permitido_em": "Lista de objetivos em que o gerador automático de dieta pode usar o item."
+    },
+    "fontes_preco": {
+      "procon_sp_dieese_2026_10": {
+        "nome": "Procon-SP / DIEESE, pesquisa da cesta básica na cidade de São Paulo, outubro/2026",
+        "url": "https://www.procon.sp.gov.br/wp-content/uploads/2026/11/CB-outubro-2026-com-comparativo-anual.pdf",
+        "data_referencia": "2026-10"
+      },
+      "procon_go_pescados_2026_03": {
+        "nome": "Procon Goiás, relatório de preços de pescados 2026 (média de supermercados)",
+        "url": "https://goias.gov.br/procon/wp-content/uploads/sites/19/2026/03/RELATORIO-PESCADOS-2026-2_removed.pdf",
+        "data_referencia": "2026-03"
+      },
+      "estimativa_varejo_2026_11": {
+        "nome": "Estimativa de preço de varejo em capitais do Sudeste, com base em encartes e preços online de supermercados",
+        "url": null,
+        "data_referencia": "2026-11"
+      },
+      "estimativa_rotulo_2026_11": {
+        "nome": "Estimativa por preço médio em lojas online (Mercado Livre, Amazon, Magalu, lojas de suplementos) e rótulos típicos",
+        "url": null,
+        "data_referencia": "2026-11"
+      }
+    },
+    "fontes_macros": {
+      "TACO": "Tabela Brasileira de Composição de Alimentos, 4ª ed., NEPA/Unicamp",
+      "USDA": "USDA FoodData Central",
+      "rotulo_medio": "Média de rótulos de marcas comuns no Brasil"
+    },
+    "categorias": [
+      "carboidrato",
+      "fruta",
+      "gordura",
+      "laticinios",
+      "proteina_animal",
+      "proteina_vegetal",
+      "suplemento",
+      "ultraprocessado",
+      "vegetal"
+    ],
+    "total_itens": 120
+  },
+  "alimentos": [
+    {
+      "id": "peito_frango_file",
+      "nome": "Filé de peito de frango",
+      "categoria": "proteina_animal",
+      "subcategoria": "aves",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 22.0,
+        "faixa_brl_por_kg": {
+          "min": 17,
+          "max": 30
+        },
+        "unidade_compra_tipica": "bandeja/pacote 1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 119,
+        "proteina_g": 21.5,
+        "carboidrato_g": 0,
+        "gordura_g": 3.0,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 22.0,
+        "brl_por_100g_comestivel": 2.2,
+        "brl_por_100g_proteina": 10.23,
+        "brl_por_1000_kcal": 18.49
+      }
+    },
+    {
+      "id": "frango_inteiro",
+      "nome": "Frango inteiro resfriado",
+      "categoria": "proteina_animal",
+      "subcategoria": "aves",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 11.17,
+        "faixa_brl_por_kg": {
+          "min": 9,
+          "max": 15
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 0.65,
+      "macros_por_100g": {
+        "estado": "cru, com pele",
+        "kcal": 226,
+        "proteina_g": 16.4,
+        "carboidrato_g": 0,
+        "gordura_g": 17.3,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 17.18,
+        "brl_por_100g_comestivel": 1.72,
+        "brl_por_100g_proteina": 10.48,
+        "brl_por_1000_kcal": 7.6
+      },
+      "observacao": "Preço por kg bruto; ~35% é osso/descarte"
+    },
+    {
+      "id": "sobrecoxa_frango",
+      "nome": "Coxa/sobrecoxa de frango",
+      "categoria": "proteina_animal",
+      "subcategoria": "aves",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 15.0,
+        "faixa_brl_por_kg": {
+          "min": 11,
+          "max": 20
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.7,
+      "macros_por_100g": {
+        "estado": "cru, sem pele",
+        "kcal": 162,
+        "proteina_g": 17.6,
+        "carboidrato_g": 0,
+        "gordura_g": 9.6,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 21.43,
+        "brl_por_100g_comestivel": 2.14,
+        "brl_por_100g_proteina": 12.18,
+        "brl_por_1000_kcal": 13.23
+      },
+      "observacao": "Macros sem pele; preço com osso"
+    },
+    {
+      "id": "patinho",
+      "nome": "Patinho bovino",
+      "categoria": "proteina_animal",
+      "subcategoria": "bovinos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 45.0,
+        "faixa_brl_por_kg": {
+          "min": 38,
+          "max": 55
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 133,
+        "proteina_g": 21.7,
+        "carboidrato_g": 0,
+        "gordura_g": 4.5,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 45.0,
+        "brl_por_100g_comestivel": 4.5,
+        "brl_por_100g_proteina": 20.74,
+        "brl_por_1000_kcal": 33.83
+      }
+    },
+    {
+      "id": "acem",
+      "nome": "Acém (carne de segunda sem osso)",
+      "categoria": "proteina_animal",
+      "subcategoria": "bovinos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 35.08,
+        "faixa_brl_por_kg": {
+          "min": 29,
+          "max": 42
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 144,
+        "proteina_g": 20.8,
+        "carboidrato_g": 0,
+        "gordura_g": 6.1,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 35.08,
+        "brl_por_100g_comestivel": 3.51,
+        "brl_por_100g_proteina": 16.87,
+        "brl_por_1000_kcal": 24.36
+      }
+    },
+    {
+      "id": "musculo",
+      "nome": "Músculo bovino",
+      "categoria": "proteina_animal",
+      "subcategoria": "bovinos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 36.0,
+        "faixa_brl_por_kg": {
+          "min": 30,
+          "max": 44
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 142,
+        "proteina_g": 21.6,
+        "carboidrato_g": 0,
+        "gordura_g": 5.5,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 36.0,
+        "brl_por_100g_comestivel": 3.6,
+        "brl_por_100g_proteina": 16.67,
+        "brl_por_1000_kcal": 25.35
+      }
+    },
+    {
+      "id": "alcatra",
+      "nome": "Alcatra (carne de primeira)",
+      "categoria": "proteina_animal",
+      "subcategoria": "bovinos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 53.16,
+        "faixa_brl_por_kg": {
+          "min": 45,
+          "max": 65
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 162,
+        "proteina_g": 21.6,
+        "carboidrato_g": 0,
+        "gordura_g": 7.7,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 53.16,
+        "brl_por_100g_comestivel": 5.32,
+        "brl_por_100g_proteina": 24.61,
+        "brl_por_1000_kcal": 32.81
+      }
+    },
+    {
+      "id": "contrafile",
+      "nome": "Contrafilé",
+      "categoria": "proteina_animal",
+      "subcategoria": "bovinos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 58.0,
+        "faixa_brl_por_kg": {
+          "min": 48,
+          "max": 70
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru, sem gordura",
+        "kcal": 157,
+        "proteina_g": 24.0,
+        "carboidrato_g": 0,
+        "gordura_g": 6.0,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 58.0,
+        "brl_por_100g_comestivel": 5.8,
+        "brl_por_100g_proteina": 24.17,
+        "brl_por_1000_kcal": 36.94
+      }
+    },
+    {
+      "id": "figado_bovino",
+      "nome": "Fígado bovino",
+      "categoria": "proteina_animal",
+      "subcategoria": "bovinos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 22.0,
+        "faixa_brl_por_kg": {
+          "min": 16,
+          "max": 28
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 141,
+        "proteina_g": 20.7,
+        "carboidrato_g": 1.1,
+        "gordura_g": 5.4,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 22.0,
+        "brl_por_100g_comestivel": 2.2,
+        "brl_por_100g_proteina": 10.63,
+        "brl_por_1000_kcal": 15.6
+      }
+    },
+    {
+      "id": "lombo_suino",
+      "nome": "Lombo suíno",
+      "categoria": "proteina_animal",
+      "subcategoria": "suinos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 30.0,
+        "faixa_brl_por_kg": {
+          "min": 24,
+          "max": 38
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 176,
+        "proteina_g": 22.6,
+        "carboidrato_g": 0,
+        "gordura_g": 8.8,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 30.0,
+        "brl_por_100g_comestivel": 3.0,
+        "brl_por_100g_proteina": 13.27,
+        "brl_por_1000_kcal": 17.05
+      }
+    },
+    {
+      "id": "tilapia_file",
+      "nome": "Filé de tilápia fresco",
+      "categoria": "proteina_animal",
+      "subcategoria": "peixes",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 42.47,
+        "faixa_brl_por_kg": {
+          "min": 18,
+          "max": 66
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_go_pescados_2026_03",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 96,
+        "proteina_g": 20.1,
+        "carboidrato_g": 0,
+        "gordura_g": 1.7,
+        "fibra_g": 0,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 42.47,
+        "brl_por_100g_comestivel": 4.25,
+        "brl_por_100g_proteina": 21.13,
+        "brl_por_1000_kcal": 44.24
+      },
+      "observacao": "Faixa muito ampla entre lojas"
+    },
+    {
+      "id": "sardinha_inteira",
+      "nome": "Sardinha inteira",
+      "categoria": "proteina_animal",
+      "subcategoria": "peixes",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 23.39,
+        "faixa_brl_por_kg": {
+          "min": 12,
+          "max": 35
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_go_pescados_2026_03",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.55,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 114,
+        "proteina_g": 21.1,
+        "carboidrato_g": 0,
+        "gordura_g": 2.7,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 42.53,
+        "brl_por_100g_comestivel": 4.25,
+        "brl_por_100g_proteina": 20.16,
+        "brl_por_1000_kcal": 37.3
+      },
+      "observacao": "Preço bruto; considera cabeça/espinha"
+    },
+    {
+      "id": "sardinha_lata",
+      "nome": "Sardinha em lata (óleo)",
+      "categoria": "proteina_animal",
+      "subcategoria": "peixes",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 52.0,
+        "faixa_brl_por_kg": {
+          "min": 40,
+          "max": 65
+        },
+        "unidade_compra_tipica": "lata 125 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.75,
+      "macros_por_100g": {
+        "estado": "conserva",
+        "kcal": 285,
+        "proteina_g": 15.9,
+        "carboidrato_g": 0,
+        "gordura_g": 24.0,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 69.33,
+        "brl_por_100g_comestivel": 6.93,
+        "brl_por_100g_proteina": 43.61,
+        "brl_por_1000_kcal": 24.33
+      },
+      "observacao": "Fator = peso drenado"
+    },
+    {
+      "id": "atum_lata_agua",
+      "nome": "Atum sólido em água (lata)",
+      "categoria": "proteina_animal",
+      "subcategoria": "peixes",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 70.0,
+        "faixa_brl_por_kg": {
+          "min": 55,
+          "max": 90
+        },
+        "unidade_compra_tipica": "lata 170 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.7,
+      "macros_por_100g": {
+        "estado": "conserva",
+        "kcal": 116,
+        "proteina_g": 25.5,
+        "carboidrato_g": 0,
+        "gordura_g": 0.8,
+        "fibra_g": 0,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 100.0,
+        "brl_por_100g_comestivel": 10.0,
+        "brl_por_100g_proteina": 39.22,
+        "brl_por_1000_kcal": 86.21
+      },
+      "observacao": "Fator = peso drenado"
+    },
+    {
+      "id": "salmao_file",
+      "nome": "Filé de salmão",
+      "categoria": "proteina_animal",
+      "subcategoria": "peixes",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 95.0,
+        "faixa_brl_por_kg": {
+          "min": 75,
+          "max": 120
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru, com pele",
+        "kcal": 170,
+        "proteina_g": 19.3,
+        "carboidrato_g": 0,
+        "gordura_g": 9.7,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 95.0,
+        "brl_por_100g_comestivel": 9.5,
+        "brl_por_100g_proteina": 49.22,
+        "brl_por_1000_kcal": 55.88
+      },
+      "observacao": "Salmão inteiro ~R$ 65/kg (Procon-GO)"
+    },
+    {
+      "id": "ovo_galinha",
+      "nome": "Ovo de galinha branco",
+      "categoria": "proteina_animal",
+      "subcategoria": "ovos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 14.4,
+        "faixa_brl_por_kg": {
+          "min": 12,
+          "max": 19
+        },
+        "unidade_compra_tipica": "dúzia (~700 g)",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 0.88,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 143,
+        "proteina_g": 13.0,
+        "carboidrato_g": 1.6,
+        "gordura_g": 8.9,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 16.36,
+        "brl_por_100g_comestivel": 1.64,
+        "brl_por_100g_proteina": 12.59,
+        "brl_por_1000_kcal": 11.44
+      },
+      "observacao": "Dúzia R$ 10,10; preço/kg considera casca"
+    },
+    {
+      "id": "clara_liquida",
+      "nome": "Clara de ovo líquida pasteurizada",
+      "categoria": "proteina_animal",
+      "subcategoria": "ovos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 22.0,
+        "faixa_brl_por_kg": {
+          "min": 16,
+          "max": 30
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pasteurizada",
+        "kcal": 52,
+        "proteina_g": 10.9,
+        "carboidrato_g": 0.7,
+        "gordura_g": 0.2,
+        "fibra_g": 0,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 22.0,
+        "brl_por_100g_comestivel": 2.2,
+        "brl_por_100g_proteina": 20.18,
+        "brl_por_1000_kcal": 42.31
+      }
+    },
+    {
+      "id": "leite_integral",
+      "nome": "Leite integral UHT",
+      "categoria": "laticinios",
+      "subcategoria": "leites",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 5.54,
+        "faixa_brl_por_kg": {
+          "min": 4.8,
+          "max": 6.8
+        },
+        "unidade_compra_tipica": "1 L",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "UHT",
+        "kcal": 61,
+        "proteina_g": 3.2,
+        "carboidrato_g": 4.7,
+        "gordura_g": 3.3,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 5.54,
+        "brl_por_100g_comestivel": 0.55,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 9.08
+      },
+      "observacao": "R$ 5,71/L convertido para kg"
+    },
+    {
+      "id": "leite_desnatado",
+      "nome": "Leite desnatado UHT",
+      "categoria": "laticinios",
+      "subcategoria": "leites",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 5.8,
+        "faixa_brl_por_kg": {
+          "min": 5,
+          "max": 7.2
+        },
+        "unidade_compra_tipica": "1 L",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "UHT",
+        "kcal": 35,
+        "proteina_g": 3.4,
+        "carboidrato_g": 4.9,
+        "gordura_g": 0.1,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 5.8,
+        "brl_por_100g_comestivel": 0.58,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 16.57
+      }
+    },
+    {
+      "id": "leite_po_integral",
+      "nome": "Leite em pó integral",
+      "categoria": "laticinios",
+      "subcategoria": "leites",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 44.28,
+        "faixa_brl_por_kg": {
+          "min": 38,
+          "max": 52
+        },
+        "unidade_compra_tipica": "400 g",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pó",
+        "kcal": 497,
+        "proteina_g": 25.4,
+        "carboidrato_g": 39.2,
+        "gordura_g": 26.9,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 44.28,
+        "brl_por_100g_comestivel": 4.43,
+        "brl_por_100g_proteina": 17.43,
+        "brl_por_1000_kcal": 8.91
+      }
+    },
+    {
+      "id": "iogurte_natural",
+      "nome": "Iogurte natural integral",
+      "categoria": "laticinios",
+      "subcategoria": "iogurtes",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 20.0,
+        "faixa_brl_por_kg": {
+          "min": 15,
+          "max": 28
+        },
+        "unidade_compra_tipica": "170 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 51,
+        "proteina_g": 4.1,
+        "carboidrato_g": 1.9,
+        "gordura_g": 3.0,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 20.0,
+        "brl_por_100g_comestivel": 2.0,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 39.22
+      }
+    },
+    {
+      "id": "iogurte_proteico",
+      "nome": "Iogurte/bebida láctea proteica",
+      "categoria": "laticinios",
+      "subcategoria": "iogurtes",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 36.0,
+        "faixa_brl_por_kg": {
+          "min": 28,
+          "max": 48
+        },
+        "unidade_compra_tipica": "250 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 60,
+        "proteina_g": 6.0,
+        "carboidrato_g": 6.5,
+        "gordura_g": 0.8,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 36.0,
+        "brl_por_100g_comestivel": 3.6,
+        "brl_por_100g_proteina": 60.0,
+        "brl_por_1000_kcal": 60.0
+      },
+      "observacao": "Varia muito por marca"
+    },
+    {
+      "id": "mucarela",
+      "nome": "Queijo muçarela fatiado",
+      "categoria": "laticinios",
+      "subcategoria": "queijos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 56.64,
+        "faixa_brl_por_kg": {
+          "min": 45,
+          "max": 70
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 330,
+        "proteina_g": 22.6,
+        "carboidrato_g": 3.0,
+        "gordura_g": 25.2,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 56.64,
+        "brl_por_100g_comestivel": 5.66,
+        "brl_por_100g_proteina": 25.06,
+        "brl_por_1000_kcal": 17.16
+      }
+    },
+    {
+      "id": "minas_frescal",
+      "nome": "Queijo minas frescal",
+      "categoria": "laticinios",
+      "subcategoria": "queijos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 45.0,
+        "faixa_brl_por_kg": {
+          "min": 35,
+          "max": 60
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 264,
+        "proteina_g": 17.4,
+        "carboidrato_g": 3.2,
+        "gordura_g": 20.2,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 45.0,
+        "brl_por_100g_comestivel": 4.5,
+        "brl_por_100g_proteina": 25.86,
+        "brl_por_1000_kcal": 17.05
+      }
+    },
+    {
+      "id": "cottage",
+      "nome": "Queijo cottage",
+      "categoria": "laticinios",
+      "subcategoria": "queijos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 65.0,
+        "faixa_brl_por_kg": {
+          "min": 50,
+          "max": 80
+        },
+        "unidade_compra_tipica": "200 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 98,
+        "proteina_g": 11.1,
+        "carboidrato_g": 3.4,
+        "gordura_g": 4.3,
+        "fibra_g": 0,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 65.0,
+        "brl_por_100g_comestivel": 6.5,
+        "brl_por_100g_proteina": 58.56,
+        "brl_por_1000_kcal": 66.33
+      }
+    },
+    {
+      "id": "manteiga",
+      "nome": "Manteiga com sal",
+      "categoria": "laticinios",
+      "subcategoria": "gorduras_lacteas",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 65.0,
+        "faixa_brl_por_kg": {
+          "min": 50,
+          "max": 85
+        },
+        "unidade_compra_tipica": "200 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 726,
+        "proteina_g": 0.4,
+        "carboidrato_g": 0.1,
+        "gordura_g": 82.4,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 65.0,
+        "brl_por_100g_comestivel": 6.5,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 8.95
+      }
+    },
+    {
+      "id": "feijao_carioca",
+      "nome": "Feijão carioca",
+      "categoria": "proteina_vegetal",
+      "subcategoria": "leguminosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 8.27,
+        "faixa_brl_por_kg": {
+          "min": 6.5,
+          "max": 11
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 329,
+        "proteina_g": 20.0,
+        "carboidrato_g": 61.2,
+        "gordura_g": 1.3,
+        "fibra_g": 18.4,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 8.27,
+        "brl_por_100g_comestivel": 0.83,
+        "brl_por_100g_proteina": 4.13,
+        "brl_por_1000_kcal": 2.51
+      },
+      "observacao": "Rende ~2,5x cozido"
+    },
+    {
+      "id": "feijao_preto",
+      "nome": "Feijão preto",
+      "categoria": "proteina_vegetal",
+      "subcategoria": "leguminosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 8.5,
+        "faixa_brl_por_kg": {
+          "min": 6.5,
+          "max": 12
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 324,
+        "proteina_g": 21.3,
+        "carboidrato_g": 58.8,
+        "gordura_g": 1.2,
+        "fibra_g": 21.8,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 8.5,
+        "brl_por_100g_comestivel": 0.85,
+        "brl_por_100g_proteina": 3.99,
+        "brl_por_1000_kcal": 2.62
+      }
+    },
+    {
+      "id": "lentilha",
+      "nome": "Lentilha",
+      "categoria": "proteina_vegetal",
+      "subcategoria": "leguminosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 20.0,
+        "faixa_brl_por_kg": {
+          "min": 15,
+          "max": 28
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 339,
+        "proteina_g": 23.2,
+        "carboidrato_g": 62.0,
+        "gordura_g": 0.8,
+        "fibra_g": 16.9,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 20.0,
+        "brl_por_100g_comestivel": 2.0,
+        "brl_por_100g_proteina": 8.62,
+        "brl_por_1000_kcal": 5.9
+      }
+    },
+    {
+      "id": "grao_de_bico",
+      "nome": "Grão-de-bico",
+      "categoria": "proteina_vegetal",
+      "subcategoria": "leguminosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 22.0,
+        "faixa_brl_por_kg": {
+          "min": 16,
+          "max": 30
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 355,
+        "proteina_g": 21.2,
+        "carboidrato_g": 57.9,
+        "gordura_g": 5.4,
+        "fibra_g": 12.4,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 22.0,
+        "brl_por_100g_comestivel": 2.2,
+        "brl_por_100g_proteina": 10.38,
+        "brl_por_1000_kcal": 6.2
+      }
+    },
+    {
+      "id": "pts",
+      "nome": "Proteína de soja texturizada",
+      "categoria": "proteina_vegetal",
+      "subcategoria": "soja",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 20.0,
+        "faixa_brl_por_kg": {
+          "min": 15,
+          "max": 28
+        },
+        "unidade_compra_tipica": "400 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "seca",
+        "kcal": 330,
+        "proteina_g": 52.0,
+        "carboidrato_g": 30.0,
+        "gordura_g": 1.0,
+        "fibra_g": 18.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 20.0,
+        "brl_por_100g_comestivel": 2.0,
+        "brl_por_100g_proteina": 3.85,
+        "brl_por_1000_kcal": 6.06
+      }
+    },
+    {
+      "id": "tofu",
+      "nome": "Tofu firme",
+      "categoria": "proteina_vegetal",
+      "subcategoria": "soja",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 40.0,
+        "faixa_brl_por_kg": {
+          "min": 30,
+          "max": 55
+        },
+        "unidade_compra_tipica": "300 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 144,
+        "proteina_g": 17.3,
+        "carboidrato_g": 2.8,
+        "gordura_g": 8.7,
+        "fibra_g": 2.3,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 40.0,
+        "brl_por_100g_comestivel": 4.0,
+        "brl_por_100g_proteina": 23.12,
+        "brl_por_1000_kcal": 27.78
+      }
+    },
+    {
+      "id": "arroz_branco",
+      "nome": "Arroz branco tipo 1",
+      "categoria": "carboidrato",
+      "subcategoria": "cereais",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 4.4,
+        "faixa_brl_por_kg": {
+          "min": 3.6,
+          "max": 6.0
+        },
+        "unidade_compra_tipica": "5 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 358,
+        "proteina_g": 7.2,
+        "carboidrato_g": 78.8,
+        "gordura_g": 0.3,
+        "fibra_g": 1.6,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 4.4,
+        "brl_por_100g_comestivel": 0.44,
+        "brl_por_100g_proteina": 6.11,
+        "brl_por_1000_kcal": 1.23
+      },
+      "observacao": "Pacote 5 kg R$ 21,98; rende ~2,8x cozido"
+    },
+    {
+      "id": "arroz_integral",
+      "nome": "Arroz integral",
+      "categoria": "carboidrato",
+      "subcategoria": "cereais",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 8.5,
+        "faixa_brl_por_kg": {
+          "min": 6.5,
+          "max": 11
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 360,
+        "proteina_g": 7.3,
+        "carboidrato_g": 77.5,
+        "gordura_g": 1.9,
+        "fibra_g": 4.8,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 8.5,
+        "brl_por_100g_comestivel": 0.85,
+        "brl_por_100g_proteina": 11.64,
+        "brl_por_1000_kcal": 2.36
+      }
+    },
+    {
+      "id": "aveia_flocos",
+      "nome": "Aveia em flocos",
+      "categoria": "carboidrato",
+      "subcategoria": "cereais",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 20.0,
+        "faixa_brl_por_kg": {
+          "min": 14,
+          "max": 28
+        },
+        "unidade_compra_tipica": "450 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 394,
+        "proteina_g": 13.9,
+        "carboidrato_g": 66.6,
+        "gordura_g": 8.5,
+        "fibra_g": 9.1,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 20.0,
+        "brl_por_100g_comestivel": 2.0,
+        "brl_por_100g_proteina": 14.39,
+        "brl_por_1000_kcal": 5.08
+      }
+    },
+    {
+      "id": "macarrao",
+      "nome": "Macarrão com ovos",
+      "categoria": "carboidrato",
+      "subcategoria": "massas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 6.9,
+        "faixa_brl_por_kg": {
+          "min": 5.5,
+          "max": 9
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 371,
+        "proteina_g": 10.3,
+        "carboidrato_g": 76.6,
+        "gordura_g": 2.0,
+        "fibra_g": 2.3,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 6.9,
+        "brl_por_100g_comestivel": 0.69,
+        "brl_por_100g_proteina": 6.7,
+        "brl_por_1000_kcal": 1.86
+      }
+    },
+    {
+      "id": "macarrao_integral",
+      "nome": "Macarrão integral",
+      "categoria": "carboidrato",
+      "subcategoria": "massas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 18.0,
+        "faixa_brl_por_kg": {
+          "min": 13,
+          "max": 24
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 350,
+        "proteina_g": 13.0,
+        "carboidrato_g": 70.0,
+        "gordura_g": 2.5,
+        "fibra_g": 7.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 18.0,
+        "brl_por_100g_comestivel": 1.8,
+        "brl_por_100g_proteina": 13.85,
+        "brl_por_1000_kcal": 5.14
+      }
+    },
+    {
+      "id": "pao_frances",
+      "nome": "Pão francês",
+      "categoria": "carboidrato",
+      "subcategoria": "paes",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 18.07,
+        "faixa_brl_por_kg": {
+          "min": 14,
+          "max": 24
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 300,
+        "proteina_g": 8.0,
+        "carboidrato_g": 58.6,
+        "gordura_g": 3.1,
+        "fibra_g": 2.3,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 18.07,
+        "brl_por_100g_comestivel": 1.81,
+        "brl_por_100g_proteina": 22.59,
+        "brl_por_1000_kcal": 6.02
+      }
+    },
+    {
+      "id": "pao_forma_integral",
+      "nome": "Pão de forma integral",
+      "categoria": "carboidrato",
+      "subcategoria": "paes",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 20.0,
+        "faixa_brl_por_kg": {
+          "min": 15,
+          "max": 28
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 253,
+        "proteina_g": 9.4,
+        "carboidrato_g": 49.9,
+        "gordura_g": 3.7,
+        "fibra_g": 6.9,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 20.0,
+        "brl_por_100g_comestivel": 2.0,
+        "brl_por_100g_proteina": 21.28,
+        "brl_por_1000_kcal": 7.91
+      },
+      "observacao": "Pão de forma comum: R$ 14,08/kg (Procon-SP)"
+    },
+    {
+      "id": "cuscuz_milho",
+      "nome": "Flocão de milho (cuscuz)",
+      "categoria": "carboidrato",
+      "subcategoria": "cereais",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 7.0,
+        "faixa_brl_por_kg": {
+          "min": 5,
+          "max": 10
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 351,
+        "proteina_g": 7.2,
+        "carboidrato_g": 79.1,
+        "gordura_g": 1.5,
+        "fibra_g": 5.5,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 7.0,
+        "brl_por_100g_comestivel": 0.7,
+        "brl_por_100g_proteina": 9.72,
+        "brl_por_1000_kcal": 1.99
+      }
+    },
+    {
+      "id": "farinha_mandioca",
+      "nome": "Farinha de mandioca torrada",
+      "categoria": "carboidrato",
+      "subcategoria": "farinhas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 14.9,
+        "faixa_brl_por_kg": {
+          "min": 10,
+          "max": 18
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 365,
+        "proteina_g": 1.2,
+        "carboidrato_g": 89.2,
+        "gordura_g": 0.3,
+        "fibra_g": 6.5,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 14.9,
+        "brl_por_100g_comestivel": 1.49,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 4.08
+      }
+    },
+    {
+      "id": "polvilho_tapioca",
+      "nome": "Goma/polvilho para tapioca",
+      "categoria": "carboidrato",
+      "subcategoria": "farinhas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 12.0,
+        "faixa_brl_por_kg": {
+          "min": 8,
+          "max": 18
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "seco",
+        "kcal": 351,
+        "proteina_g": 0.4,
+        "carboidrato_g": 86.8,
+        "gordura_g": 0.0,
+        "fibra_g": 0.2,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 12.0,
+        "brl_por_100g_comestivel": 1.2,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 3.42
+      }
+    },
+    {
+      "id": "batata_inglesa",
+      "nome": "Batata inglesa",
+      "categoria": "carboidrato",
+      "subcategoria": "tuberculos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 7.75,
+        "faixa_brl_por_kg": {
+          "min": 5,
+          "max": 10
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 0.9,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 64,
+        "proteina_g": 1.8,
+        "carboidrato_g": 14.7,
+        "gordura_g": 0.0,
+        "fibra_g": 1.2,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 8.61,
+        "brl_por_100g_comestivel": 0.86,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 13.45
+      }
+    },
+    {
+      "id": "batata_doce",
+      "nome": "Batata-doce",
+      "categoria": "carboidrato",
+      "subcategoria": "tuberculos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 7.0,
+        "faixa_brl_por_kg": {
+          "min": 5,
+          "max": 10
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.85,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 118,
+        "proteina_g": 1.3,
+        "carboidrato_g": 28.2,
+        "gordura_g": 0.1,
+        "fibra_g": 2.6,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 8.24,
+        "brl_por_100g_comestivel": 0.82,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 6.98
+      }
+    },
+    {
+      "id": "mandioca",
+      "nome": "Mandioca (aipim)",
+      "categoria": "carboidrato",
+      "subcategoria": "tuberculos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 7.0,
+        "faixa_brl_por_kg": {
+          "min": 4.5,
+          "max": 10
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.75,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 151,
+        "proteina_g": 1.1,
+        "carboidrato_g": 36.2,
+        "gordura_g": 0.3,
+        "fibra_g": 1.9,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 9.33,
+        "brl_por_100g_comestivel": 0.93,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 6.18
+      }
+    },
+    {
+      "id": "granola",
+      "nome": "Granola tradicional",
+      "categoria": "carboidrato",
+      "subcategoria": "cereais",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 30.0,
+        "faixa_brl_por_kg": {
+          "min": 22,
+          "max": 45
+        },
+        "unidade_compra_tipica": "800 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 420,
+        "proteina_g": 9.0,
+        "carboidrato_g": 65.0,
+        "gordura_g": 13.0,
+        "fibra_g": 7.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 30.0,
+        "brl_por_100g_comestivel": 3.0,
+        "brl_por_100g_proteina": 33.33,
+        "brl_por_1000_kcal": 7.14
+      }
+    },
+    {
+      "id": "mel",
+      "nome": "Mel",
+      "categoria": "carboidrato",
+      "subcategoria": "acucares",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 50.0,
+        "faixa_brl_por_kg": {
+          "min": 35,
+          "max": 70
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 309,
+        "proteina_g": 0.0,
+        "carboidrato_g": 84.0,
+        "gordura_g": 0.0,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 50.0,
+        "brl_por_100g_comestivel": 5.0,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 16.18
+      }
+    },
+    {
+      "id": "banana_prata",
+      "nome": "Banana prata",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 7.0,
+        "faixa_brl_por_kg": {
+          "min": 5,
+          "max": 10
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.65,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 98,
+        "proteina_g": 1.3,
+        "carboidrato_g": 26.0,
+        "gordura_g": 0.1,
+        "fibra_g": 2.0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 10.77,
+        "brl_por_100g_comestivel": 1.08,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 10.99
+      }
+    },
+    {
+      "id": "banana_nanica",
+      "nome": "Banana nanica",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 6.0,
+        "faixa_brl_por_kg": {
+          "min": 4,
+          "max": 9
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.65,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 92,
+        "proteina_g": 1.4,
+        "carboidrato_g": 23.8,
+        "gordura_g": 0.1,
+        "fibra_g": 1.9,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 9.23,
+        "brl_por_100g_comestivel": 0.92,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 10.03
+      }
+    },
+    {
+      "id": "maca",
+      "nome": "Maçã fuji",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 12.0,
+        "faixa_brl_por_kg": {
+          "min": 8,
+          "max": 16
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.9,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 56,
+        "proteina_g": 0.3,
+        "carboidrato_g": 15.2,
+        "gordura_g": 0.0,
+        "fibra_g": 1.3,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 13.33,
+        "brl_por_100g_comestivel": 1.33,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 23.81
+      }
+    },
+    {
+      "id": "laranja_pera",
+      "nome": "Laranja pera",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 5.0,
+        "faixa_brl_por_kg": {
+          "min": 3.5,
+          "max": 8
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.7,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 37,
+        "proteina_g": 1.0,
+        "carboidrato_g": 8.9,
+        "gordura_g": 0.1,
+        "fibra_g": 0.8,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 7.14,
+        "brl_por_100g_comestivel": 0.71,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 19.31
+      }
+    },
+    {
+      "id": "mamao_formosa",
+      "nome": "Mamão formosa",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 6.5,
+        "faixa_brl_por_kg": {
+          "min": 4.5,
+          "max": 9
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.7,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 45,
+        "proteina_g": 0.8,
+        "carboidrato_g": 11.6,
+        "gordura_g": 0.1,
+        "fibra_g": 1.8,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 9.29,
+        "brl_por_100g_comestivel": 0.93,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 20.63
+      }
+    },
+    {
+      "id": "melancia",
+      "nome": "Melancia",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 3.5,
+        "faixa_brl_por_kg": {
+          "min": 2,
+          "max": 5
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.55,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 33,
+        "proteina_g": 0.9,
+        "carboidrato_g": 8.1,
+        "gordura_g": 0.0,
+        "fibra_g": 0.1,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 6.36,
+        "brl_por_100g_comestivel": 0.64,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 19.28
+      }
+    },
+    {
+      "id": "abacate",
+      "nome": "Abacate",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 10.0,
+        "faixa_brl_por_kg": {
+          "min": 7,
+          "max": 15
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.7,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 96,
+        "proteina_g": 1.2,
+        "carboidrato_g": 6.0,
+        "gordura_g": 8.4,
+        "fibra_g": 6.3,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 14.29,
+        "brl_por_100g_comestivel": 1.43,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 14.88
+      }
+    },
+    {
+      "id": "morango",
+      "nome": "Morango",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 30.0,
+        "faixa_brl_por_kg": {
+          "min": 20,
+          "max": 45
+        },
+        "unidade_compra_tipica": "bandeja 250 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 0.95,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 30,
+        "proteina_g": 0.9,
+        "carboidrato_g": 6.8,
+        "gordura_g": 0.3,
+        "fibra_g": 1.7,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 31.58,
+        "brl_por_100g_comestivel": 3.16,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 105.26
+      },
+      "observacao": "Muito sazonal"
+    },
+    {
+      "id": "uva",
+      "nome": "Uva itália",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 15.0,
+        "faixa_brl_por_kg": {
+          "min": 10,
+          "max": 22
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.95,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 53,
+        "proteina_g": 0.7,
+        "carboidrato_g": 13.6,
+        "gordura_g": 0.2,
+        "fibra_g": 0.9,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 15.79,
+        "brl_por_100g_comestivel": 1.58,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 29.79
+      }
+    },
+    {
+      "id": "manga",
+      "nome": "Manga palmer",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 8.0,
+        "faixa_brl_por_kg": {
+          "min": 5,
+          "max": 12
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.65,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 72,
+        "proteina_g": 0.4,
+        "carboidrato_g": 19.4,
+        "gordura_g": 0.3,
+        "fibra_g": 1.6,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 12.31,
+        "brl_por_100g_comestivel": 1.23,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 17.09
+      }
+    },
+    {
+      "id": "abacaxi",
+      "nome": "Abacaxi",
+      "categoria": "fruta",
+      "subcategoria": "frutas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 5.5,
+        "faixa_brl_por_kg": {
+          "min": 3.5,
+          "max": 8
+        },
+        "unidade_compra_tipica": "unidade ~1,5 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.5,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 48,
+        "proteina_g": 0.9,
+        "carboidrato_g": 12.3,
+        "gordura_g": 0.1,
+        "fibra_g": 1.0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 11.0,
+        "brl_por_100g_comestivel": 1.1,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 22.92
+      }
+    },
+    {
+      "id": "acai_polpa",
+      "nome": "Polpa de açaí sem açúcar",
+      "categoria": "fruta",
+      "subcategoria": "polpas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 30.0,
+        "faixa_brl_por_kg": {
+          "min": 22,
+          "max": 40
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "congelada",
+        "kcal": 58,
+        "proteina_g": 0.8,
+        "carboidrato_g": 6.2,
+        "gordura_g": 3.9,
+        "fibra_g": 2.6,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 30.0,
+        "brl_por_100g_comestivel": 3.0,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 51.72
+      }
+    },
+    {
+      "id": "brocolis",
+      "nome": "Brócolis ninja",
+      "categoria": "vegetal",
+      "subcategoria": "hortalicas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 18.0,
+        "faixa_brl_por_kg": {
+          "min": 12,
+          "max": 25
+        },
+        "unidade_compra_tipica": "unidade ~400 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.6,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 25,
+        "proteina_g": 3.6,
+        "carboidrato_g": 4.0,
+        "gordura_g": 0.3,
+        "fibra_g": 2.9,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 30.0,
+        "brl_por_100g_comestivel": 3.0,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 120.0
+      }
+    },
+    {
+      "id": "tomate",
+      "nome": "Tomate",
+      "categoria": "vegetal",
+      "subcategoria": "hortalicas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 9.0,
+        "faixa_brl_por_kg": {
+          "min": 6,
+          "max": 13
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.95,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 15,
+        "proteina_g": 1.1,
+        "carboidrato_g": 3.1,
+        "gordura_g": 0.2,
+        "fibra_g": 1.2,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 9.47,
+        "brl_por_100g_comestivel": 0.95,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": null
+      },
+      "observacao": "Alta em out/2026 segundo DIEESE"
+    },
+    {
+      "id": "cebola",
+      "nome": "Cebola",
+      "categoria": "vegetal",
+      "subcategoria": "hortalicas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 8.36,
+        "faixa_brl_por_kg": {
+          "min": 5,
+          "max": 11
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 0.9,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 39,
+        "proteina_g": 1.7,
+        "carboidrato_g": 8.9,
+        "gordura_g": 0.1,
+        "fibra_g": 2.2,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 9.29,
+        "brl_por_100g_comestivel": 0.93,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 23.82
+      }
+    },
+    {
+      "id": "alho",
+      "nome": "Alho",
+      "categoria": "vegetal",
+      "subcategoria": "temperos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 30.95,
+        "faixa_brl_por_kg": {
+          "min": 22,
+          "max": 40
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 0.85,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 113,
+        "proteina_g": 7.0,
+        "carboidrato_g": 23.9,
+        "gordura_g": 0.2,
+        "fibra_g": 4.3,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 36.41,
+        "brl_por_100g_comestivel": 3.64,
+        "brl_por_100g_proteina": 52.02,
+        "brl_por_1000_kcal": 32.22
+      }
+    },
+    {
+      "id": "cenoura",
+      "nome": "Cenoura",
+      "categoria": "vegetal",
+      "subcategoria": "hortalicas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 5.5,
+        "faixa_brl_por_kg": {
+          "min": 3.5,
+          "max": 8
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.9,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 34,
+        "proteina_g": 1.3,
+        "carboidrato_g": 7.7,
+        "gordura_g": 0.2,
+        "fibra_g": 3.2,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 6.11,
+        "brl_por_100g_comestivel": 0.61,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 17.97
+      }
+    },
+    {
+      "id": "abobrinha",
+      "nome": "Abobrinha italiana",
+      "categoria": "vegetal",
+      "subcategoria": "hortalicas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 6.0,
+        "faixa_brl_por_kg": {
+          "min": 4,
+          "max": 9
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.95,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 19,
+        "proteina_g": 1.1,
+        "carboidrato_g": 4.3,
+        "gordura_g": 0.1,
+        "fibra_g": 1.4,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 6.32,
+        "brl_por_100g_comestivel": 0.63,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": null
+      }
+    },
+    {
+      "id": "abobora_cabotia",
+      "nome": "Abóbora cabotiá",
+      "categoria": "vegetal",
+      "subcategoria": "hortalicas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 5.0,
+        "faixa_brl_por_kg": {
+          "min": 3,
+          "max": 8
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.75,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 39,
+        "proteina_g": 1.7,
+        "carboidrato_g": 8.4,
+        "gordura_g": 0.5,
+        "fibra_g": 2.2,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 6.67,
+        "brl_por_100g_comestivel": 0.67,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 17.09
+      }
+    },
+    {
+      "id": "pepino",
+      "nome": "Pepino",
+      "categoria": "vegetal",
+      "subcategoria": "hortalicas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 6.0,
+        "faixa_brl_por_kg": {
+          "min": 4,
+          "max": 9
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.9,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 10,
+        "proteina_g": 0.9,
+        "carboidrato_g": 2.0,
+        "gordura_g": 0.0,
+        "fibra_g": 1.1,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 6.67,
+        "brl_por_100g_comestivel": 0.67,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": null
+      }
+    },
+    {
+      "id": "alface",
+      "nome": "Alface crespa",
+      "categoria": "vegetal",
+      "subcategoria": "folhosos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 14.0,
+        "faixa_brl_por_kg": {
+          "min": 9,
+          "max": 20
+        },
+        "unidade_compra_tipica": "pé ~250 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.8,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 11,
+        "proteina_g": 1.3,
+        "carboidrato_g": 1.7,
+        "gordura_g": 0.2,
+        "fibra_g": 1.8,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 17.5,
+        "brl_por_100g_comestivel": 1.75,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": null
+      }
+    },
+    {
+      "id": "couve",
+      "nome": "Couve manteiga",
+      "categoria": "vegetal",
+      "subcategoria": "folhosos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 18.0,
+        "faixa_brl_por_kg": {
+          "min": 12,
+          "max": 25
+        },
+        "unidade_compra_tipica": "maço ~250 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 0.85,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 27,
+        "proteina_g": 2.9,
+        "carboidrato_g": 4.3,
+        "gordura_g": 0.5,
+        "fibra_g": 3.1,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 21.18,
+        "brl_por_100g_comestivel": 2.12,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 78.43
+      }
+    },
+    {
+      "id": "espinafre",
+      "nome": "Espinafre",
+      "categoria": "vegetal",
+      "subcategoria": "folhosos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 20.0,
+        "faixa_brl_por_kg": {
+          "min": 14,
+          "max": 28
+        },
+        "unidade_compra_tipica": "maço ~300 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 0.7,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 16,
+        "proteina_g": 2.0,
+        "carboidrato_g": 2.6,
+        "gordura_g": 0.2,
+        "fibra_g": 2.1,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 28.57,
+        "brl_por_100g_comestivel": 2.86,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": null
+      }
+    },
+    {
+      "id": "legumes_congelados",
+      "nome": "Mix de legumes congelados",
+      "categoria": "vegetal",
+      "subcategoria": "congelados",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 25.0,
+        "faixa_brl_por_kg": {
+          "min": 18,
+          "max": 35
+        },
+        "unidade_compra_tipica": "300 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "congelado",
+        "kcal": 50,
+        "proteina_g": 2.5,
+        "carboidrato_g": 8.0,
+        "gordura_g": 0.4,
+        "fibra_g": 3.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 25.0,
+        "brl_por_100g_comestivel": 2.5,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 50.0
+      }
+    },
+    {
+      "id": "azeite_ev",
+      "nome": "Azeite de oliva extra virgem",
+      "categoria": "gordura",
+      "subcategoria": "oleos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 76.0,
+        "faixa_brl_por_kg": {
+          "min": 55,
+          "max": 100
+        },
+        "unidade_compra_tipica": "500 mL",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 884,
+        "proteina_g": 0,
+        "carboidrato_g": 0,
+        "gordura_g": 100,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 76.0,
+        "brl_por_100g_comestivel": 7.6,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 8.6
+      },
+      "observacao": "Preço/L ~R$ 70 convertido para kg"
+    },
+    {
+      "id": "oleo_soja",
+      "nome": "Óleo de soja",
+      "categoria": "gordura",
+      "subcategoria": "oleos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 9.5,
+        "faixa_brl_por_kg": {
+          "min": 8,
+          "max": 12
+        },
+        "unidade_compra_tipica": "900 mL",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 884,
+        "proteina_g": 0,
+        "carboidrato_g": 0,
+        "gordura_g": 100,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 9.5,
+        "brl_por_100g_comestivel": 0.95,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 1.07
+      },
+      "observacao": "R$ 7,86 a garrafa de 900 mL"
+    },
+    {
+      "id": "pasta_amendoim",
+      "nome": "Pasta de amendoim integral",
+      "categoria": "gordura",
+      "subcategoria": "oleaginosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 30.0,
+        "faixa_brl_por_kg": {
+          "min": 22,
+          "max": 45
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 588,
+        "proteina_g": 25.0,
+        "carboidrato_g": 20.0,
+        "gordura_g": 49.0,
+        "fibra_g": 8.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 30.0,
+        "brl_por_100g_comestivel": 3.0,
+        "brl_por_100g_proteina": 12.0,
+        "brl_por_1000_kcal": 5.1
+      }
+    },
+    {
+      "id": "amendoim",
+      "nome": "Amendoim cru",
+      "categoria": "gordura",
+      "subcategoria": "oleaginosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 20.0,
+        "faixa_brl_por_kg": {
+          "min": 14,
+          "max": 28
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 544,
+        "proteina_g": 27.2,
+        "carboidrato_g": 20.3,
+        "gordura_g": 43.9,
+        "fibra_g": 8.0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 20.0,
+        "brl_por_100g_comestivel": 2.0,
+        "brl_por_100g_proteina": 7.35,
+        "brl_por_1000_kcal": 3.68
+      }
+    },
+    {
+      "id": "castanha_para",
+      "nome": "Castanha-do-pará",
+      "categoria": "gordura",
+      "subcategoria": "oleaginosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 90.0,
+        "faixa_brl_por_kg": {
+          "min": 70,
+          "max": 120
+        },
+        "unidade_compra_tipica": "200 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 643,
+        "proteina_g": 14.5,
+        "carboidrato_g": 15.1,
+        "gordura_g": 63.5,
+        "fibra_g": 7.9,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 90.0,
+        "brl_por_100g_comestivel": 9.0,
+        "brl_por_100g_proteina": 62.07,
+        "brl_por_1000_kcal": 14.0
+      }
+    },
+    {
+      "id": "castanha_caju",
+      "nome": "Castanha de caju",
+      "categoria": "gordura",
+      "subcategoria": "oleaginosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 85.0,
+        "faixa_brl_por_kg": {
+          "min": 65,
+          "max": 110
+        },
+        "unidade_compra_tipica": "200 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "torrada",
+        "kcal": 570,
+        "proteina_g": 18.5,
+        "carboidrato_g": 29.1,
+        "gordura_g": 46.3,
+        "fibra_g": 3.7,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 85.0,
+        "brl_por_100g_comestivel": 8.5,
+        "brl_por_100g_proteina": 45.95,
+        "brl_por_1000_kcal": 14.91
+      }
+    },
+    {
+      "id": "amendoa",
+      "nome": "Amêndoa",
+      "categoria": "gordura",
+      "subcategoria": "oleaginosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 100.0,
+        "faixa_brl_por_kg": {
+          "min": 80,
+          "max": 130
+        },
+        "unidade_compra_tipica": "200 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "torrada",
+        "kcal": 581,
+        "proteina_g": 18.6,
+        "carboidrato_g": 29.5,
+        "gordura_g": 47.3,
+        "fibra_g": 11.6,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 100.0,
+        "brl_por_100g_comestivel": 10.0,
+        "brl_por_100g_proteina": 53.76,
+        "brl_por_1000_kcal": 17.21
+      }
+    },
+    {
+      "id": "nozes",
+      "nome": "Nozes",
+      "categoria": "gordura",
+      "subcategoria": "oleaginosas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 110.0,
+        "faixa_brl_por_kg": {
+          "min": 85,
+          "max": 140
+        },
+        "unidade_compra_tipica": "200 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 654,
+        "proteina_g": 15.2,
+        "carboidrato_g": 13.7,
+        "gordura_g": 65.2,
+        "fibra_g": 6.7,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 110.0,
+        "brl_por_100g_comestivel": 11.0,
+        "brl_por_100g_proteina": 72.37,
+        "brl_por_1000_kcal": 16.82
+      }
+    },
+    {
+      "id": "chia",
+      "nome": "Semente de chia",
+      "categoria": "gordura",
+      "subcategoria": "sementes",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 40.0,
+        "faixa_brl_por_kg": {
+          "min": 28,
+          "max": 60
+        },
+        "unidade_compra_tipica": "200 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 486,
+        "proteina_g": 16.5,
+        "carboidrato_g": 42.1,
+        "gordura_g": 30.7,
+        "fibra_g": 34.4,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 40.0,
+        "brl_por_100g_comestivel": 4.0,
+        "brl_por_100g_proteina": 24.24,
+        "brl_por_1000_kcal": 8.23
+      }
+    },
+    {
+      "id": "linhaca",
+      "nome": "Linhaça",
+      "categoria": "gordura",
+      "subcategoria": "sementes",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 18.0,
+        "faixa_brl_por_kg": {
+          "min": 12,
+          "max": 28
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 495,
+        "proteina_g": 14.1,
+        "carboidrato_g": 43.3,
+        "gordura_g": 32.3,
+        "fibra_g": 33.5,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 18.0,
+        "brl_por_100g_comestivel": 1.8,
+        "brl_por_100g_proteina": 12.77,
+        "brl_por_1000_kcal": 3.64
+      }
+    },
+    {
+      "id": "whey_concentrado",
+      "nome": "Whey protein concentrado (WPC)",
+      "categoria": "suplemento",
+      "subcategoria": "proteinas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 125.0,
+        "faixa_brl_por_kg": {
+          "min": 90,
+          "max": 180
+        },
+        "unidade_compra_tipica": "900 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pó",
+        "kcal": 400,
+        "proteina_g": 75.0,
+        "carboidrato_g": 10.0,
+        "gordura_g": 6.0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 125.0,
+        "brl_por_100g_comestivel": 12.5,
+        "brl_por_100g_proteina": 16.67,
+        "brl_por_1000_kcal": 31.25
+      },
+      "observacao": "Pote 900 g ~R$ 100 a 160"
+    },
+    {
+      "id": "whey_isolado",
+      "nome": "Whey protein isolado (WPI)",
+      "categoria": "suplemento",
+      "subcategoria": "proteinas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 200.0,
+        "faixa_brl_por_kg": {
+          "min": 150,
+          "max": 280
+        },
+        "unidade_compra_tipica": "900 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pó",
+        "kcal": 370,
+        "proteina_g": 88.0,
+        "carboidrato_g": 3.0,
+        "gordura_g": 1.0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 200.0,
+        "brl_por_100g_comestivel": 20.0,
+        "brl_por_100g_proteina": 22.73,
+        "brl_por_1000_kcal": 54.05
+      }
+    },
+    {
+      "id": "albumina",
+      "nome": "Albumina (clara em pó)",
+      "categoria": "suplemento",
+      "subcategoria": "proteinas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 70.0,
+        "faixa_brl_por_kg": {
+          "min": 50,
+          "max": 95
+        },
+        "unidade_compra_tipica": "500 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pó",
+        "kcal": 360,
+        "proteina_g": 80.0,
+        "carboidrato_g": 5.0,
+        "gordura_g": 0.0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 70.0,
+        "brl_por_100g_comestivel": 7.0,
+        "brl_por_100g_proteina": 8.75,
+        "brl_por_1000_kcal": 19.44
+      }
+    },
+    {
+      "id": "proteina_ervilha",
+      "nome": "Proteína vegetal (ervilha/arroz)",
+      "categoria": "suplemento",
+      "subcategoria": "proteinas",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 150.0,
+        "faixa_brl_por_kg": {
+          "min": 110,
+          "max": 220
+        },
+        "unidade_compra_tipica": "900 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pó",
+        "kcal": 380,
+        "proteina_g": 75.0,
+        "carboidrato_g": 5.0,
+        "gordura_g": 6.0,
+        "fibra_g": 3.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 150.0,
+        "brl_por_100g_comestivel": 15.0,
+        "brl_por_100g_proteina": 20.0,
+        "brl_por_1000_kcal": 39.47
+      }
+    },
+    {
+      "id": "hipercalorico",
+      "nome": "Hipercalórico",
+      "categoria": "suplemento",
+      "subcategoria": "carboidratos",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 30.0,
+        "faixa_brl_por_kg": {
+          "min": 22,
+          "max": 45
+        },
+        "unidade_compra_tipica": "3 kg",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pó",
+        "kcal": 383,
+        "proteina_g": 10.0,
+        "carboidrato_g": 80.0,
+        "gordura_g": 2.0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 30.0,
+        "brl_por_100g_comestivel": 3.0,
+        "brl_por_100g_proteina": 30.0,
+        "brl_por_1000_kcal": 7.83
+      }
+    },
+    {
+      "id": "maltodextrina",
+      "nome": "Maltodextrina",
+      "categoria": "suplemento",
+      "subcategoria": "carboidratos",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 20.0,
+        "faixa_brl_por_kg": {
+          "min": 14,
+          "max": 30
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pó",
+        "kcal": 380,
+        "proteina_g": 0,
+        "carboidrato_g": 95.0,
+        "gordura_g": 0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 20.0,
+        "brl_por_100g_comestivel": 2.0,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 5.26
+      }
+    },
+    {
+      "id": "creatina",
+      "nome": "Creatina monohidratada",
+      "categoria": "suplemento",
+      "subcategoria": "performance",
+      "qualidade": "limpo",
+      "permitido_em": [
+        "cutting",
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 230.0,
+        "faixa_brl_por_kg": {
+          "min": 150,
+          "max": 400
+        },
+        "unidade_compra_tipica": "300 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pó",
+        "kcal": 0,
+        "proteina_g": 0,
+        "carboidrato_g": 0,
+        "gordura_g": 0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 230.0,
+        "brl_por_100g_comestivel": 23.0,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": null
+      },
+      "observacao": "Dose usual 3 a 5 g/dia, custo ~R$ 0,70 a 1,15/dia"
+    },
+    {
+      "id": "refrigerante_cola",
+      "nome": "Refrigerante de cola",
+      "categoria": "ultraprocessado",
+      "subcategoria": "bebidas_acucaradas",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 5.0,
+        "faixa_brl_por_kg": {
+          "min": 3.5,
+          "max": 7
+        },
+        "unidade_compra_tipica": "garrafa 2 L",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 42,
+        "proteina_g": 0,
+        "carboidrato_g": 10.6,
+        "gordura_g": 0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 5.0,
+        "brl_por_100g_comestivel": 0.5,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 11.9
+      }
+    },
+    {
+      "id": "suco_nectar",
+      "nome": "Suco néctar de caixinha",
+      "categoria": "ultraprocessado",
+      "subcategoria": "bebidas_acucaradas",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 7.0,
+        "faixa_brl_por_kg": {
+          "min": 5,
+          "max": 10
+        },
+        "unidade_compra_tipica": "1 L",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 50,
+        "proteina_g": 0.1,
+        "carboidrato_g": 12.5,
+        "gordura_g": 0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 7.0,
+        "brl_por_100g_comestivel": 0.7,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 14.0
+      }
+    },
+    {
+      "id": "cerveja",
+      "nome": "Cerveja pilsen",
+      "categoria": "ultraprocessado",
+      "subcategoria": "alcool",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 11.4,
+        "faixa_brl_por_kg": {
+          "min": 8,
+          "max": 16
+        },
+        "unidade_compra_tipica": "lata 350 mL",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 41,
+        "proteina_g": 0.3,
+        "carboidrato_g": 3.6,
+        "gordura_g": 0,
+        "fibra_g": 0,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 11.4,
+        "brl_por_100g_comestivel": 1.14,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 27.8
+      },
+      "observacao": "Kcal incluem álcool (7 kcal/g), que não conta como macro"
+    },
+    {
+      "id": "chocolate_leite",
+      "nome": "Chocolate ao leite (barra)",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 78.0,
+        "faixa_brl_por_kg": {
+          "min": 55,
+          "max": 100
+        },
+        "unidade_compra_tipica": "barra 90 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 540,
+        "proteina_g": 7.2,
+        "carboidrato_g": 59.6,
+        "gordura_g": 30.3,
+        "fibra_g": 2.2,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 78.0,
+        "brl_por_100g_comestivel": 7.8,
+        "brl_por_100g_proteina": 108.33,
+        "brl_por_1000_kcal": 14.44
+      }
+    },
+    {
+      "id": "biscoito_recheado",
+      "nome": "Biscoito recheado",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 21.36,
+        "faixa_brl_por_kg": {
+          "min": 15,
+          "max": 30
+        },
+        "unidade_compra_tipica": "pacote 140 g",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 472,
+        "proteina_g": 6.4,
+        "carboidrato_g": 70.5,
+        "gordura_g": 19.6,
+        "fibra_g": 3.0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 21.36,
+        "brl_por_100g_comestivel": 2.14,
+        "brl_por_100g_proteina": 33.38,
+        "brl_por_1000_kcal": 4.53
+      },
+      "observacao": "R$ 2,99 o pacote"
+    },
+    {
+      "id": "biscoito_maisena",
+      "nome": "Biscoito maisena",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 18.35,
+        "faixa_brl_por_kg": {
+          "min": 13,
+          "max": 25
+        },
+        "unidade_compra_tipica": "pacote 200 g",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 443,
+        "proteina_g": 8.1,
+        "carboidrato_g": 75.2,
+        "gordura_g": 12.0,
+        "fibra_g": 2.1,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 18.35,
+        "brl_por_100g_comestivel": 1.84,
+        "brl_por_100g_proteina": 22.65,
+        "brl_por_1000_kcal": 4.14
+      }
+    },
+    {
+      "id": "leite_condensado",
+      "nome": "Leite condensado",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 17.7,
+        "faixa_brl_por_kg": {
+          "min": 13,
+          "max": 24
+        },
+        "unidade_compra_tipica": "lata 395 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 313,
+        "proteina_g": 7.7,
+        "carboidrato_g": 57.0,
+        "gordura_g": 6.7,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 17.7,
+        "brl_por_100g_comestivel": 1.77,
+        "brl_por_100g_proteina": 22.99,
+        "brl_por_1000_kcal": 5.65
+      }
+    },
+    {
+      "id": "doce_de_leite",
+      "nome": "Doce de leite",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 25.0,
+        "faixa_brl_por_kg": {
+          "min": 18,
+          "max": 35
+        },
+        "unidade_compra_tipica": "400 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 306,
+        "proteina_g": 5.5,
+        "carboidrato_g": 59.5,
+        "gordura_g": 6.0,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 25.0,
+        "brl_por_100g_comestivel": 2.5,
+        "brl_por_100g_proteina": 45.45,
+        "brl_por_1000_kcal": 8.17
+      }
+    },
+    {
+      "id": "sorvete_massa",
+      "nome": "Sorvete de massa",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 29.0,
+        "faixa_brl_por_kg": {
+          "min": 20,
+          "max": 45
+        },
+        "unidade_compra_tipica": "pote 1,5 L (~750 g)",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 207,
+        "proteina_g": 3.5,
+        "carboidrato_g": 24.0,
+        "gordura_g": 11.0,
+        "fibra_g": 0.7,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 29.0,
+        "brl_por_100g_comestivel": 2.9,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 14.01
+      }
+    },
+    {
+      "id": "acucar_refinado",
+      "nome": "Açúcar refinado",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 3.56,
+        "faixa_brl_por_kg": {
+          "min": 3,
+          "max": 5
+        },
+        "unidade_compra_tipica": "5 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 387,
+        "proteina_g": 0,
+        "carboidrato_g": 99.5,
+        "gordura_g": 0,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 3.56,
+        "brl_por_100g_comestivel": 0.36,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 0.92
+      }
+    },
+    {
+      "id": "cereal_acucarado",
+      "nome": "Cereal matinal açucarado",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 47.0,
+        "faixa_brl_por_kg": {
+          "min": 35,
+          "max": 60
+        },
+        "unidade_compra_tipica": "300 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 390,
+        "proteina_g": 6.0,
+        "carboidrato_g": 85.0,
+        "gordura_g": 2.5,
+        "fibra_g": 3.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 47.0,
+        "brl_por_100g_comestivel": 4.7,
+        "brl_por_100g_proteina": 78.33,
+        "brl_por_1000_kcal": 12.05
+      }
+    },
+    {
+      "id": "batata_chips",
+      "nome": "Batata chips",
+      "categoria": "ultraprocessado",
+      "subcategoria": "salgadinhos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 100.0,
+        "faixa_brl_por_kg": {
+          "min": 70,
+          "max": 130
+        },
+        "unidade_compra_tipica": "pacote 100 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 536,
+        "proteina_g": 7.0,
+        "carboidrato_g": 53.0,
+        "gordura_g": 34.6,
+        "fibra_g": 4.4,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 100.0,
+        "brl_por_100g_comestivel": 10.0,
+        "brl_por_100g_proteina": 142.86,
+        "brl_por_1000_kcal": 18.66
+      }
+    },
+    {
+      "id": "salgadinho_milho",
+      "nome": "Salgadinho de milho",
+      "categoria": "ultraprocessado",
+      "subcategoria": "salgadinhos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 90.0,
+        "faixa_brl_por_kg": {
+          "min": 60,
+          "max": 120
+        },
+        "unidade_compra_tipica": "pacote 100 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 507,
+        "proteina_g": 6.6,
+        "carboidrato_g": 59.6,
+        "gordura_g": 28.0,
+        "fibra_g": 2.5,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 90.0,
+        "brl_por_100g_comestivel": 9.0,
+        "brl_por_100g_proteina": 136.36,
+        "brl_por_1000_kcal": 17.75
+      }
+    },
+    {
+      "id": "macarrao_instantaneo",
+      "nome": "Macarrão instantâneo",
+      "categoria": "ultraprocessado",
+      "subcategoria": "massas_prontas",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 29.0,
+        "faixa_brl_por_kg": {
+          "min": 22,
+          "max": 38
+        },
+        "unidade_compra_tipica": "pacote 85 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "seco",
+        "kcal": 436,
+        "proteina_g": 8.8,
+        "carboidrato_g": 62.4,
+        "gordura_g": 17.2,
+        "fibra_g": 2.9,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 29.0,
+        "brl_por_100g_comestivel": 2.9,
+        "brl_por_100g_proteina": 32.95,
+        "brl_por_1000_kcal": 6.65
+      }
+    },
+    {
+      "id": "salsicha",
+      "nome": "Salsicha",
+      "categoria": "ultraprocessado",
+      "subcategoria": "embutidos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 13.15,
+        "faixa_brl_por_kg": {
+          "min": 10,
+          "max": 18
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 257,
+        "proteina_g": 12.0,
+        "carboidrato_g": 3.0,
+        "gordura_g": 21.6,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 13.15,
+        "brl_por_100g_comestivel": 1.31,
+        "brl_por_100g_proteina": 10.96,
+        "brl_por_1000_kcal": 5.12
+      }
+    },
+    {
+      "id": "linguica_fresca",
+      "nome": "Linguiça fresca de porco",
+      "categoria": "ultraprocessado",
+      "subcategoria": "embutidos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 24.36,
+        "faixa_brl_por_kg": {
+          "min": 18,
+          "max": 32
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 227,
+        "proteina_g": 16.1,
+        "carboidrato_g": 0,
+        "gordura_g": 17.6,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 24.36,
+        "brl_por_100g_comestivel": 2.44,
+        "brl_por_100g_proteina": 15.13,
+        "brl_por_1000_kcal": 10.73
+      }
+    },
+    {
+      "id": "mortadela",
+      "nome": "Mortadela",
+      "categoria": "ultraprocessado",
+      "subcategoria": "embutidos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 25.0,
+        "faixa_brl_por_kg": {
+          "min": 18,
+          "max": 35
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 269,
+        "proteina_g": 12.0,
+        "carboidrato_g": 5.8,
+        "gordura_g": 21.6,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 25.0,
+        "brl_por_100g_comestivel": 2.5,
+        "brl_por_100g_proteina": 20.83,
+        "brl_por_1000_kcal": 9.29
+      }
+    },
+    {
+      "id": "presunto",
+      "nome": "Presunto fatiado",
+      "categoria": "ultraprocessado",
+      "subcategoria": "embutidos",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 33.01,
+        "faixa_brl_por_kg": {
+          "min": 25,
+          "max": 42
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 128,
+        "proteina_g": 14.4,
+        "carboidrato_g": 1.4,
+        "gordura_g": 6.8,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 33.01,
+        "brl_por_100g_comestivel": 3.3,
+        "brl_por_100g_proteina": 22.92,
+        "brl_por_1000_kcal": 25.79
+      }
+    },
+    {
+      "id": "bacon",
+      "nome": "Bacon",
+      "categoria": "ultraprocessado",
+      "subcategoria": "embutidos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 50.0,
+        "faixa_brl_por_kg": {
+          "min": 38,
+          "max": 65
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 417,
+        "proteina_g": 13.0,
+        "carboidrato_g": 1.3,
+        "gordura_g": 40.0,
+        "fibra_g": 0,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 50.0,
+        "brl_por_100g_comestivel": 5.0,
+        "brl_por_100g_proteina": 38.46,
+        "brl_por_1000_kcal": 11.99
+      }
+    },
+    {
+      "id": "margarina",
+      "nome": "Margarina",
+      "categoria": "ultraprocessado",
+      "subcategoria": "gorduras",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 15.88,
+        "faixa_brl_por_kg": {
+          "min": 12,
+          "max": 22
+        },
+        "unidade_compra_tipica": "250 g",
+        "fonte": "procon_sp_dieese_2026_10",
+        "confianca": "alta"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 596,
+        "proteina_g": 0,
+        "carboidrato_g": 0,
+        "gordura_g": 67.4,
+        "fibra_g": 0,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 15.88,
+        "brl_por_100g_comestivel": 1.59,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 2.66
+      }
+    },
+    {
+      "id": "pizza_congelada",
+      "nome": "Pizza congelada",
+      "categoria": "ultraprocessado",
+      "subcategoria": "congelados_prontos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 39.0,
+        "faixa_brl_por_kg": {
+          "min": 28,
+          "max": 50
+        },
+        "unidade_compra_tipica": "460 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "crua",
+        "kcal": 250,
+        "proteina_g": 10.0,
+        "carboidrato_g": 30.0,
+        "gordura_g": 10.0,
+        "fibra_g": 2.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 39.0,
+        "brl_por_100g_comestivel": 3.9,
+        "brl_por_100g_proteina": 39.0,
+        "brl_por_1000_kcal": 15.6
+      }
+    },
+    {
+      "id": "lasanha_congelada",
+      "nome": "Lasanha congelada",
+      "categoria": "ultraprocessado",
+      "subcategoria": "congelados_prontos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 33.0,
+        "faixa_brl_por_kg": {
+          "min": 25,
+          "max": 45
+        },
+        "unidade_compra_tipica": "600 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 140,
+        "proteina_g": 6.0,
+        "carboidrato_g": 15.0,
+        "gordura_g": 6.0,
+        "fibra_g": 1.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 33.0,
+        "brl_por_100g_comestivel": 3.3,
+        "brl_por_100g_proteina": 55.0,
+        "brl_por_1000_kcal": 23.57
+      }
+    },
+    {
+      "id": "nuggets",
+      "nome": "Empanado de frango (nuggets)",
+      "categoria": "ultraprocessado",
+      "subcategoria": "congelados_prontos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 47.0,
+        "faixa_brl_por_kg": {
+          "min": 35,
+          "max": 60
+        },
+        "unidade_compra_tipica": "300 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 260,
+        "proteina_g": 14.0,
+        "carboidrato_g": 18.0,
+        "gordura_g": 15.0,
+        "fibra_g": 1.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 47.0,
+        "brl_por_100g_comestivel": 4.7,
+        "brl_por_100g_proteina": 33.57,
+        "brl_por_1000_kcal": 18.08
+      }
+    },
+    {
+      "id": "hamburguer_congelado",
+      "nome": "Hambúrguer bovino congelado",
+      "categoria": "ultraprocessado",
+      "subcategoria": "congelados_prontos",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 33.0,
+        "faixa_brl_por_kg": {
+          "min": 25,
+          "max": 45
+        },
+        "unidade_compra_tipica": "672 g (12 un.)",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "cru",
+        "kcal": 250,
+        "proteina_g": 15.0,
+        "carboidrato_g": 3.0,
+        "gordura_g": 20.0,
+        "fibra_g": 0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 33.0,
+        "brl_por_100g_comestivel": 3.3,
+        "brl_por_100g_proteina": 22.0,
+        "brl_por_1000_kcal": 13.2
+      }
+    },
+    {
+      "id": "pao_de_queijo",
+      "nome": "Pão de queijo congelado",
+      "categoria": "ultraprocessado",
+      "subcategoria": "congelados_prontos",
+      "qualidade": "moderado",
+      "permitido_em": [
+        "manutencao",
+        "bulking_limpo",
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 25.0,
+        "faixa_brl_por_kg": {
+          "min": 18,
+          "max": 35
+        },
+        "unidade_compra_tipica": "1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "assado",
+        "kcal": 363,
+        "proteina_g": 5.1,
+        "carboidrato_g": 34.2,
+        "gordura_g": 24.6,
+        "fibra_g": 0.6,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 25.0,
+        "brl_por_100g_comestivel": 2.5,
+        "brl_por_100g_proteina": 49.02,
+        "brl_por_1000_kcal": 6.89
+      }
+    },
+    {
+      "id": "bisnaguinha",
+      "nome": "Bisnaguinha",
+      "categoria": "ultraprocessado",
+      "subcategoria": "paes",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 27.0,
+        "faixa_brl_por_kg": {
+          "min": 20,
+          "max": 35
+        },
+        "unidade_compra_tipica": "300 g",
+        "fonte": "estimativa_rotulo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 290,
+        "proteina_g": 8.0,
+        "carboidrato_g": 52.0,
+        "gordura_g": 5.0,
+        "fibra_g": 2.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 27.0,
+        "brl_por_100g_comestivel": 2.7,
+        "brl_por_100g_proteina": 33.75,
+        "brl_por_1000_kcal": 9.31
+      }
+    },
+    {
+      "id": "acai_tigela",
+      "nome": "Açaí na tigela (com xarope)",
+      "categoria": "ultraprocessado",
+      "subcategoria": "doces",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 40.0,
+        "faixa_brl_por_kg": {
+          "min": 30,
+          "max": 60
+        },
+        "unidade_compra_tipica": "500 mL",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "media"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 110,
+        "proteina_g": 0.7,
+        "carboidrato_g": 21.5,
+        "gordura_g": 3.7,
+        "fibra_g": 1.7,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 40.0,
+        "brl_por_100g_comestivel": 4.0,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 36.36
+      },
+      "observacao": "Sem acompanhamentos"
+    },
+    {
+      "id": "sanduiche_fast_food",
+      "nome": "Sanduíche de fast food (hambúrguer)",
+      "categoria": "ultraprocessado",
+      "subcategoria": "fast_food",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 140.0,
+        "faixa_brl_por_kg": {
+          "min": 90,
+          "max": 190
+        },
+        "unidade_compra_tipica": "unidade ~215 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 250,
+        "proteina_g": 12.0,
+        "carboidrato_g": 21.0,
+        "gordura_g": 13.0,
+        "fibra_g": 1.5,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 140.0,
+        "brl_por_100g_comestivel": 14.0,
+        "brl_por_100g_proteina": 116.67,
+        "brl_por_1000_kcal": 56.0
+      },
+      "observacao": "Preço avulso, sem combo"
+    },
+    {
+      "id": "batata_frita_fast_food",
+      "nome": "Batata frita de fast food",
+      "categoria": "ultraprocessado",
+      "subcategoria": "fast_food",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 118.0,
+        "faixa_brl_por_kg": {
+          "min": 80,
+          "max": 150
+        },
+        "unidade_compra_tipica": "porção média ~110 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 312,
+        "proteina_g": 3.4,
+        "carboidrato_g": 41.0,
+        "gordura_g": 15.0,
+        "fibra_g": 3.8,
+        "fonte": "USDA"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 118.0,
+        "brl_por_100g_comestivel": 11.8,
+        "brl_por_100g_proteina": null,
+        "brl_por_1000_kcal": 37.82
+      }
+    },
+    {
+      "id": "pizza_delivery",
+      "nome": "Pizza de delivery (muçarela)",
+      "categoria": "ultraprocessado",
+      "subcategoria": "fast_food",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 55.0,
+        "faixa_brl_por_kg": {
+          "min": 35,
+          "max": 80
+        },
+        "unidade_compra_tipica": "grande ~1,1 kg",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 270,
+        "proteina_g": 11.0,
+        "carboidrato_g": 32.0,
+        "gordura_g": 11.0,
+        "fibra_g": 2.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 55.0,
+        "brl_por_100g_comestivel": 5.5,
+        "brl_por_100g_proteina": 50.0,
+        "brl_por_1000_kcal": 20.37
+      }
+    },
+    {
+      "id": "coxinha",
+      "nome": "Coxinha frita",
+      "categoria": "ultraprocessado",
+      "subcategoria": "fast_food",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 67.0,
+        "faixa_brl_por_kg": {
+          "min": 45,
+          "max": 90
+        },
+        "unidade_compra_tipica": "unidade ~120 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronta",
+        "kcal": 283,
+        "proteina_g": 9.6,
+        "carboidrato_g": 34.5,
+        "gordura_g": 11.8,
+        "fibra_g": 1.5,
+        "fonte": "TACO"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 67.0,
+        "brl_por_100g_comestivel": 6.7,
+        "brl_por_100g_proteina": 69.79,
+        "brl_por_1000_kcal": 23.67
+      },
+      "observacao": "Lanchonete"
+    },
+    {
+      "id": "pastel_frito",
+      "nome": "Pastel frito de carne",
+      "categoria": "ultraprocessado",
+      "subcategoria": "fast_food",
+      "qualidade": "sujo",
+      "permitido_em": [
+        "bulking_sujo"
+      ],
+      "preco": {
+        "brl_por_kg": 83.0,
+        "faixa_brl_por_kg": {
+          "min": 55,
+          "max": 110
+        },
+        "unidade_compra_tipica": "unidade ~120 g",
+        "fonte": "estimativa_varejo_2026_11",
+        "confianca": "baixa"
+      },
+      "fator_aproveitamento": 1.0,
+      "macros_por_100g": {
+        "estado": "pronto",
+        "kcal": 290,
+        "proteina_g": 9.0,
+        "carboidrato_g": 30.0,
+        "gordura_g": 15.0,
+        "fibra_g": 1.0,
+        "fonte": "rotulo_medio"
+      },
+      "custos_derivados": {
+        "brl_por_kg_comestivel": 83.0,
+        "brl_por_100g_comestivel": 8.3,
+        "brl_por_100g_proteina": 92.22,
+        "brl_por_1000_kcal": 28.62
+      },
+      "observacao": "Feira/lanchonete"
+    }
+  ]
+}

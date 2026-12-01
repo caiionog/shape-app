@@ -1,0 +1,27 @@
+# CLAUDE.md
+
+App **Shape** (módulo de treino e dieta do projeto Assistente Pessoal). PWA offline em português do Brasil.
+
+## Stack
+React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion, Dexie (IndexedDB), Recharts (lazy), vite-plugin-pwa, lucide-react, Inter Variable.
+
+## Comandos
+- `npm run dev`, `npm run build` (ambos rodam `scripts/sync-data.mjs`, que copia `../dados/*.json` para `src/data/` quando existir)
+- Sempre rode `npm run build` (inclui `tsc -b`) antes de entregar.
+
+## Convenções
+- Lógica pura em `src/lib/` (sem React); telas em `src/pages/`; componentes em `src/components/`.
+- Datas como string local `YYYY-MM-DD` (`lib/date.ts`). Nunca use `toISOString()` para datas do usuário.
+- Toda constante científica deve citar a fonte em comentário ou em `docs/03-ciencia-e-formulas.md`.
+- Textos de interface em pt-BR, sem emojis, frases curtas, números com `fmt()`/`brl()`.
+- Novos campos do perfil são opcionais (sem migração Dexie).
+
+## Design system
+- Fundo `#0b0b10`, cartões `bg-white/[0.035]` com borda `white/[0.07]` e `rounded-3xl`.
+- Acentos: lime `#c8ff4d` (primário), cyan `#5ee7ff`, violet `#a78bfa`, amber `#ffc857`, rose `#ff6b8b`.
+- Gráficos usam a paleta validada `#7fae25, #2f97b8, #c98a2a, #8a6ae0` (ver `pages/Evolucao.tsx`).
+- Componentes base em `src/components/ui.tsx`: Card, Button, Input, Segmented, Chip, Badge, Ring, Bar, Sheet, Stepper, Empty.
+- Mobile: barra inferior flutuante. Desktop (≥ lg): barra lateral.
+
+## Documentação
+`docs/` explica arquitetura, fórmulas, periodização, dieta automática, corpo e metas, dados e uso de IA. Atualize junto com o código.

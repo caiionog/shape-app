@@ -1,0 +1,975 @@
+{
+  "meta": {
+    "versao": "1.0.0",
+    "gerado_em": "2026-12-01",
+    "idioma": "pt-BR",
+    "descricao": "Atividades cardiovasculares e esportes comuns com valor MET para estimar gasto calórico.",
+    "regras_de_calculo": {
+      "kcal": "kcal = MET × peso_kg × horas (equivalente a MET × 3,5 × peso_kg / 200 por minuto).",
+      "kcal_liquida": "Para não somar duas vezes o gasto em repouso no TDEE, use (MET − 1) × peso_kg × horas.",
+      "grupos_afetados": "Grupos musculares que a atividade cansa. Não conta como série de musculação; serve para o cálculo de fadiga/recuperação (ex.: futebol na véspera do treino de pernas).",
+      "intensidade": "leve < 3 MET; moderada 3–5,9; vigorosa ≥ 6 (ACSM)."
+    },
+    "fonte": "Ainsworth BE et al. 2011 Compendium of Physical Activities (Med Sci Sports Exerc 43(8):1575-81), códigos em codigo_compendium. Ver também a versão 2024 (Herrmann et al., J Sport Health Sci) em https://pacompendium.com.",
+    "aviso": "MET é uma média populacional; o gasto real varia ±20% ou mais. Itens com 'aproximacao' não têm código próprio no Compendium.",
+    "musculacao_referencia": {
+      "musculacao_moderada": {
+        "met": 3.5,
+        "codigo_compendium": "02054"
+      },
+      "musculacao_intensa": {
+        "met": 6.0,
+        "codigo_compendium": "02050"
+      },
+      "obs": "Para estimar kcal da sessão de musculação, se o app quiser."
+    },
+    "valores_categoria": [
+      "aparelho",
+      "caminhada",
+      "ciclismo",
+      "condicionamento",
+      "corrida",
+      "danca_aula",
+      "escada",
+      "esporte",
+      "luta",
+      "mobilidade",
+      "natacao"
+    ],
+    "total_cardios": 71
+  },
+  "cardios": [
+    {
+      "id": "caminhada_leve",
+      "nome": "Caminhada leve (~4 km/h)",
+      "met": 3.0,
+      "categoria": "caminhada",
+      "intensidade": "leve",
+      "codigo_compendium": "17190",
+      "grupos_afetados": []
+    },
+    {
+      "id": "caminhada_moderada",
+      "nome": "Caminhada moderada (~5 km/h)",
+      "met": 3.5,
+      "categoria": "caminhada",
+      "intensidade": "moderada",
+      "codigo_compendium": "17200",
+      "grupos_afetados": []
+    },
+    {
+      "id": "caminhada_rapida",
+      "nome": "Caminhada rápida (~5,6 km/h)",
+      "met": 4.3,
+      "categoria": "caminhada",
+      "intensidade": "moderada",
+      "codigo_compendium": "17220",
+      "grupos_afetados": [
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "caminhada_muito_rapida",
+      "nome": "Caminhada muito rápida (~6,4 km/h)",
+      "met": 5.0,
+      "categoria": "caminhada",
+      "intensidade": "moderada",
+      "codigo_compendium": "17230",
+      "grupos_afetados": [
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "caminhada_inclinada",
+      "nome": "Caminhada na esteira inclinada (5–6 km/h, 1–5%)",
+      "met": 5.3,
+      "categoria": "caminhada",
+      "intensidade": "moderada",
+      "codigo_compendium": "17211",
+      "grupos_afetados": [
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "trilha",
+      "nome": "Trilha / caminhada em montanha",
+      "met": 6.0,
+      "categoria": "caminhada",
+      "intensidade": "moderada",
+      "codigo_compendium": "17080",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "subir_escadas_lento",
+      "nome": "Subir escadas (ritmo lento)",
+      "met": 4.0,
+      "categoria": "escada",
+      "intensidade": "moderada",
+      "codigo_compendium": "17130",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "subir_escadas_rapido",
+      "nome": "Subir escadas (ritmo rápido)",
+      "met": 8.8,
+      "categoria": "escada",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "17133",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "simulador_escada",
+      "nome": "Simulador de escada (escada ergométrica)",
+      "met": 9.0,
+      "categoria": "escada",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "02065",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "corrida_leve",
+      "nome": "Corrida leve / trote (~6,4 km/h)",
+      "met": 6.0,
+      "categoria": "corrida",
+      "intensidade": "moderada",
+      "codigo_compendium": "12029",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "corrida_8kmh",
+      "nome": "Corrida (~8 km/h)",
+      "met": 8.3,
+      "categoria": "corrida",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "12030",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "corrida_moderada",
+      "nome": "Corrida moderada (~9,7 km/h)",
+      "met": 9.8,
+      "categoria": "corrida",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "12050",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "corrida_11kmh",
+      "nome": "Corrida (~11 km/h)",
+      "met": 11.0,
+      "categoria": "corrida",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "12070",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "corrida_13kmh",
+      "nome": "Corrida rápida (~13 km/h)",
+      "met": 11.8,
+      "categoria": "corrida",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "12090",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "corrida_16kmh",
+      "nome": "Corrida muito rápida (~16 km/h)",
+      "met": 14.5,
+      "categoria": "corrida",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "12120",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "corrida_geral",
+      "nome": "Corrida (ritmo não informado)",
+      "met": 8.0,
+      "categoria": "corrida",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "12150",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "sprints",
+      "nome": "Tiros de corrida (sprints)",
+      "met": 11.8,
+      "categoria": "corrida",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "12090",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ],
+      "aproximacao": "Sem código específico; usa corrida a ~13 km/h como média da sessão com pausas."
+    },
+    {
+      "id": "bike_lazer",
+      "nome": "Bicicleta (passeio, <16 km/h)",
+      "met": 4.0,
+      "categoria": "ciclismo",
+      "intensidade": "leve",
+      "codigo_compendium": "01010",
+      "grupos_afetados": [
+        "quadriceps"
+      ]
+    },
+    {
+      "id": "bike_leve",
+      "nome": "Bicicleta leve (16–19 km/h)",
+      "met": 6.8,
+      "categoria": "ciclismo",
+      "intensidade": "moderada",
+      "codigo_compendium": "01040",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "bike_moderada",
+      "nome": "Bicicleta moderada (19–22 km/h)",
+      "met": 8.0,
+      "categoria": "ciclismo",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "01050",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "bike_rapida",
+      "nome": "Bicicleta rápida (22–26 km/h)",
+      "met": 10.0,
+      "categoria": "ciclismo",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "01060",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "mountain_bike",
+      "nome": "Mountain bike",
+      "met": 8.5,
+      "categoria": "ciclismo",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "01009",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "bike_ergometrica_leve",
+      "nome": "Bicicleta ergométrica leve (51–89 W)",
+      "met": 4.8,
+      "categoria": "ciclismo",
+      "intensidade": "moderada",
+      "codigo_compendium": "02013",
+      "grupos_afetados": [
+        "quadriceps"
+      ]
+    },
+    {
+      "id": "bike_ergometrica_moderada",
+      "nome": "Bicicleta ergométrica moderada (90–100 W)",
+      "met": 6.8,
+      "categoria": "ciclismo",
+      "intensidade": "moderada",
+      "codigo_compendium": "02014",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "bike_ergometrica_intensa",
+      "nome": "Bicicleta ergométrica intensa (101–160 W)",
+      "met": 8.8,
+      "categoria": "ciclismo",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "02015",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "spinning",
+      "nome": "Spinning / bike indoor (aula)",
+      "met": 8.5,
+      "categoria": "ciclismo",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "02011",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "eliptico",
+      "nome": "Elíptico (transport) moderado",
+      "met": 5.0,
+      "categoria": "aparelho",
+      "intensidade": "moderada",
+      "codigo_compendium": "02048",
+      "grupos_afetados": [
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "remo_ergometro_moderado",
+      "nome": "Remo ergômetro moderado",
+      "met": 7.0,
+      "categoria": "aparelho",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "02072",
+      "grupos_afetados": [
+        "costas",
+        "posteriores",
+        "quadriceps",
+        "biceps"
+      ]
+    },
+    {
+      "id": "remo_ergometro_intenso",
+      "nome": "Remo ergômetro intenso",
+      "met": 8.5,
+      "categoria": "aparelho",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "02073",
+      "grupos_afetados": [
+        "costas",
+        "posteriores",
+        "quadriceps",
+        "biceps"
+      ]
+    },
+    {
+      "id": "hiit",
+      "nome": "HIIT / treino intervalado",
+      "met": 8.0,
+      "categoria": "condicionamento",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "02040",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros"
+      ],
+      "aproximacao": "Compendium 2011 não tem HIIT; usa 'circuit training vigoroso'."
+    },
+    {
+      "id": "crossfit",
+      "nome": "CrossFit / treino funcional intenso",
+      "met": 8.0,
+      "categoria": "condicionamento",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "02040",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros",
+        "costas"
+      ],
+      "aproximacao": "Usa 'circuit training vigoroso'."
+    },
+    {
+      "id": "funcional_moderado",
+      "nome": "Treino funcional / circuito moderado",
+      "met": 4.3,
+      "categoria": "condicionamento",
+      "intensidade": "moderada",
+      "codigo_compendium": "02040",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ],
+      "aproximacao": "Metade da intensidade do circuito vigoroso (estimativa)."
+    },
+    {
+      "id": "calistenia_intensa",
+      "nome": "Calistenia intensa (polichinelo, flexão, burpee)",
+      "met": 8.0,
+      "categoria": "condicionamento",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "02020",
+      "grupos_afetados": [
+        "peito",
+        "quadriceps",
+        "ombros"
+      ]
+    },
+    {
+      "id": "pular_corda_lento",
+      "nome": "Pular corda (lento, <100 saltos/min)",
+      "met": 8.8,
+      "categoria": "condicionamento",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15553",
+      "grupos_afetados": [
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "pular_corda_moderado",
+      "nome": "Pular corda (moderado, 100–120/min)",
+      "met": 11.8,
+      "categoria": "condicionamento",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15552",
+      "grupos_afetados": [
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "pular_corda_rapido",
+      "nome": "Pular corda (rápido, 120–160/min)",
+      "met": 12.3,
+      "categoria": "condicionamento",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15551",
+      "grupos_afetados": [
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "aerobica",
+      "nome": "Aula de aeróbica / step",
+      "met": 7.3,
+      "categoria": "danca_aula",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "03015",
+      "grupos_afetados": [
+        "quadriceps",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "danca",
+      "nome": "Dança (forró, sertanejo, zumba etc.)",
+      "met": 7.8,
+      "categoria": "danca_aula",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "03050",
+      "grupos_afetados": [
+        "panturrilhas"
+      ],
+      "aproximacao": "Usa 'dança geral'."
+    },
+    {
+      "id": "yoga",
+      "nome": "Yoga (hatha)",
+      "met": 2.5,
+      "categoria": "mobilidade",
+      "intensidade": "leve",
+      "codigo_compendium": "02150",
+      "grupos_afetados": []
+    },
+    {
+      "id": "pilates",
+      "nome": "Pilates",
+      "met": 3.0,
+      "categoria": "mobilidade",
+      "intensidade": "leve",
+      "codigo_compendium": "02105",
+      "grupos_afetados": [
+        "abdomen"
+      ]
+    },
+    {
+      "id": "alongamento",
+      "nome": "Alongamento / mobilidade",
+      "met": 2.3,
+      "categoria": "mobilidade",
+      "intensidade": "leve",
+      "codigo_compendium": "02101",
+      "grupos_afetados": []
+    },
+    {
+      "id": "futebol_casual",
+      "nome": "Futebol (pelada / recreativo)",
+      "met": 7.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15605",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "futebol_competitivo",
+      "nome": "Futebol (competitivo)",
+      "met": 10.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15610",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "futsal",
+      "nome": "Futsal",
+      "met": 8.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15605",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ],
+      "aproximacao": "Sem código próprio; estimativa entre futebol recreativo (7,0) e competitivo (10,0)."
+    },
+    {
+      "id": "futebol_society",
+      "nome": "Futebol society",
+      "met": 7.5,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15605",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ],
+      "aproximacao": "Estimativa próxima ao futebol recreativo."
+    },
+    {
+      "id": "basquete",
+      "nome": "Basquete (geral)",
+      "met": 6.5,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15040",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "basquete_jogo",
+      "nome": "Basquete (partida)",
+      "met": 8.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15055",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "volei_recreativo",
+      "nome": "Vôlei recreativo",
+      "met": 3.0,
+      "categoria": "esporte",
+      "intensidade": "moderada",
+      "codigo_compendium": "15710",
+      "grupos_afetados": [
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "volei_competitivo",
+      "nome": "Vôlei competitivo (quadra)",
+      "met": 6.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15711",
+      "grupos_afetados": [
+        "quadriceps",
+        "panturrilhas",
+        "ombros"
+      ]
+    },
+    {
+      "id": "volei_praia",
+      "nome": "Vôlei de praia",
+      "met": 8.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15725",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros"
+      ]
+    },
+    {
+      "id": "futevolei",
+      "nome": "Futevôlei",
+      "met": 8.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15725",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ],
+      "aproximacao": "Usa vôlei de praia como aproximação."
+    },
+    {
+      "id": "tenis",
+      "nome": "Tênis (simples)",
+      "met": 8.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15690",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros"
+      ]
+    },
+    {
+      "id": "tenis_duplas",
+      "nome": "Tênis (duplas)",
+      "met": 6.0,
+      "categoria": "esporte",
+      "intensidade": "moderada",
+      "codigo_compendium": "15680",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "beach_tennis",
+      "nome": "Beach tennis",
+      "met": 6.0,
+      "categoria": "esporte",
+      "intensidade": "moderada",
+      "codigo_compendium": "15680",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros"
+      ],
+      "aproximacao": "Usa tênis em duplas como aproximação."
+    },
+    {
+      "id": "handebol",
+      "nome": "Handebol",
+      "met": 12.0,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15350",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros"
+      ]
+    },
+    {
+      "id": "natacao_leve",
+      "nome": "Natação (lazer)",
+      "met": 6.0,
+      "categoria": "natacao",
+      "intensidade": "moderada",
+      "codigo_compendium": "18350",
+      "grupos_afetados": [
+        "costas",
+        "ombros"
+      ]
+    },
+    {
+      "id": "natacao_moderada",
+      "nome": "Natação crawl moderada",
+      "met": 5.8,
+      "categoria": "natacao",
+      "intensidade": "moderada",
+      "codigo_compendium": "18230",
+      "grupos_afetados": [
+        "costas",
+        "ombros",
+        "triceps"
+      ]
+    },
+    {
+      "id": "natacao_intensa",
+      "nome": "Natação crawl rápida",
+      "met": 9.8,
+      "categoria": "natacao",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "18310",
+      "grupos_afetados": [
+        "costas",
+        "ombros",
+        "triceps"
+      ]
+    },
+    {
+      "id": "surfe",
+      "nome": "Surfe",
+      "met": 3.0,
+      "categoria": "esporte",
+      "intensidade": "moderada",
+      "codigo_compendium": "18220",
+      "grupos_afetados": [
+        "costas",
+        "ombros"
+      ]
+    },
+    {
+      "id": "escalada",
+      "nome": "Escalada",
+      "met": 7.5,
+      "categoria": "esporte",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15535",
+      "grupos_afetados": [
+        "costas",
+        "biceps",
+        "antebraco"
+      ]
+    },
+    {
+      "id": "skate",
+      "nome": "Skate",
+      "met": 5.0,
+      "categoria": "esporte",
+      "intensidade": "moderada",
+      "codigo_compendium": "15570",
+      "grupos_afetados": [
+        "quadriceps",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "jiu_jitsu",
+      "nome": "Jiu-jitsu",
+      "met": 10.3,
+      "categoria": "luta",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15430",
+      "grupos_afetados": [
+        "costas",
+        "antebraco",
+        "biceps",
+        "abdomen",
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "muay_thai",
+      "nome": "Muay thai",
+      "met": 10.3,
+      "categoria": "luta",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15430",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros",
+        "abdomen"
+      ]
+    },
+    {
+      "id": "mma",
+      "nome": "MMA",
+      "met": 10.3,
+      "categoria": "luta",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15430",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros",
+        "costas",
+        "abdomen"
+      ]
+    },
+    {
+      "id": "judo",
+      "nome": "Judô",
+      "met": 10.3,
+      "categoria": "luta",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15430",
+      "grupos_afetados": [
+        "costas",
+        "antebraco",
+        "quadriceps",
+        "gluteos"
+      ]
+    },
+    {
+      "id": "karate_taekwondo",
+      "nome": "Karatê / taekwondo",
+      "met": 10.3,
+      "categoria": "luta",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15430",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "artes_marciais_leve",
+      "nome": "Artes marciais (ritmo leve / iniciante)",
+      "met": 5.3,
+      "categoria": "luta",
+      "intensidade": "moderada",
+      "codigo_compendium": "15425",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "capoeira",
+      "nome": "Capoeira",
+      "met": 8.0,
+      "categoria": "luta",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15430",
+      "grupos_afetados": [
+        "quadriceps",
+        "posteriores",
+        "gluteos",
+        "panturrilhas",
+        "ombros"
+      ],
+      "aproximacao": "Sem código próprio; estimativa abaixo das lutas (10,3) por ter mais pausas."
+    },
+    {
+      "id": "boxe_saco",
+      "nome": "Boxe (saco de pancada)",
+      "met": 5.5,
+      "categoria": "luta",
+      "intensidade": "moderada",
+      "codigo_compendium": "15110",
+      "grupos_afetados": [
+        "ombros",
+        "abdomen"
+      ]
+    },
+    {
+      "id": "boxe_sparring",
+      "nome": "Boxe (sparring)",
+      "met": 7.8,
+      "categoria": "luta",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15120",
+      "grupos_afetados": [
+        "ombros",
+        "abdomen",
+        "panturrilhas"
+      ]
+    },
+    {
+      "id": "boxe_luta",
+      "nome": "Boxe (luta no ringue)",
+      "met": 12.8,
+      "categoria": "luta",
+      "intensidade": "vigorosa",
+      "codigo_compendium": "15100",
+      "grupos_afetados": [
+        "ombros",
+        "abdomen",
+        "panturrilhas"
+      ]
+    }
+  ]
+}
