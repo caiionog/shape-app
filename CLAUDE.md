@@ -23,5 +23,11 @@ React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion,
 - Componentes base em `src/components/ui.tsx`: Card, Button, Input, Segmented, Chip, Badge, Ring, Bar, Sheet, Stepper, Empty.
 - Mobile: barra inferior flutuante. Desktop (≥ lg): barra lateral.
 
+## Corpo 3D
+- Medidas em `src/lib/anatomia.ts` (só TypeScript), shader em `src/lib/shaderCorpo.ts`, contexto WebGL único e giro em `src/lib/motor3d.ts`, componente em `src/components/Corpo3D.tsx`.
+- Os índices de elipsoides e cones em `anatomia.ts` (objetos `E` e `C`) precisam bater com os números usados no shader.
+- Para conferir mudanças visuais: `npm run dev` e abra `/dev/galeria.html` (todas as variações; `?yaw=` fixa o ângulo).
+- Sem WebGL2, o app cai no SVG de `components/Personagem.tsx`.
+
 ## Documentação
 `docs/` explica arquitetura, fórmulas, periodização, dieta automática, corpo e metas, dados e uso de IA. Atualize junto com o código.

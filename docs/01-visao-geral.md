@@ -11,7 +11,7 @@
 | Treino | Registro de séries (carga, repetições, RIR), "última vez" e 1RM estimado. Inclui 11 divisões de treino ranqueadas e a periodização em mesociclos com deload. |
 | Dieta | Diário manual por refeição e plano automático que cabe no orçamento e segue o objetivo, inclusive bulking agressivo com comida "suja". Permite trocar alimentos e gera lista de compras. |
 | Evolução | Peso e tendência, ritmo real vs. alvo, volume semanal e frequência por grupo muscular vs. faixa-alvo (ajustada pela fadiga), fadiga, calorias, força e GET adaptativo. |
-| Perfil | Personagem que muda com o corpo (atual e meta), estado corporal, previsão da meta, objetivo recomendado, números, backup. |
+| Perfil | Corpo 3D que gira e muda com o seu corpo (atual e meta), estado corporal, previsão da meta, objetivo recomendado, números, backup. |
 
 ## Princípios
 
@@ -31,4 +31,5 @@
 | 01/12/2026 | Base de 130 exercícios e 71 atividades de cardio | `dados/exercicios.json`, `dados/cardios.json` |
 | 01/12/2026 | Primeira versão do app (v0.1) | Este repositório |
 | 01/12/2026 | v0.2: sem emojis, periodização, personagem, estimativa de gordura, meta de peso e de estado, recomendação de objetivo | Este repositório |
+| 01/12/2026 | v0.3: personagem 3D que gira (arrastar, Frente/Lado/Costas, giro automático), mulher atlética com seios e glúteos grandes | Este repositório |
 | — | Hospedagem no Cloudflare Pages: **adiada a pedido do Caio** | — |

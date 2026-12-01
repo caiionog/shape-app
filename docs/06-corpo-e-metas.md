@@ -1,4 +1,4 @@
-# 6. Corpo, personagem e metas (`src/lib/corpo.ts`, `src/components/Personagem.tsx`)
+# 6. Corpo, personagem e metas (`src/lib/corpo.ts`, `src/lib/anatomia.ts`, `src/components/Corpo3D.tsx`)
 
 ## Estimativa de % de gordura
 
@@ -27,14 +27,36 @@ Combina % de gordura e FFMI (índice de massa livre de gordura). Os limiares fem
 | Definido | 10–13% |
 | Atlético | 13–17% |
 
-## Personagem
+## Personagem 3D
 
-SVG paramétrico com dois controles de 0 a 1:
+![Variações do corpo 3D](img/personagens.jpg)
 
-- **gordura** = `(%gordura − ajuste_sexo − 6) / 28`: alarga cintura, quadril e membros, cria a barriga e apaga os gomos do abdômen;
-- **músculo** = `(FFMI − 17) / 8` (H) ou `(FFMI − 14) / 8` (M), ou derivado do IMC: alarga ombros, peito e braços e mostra peitoral e deltoides.
+![Frente, lado e costas](img/corpo3d-vistas.jpg)
 
-A altura escala o corpo (0,92–1,08). O personagem atual é verde e o da meta é ciano.
+O personagem é um **corpo 3D paramétrico** que gira. Dois controles de 0 a 1 definem o formato:
+
+- **gordura** = `(%gordura − ajuste_sexo − 6) / 28`: alarga cintura, quadril, coxas e braços, cria barriga e flancos, engrossa pescoço e queixo e apaga os gomos do abdômen;
+- **músculo** = `(FFMI − 17) / 8` (H) ou `(FFMI − 14) / 8` (M), ou derivado do IMC: alarga ombros, dorsais (V), peitoral, deltoides, trapézio, braços, quadríceps e panturrilhas.
+
+O sexo muda as proporções: ombros mais estreitos, cintura mais fina, quadril mais largo, **seios e glúteos grandes** (continuam grandes no corpo atlético, como pedido), top esportivo e rabo de cavalo. A altura escala o corpo (0,94–1,06). O corpo atual tem luz de contorno verde e o da meta, ciano.
+
+### Como girar
+
+- **Arrastar** com o mouse ou o dedo (horizontal). Ao soltar, o giro continua com inércia. Na vertical a página rola normalmente (`touch-action: pan-y`).
+- Botões **Frente**, **Lado** e **Costas** levam o corpo até a vista com animação.
+- Botão de **giro automático** (ligado ao abrir; desligado se o sistema pede menos movimento).
+- **Setas do teclado** giram 22,5° quando o corpo está em foco.
+- O corpo atual e o da meta **giram juntos**, para comparar do mesmo ângulo.
+- Na plataforma, as marcas e o ponto colorido giram com o corpo e indicam para onde ele está virado.
+
+### Como é feito
+
+- **Sem biblioteca 3D.** O corpo é um campo de distância (SDF) desenhado por *raymarching* num shader WebGL2 (`src/lib/shaderCorpo.ts`). Isso deixa a pele contínua e orgânica e custa ~29 kB no pacote (11 kB comprimidos), contra ~150 kB comprimidos do three.js.
+- `src/lib/anatomia.ts` monta o corpo com 22 elipsoides e 8 cones arredondados num esqueleto de 1,75 m (cabeça, tronco, peitoral ou seios, dorsais, deltoides, glúteos, braços, mãos, coxas, panturrilhas, pés). As partes se fundem com união suave (`smin`). Gomos do abdômen, sulco da coluna e umbigo são deslocamentos pequenos na superfície. Tudo que depende de gordura, músculo e sexo é calculado uma vez em TypeScript e vai para o shader como *uniforms*.
+- Luz de estúdio: luz principal com sombra suave, preenchimento azulado, contorno na cor de destaque, oclusão de ambiente, mapeamento de tons ACES e antisserrilhado pela distância mínima ao raio. A sombra no chão é calculada pelo próprio corpo.
+- **Desempenho:** um único contexto WebGL fora da tela (`src/lib/motor3d.ts`) desenha todos os corpos e cada visualizador copia a imagem para seu canvas, então o shader compila uma vez só. O corpo só é redesenhado quando gira ou muda; para fora da tela (IntersectionObserver) ou com a aba oculta. Volumes envolventes por grupo (cabeça, tronco, braço, perna) evitam calcular partes longe do raio. Se o aparelho não acompanha, a resolução cai enquanto o corpo gira e volta ao parar.
+- **Sem WebGL2**, ou se o contexto for perdido, o app mostra o personagem 2D em SVG (`src/components/Personagem.tsx`).
+- Para ver todas as variações lado a lado: `npm run dev` e abra `http://localhost:5173/dev/galeria.html` (aceita `?yaw=1.57` e `?so=Mulher`).
 
 ## Meta
 

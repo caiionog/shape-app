@@ -11,6 +11,7 @@
 | Animação | Motion (`motion/react`) | Transições de tela, indicadores com `layoutId`, sheets com mola. |
 | Dados locais | Dexie 4 (IndexedDB) + `dexie-react-hooks` | Offline; `useLiveQuery` re-renderiza quando o banco muda. |
 | Gráficos | Recharts 3 | Peso, fadiga, calorias. Carregado sob demanda (lazy) na aba Evolução. |
+| 3D | WebGL2 puro (shader próprio, sem biblioteca) | Corpo 3D por raymarching de SDF; ~11 kB comprimidos. Ver [06](06-corpo-e-metas.md). |
 | PWA | vite-plugin-pwa (Workbox) | Manifesto, ícones, service worker com cache de todos os assets. |
 | Ícones | lucide-react | Traço fino, consistente. |
 | Fonte | Inter Variable (`@fontsource-variable/inter`) | Embutida, funciona offline. |
@@ -19,6 +20,7 @@
 
 ```
 app/
+├── dev/galeria.html      galeria de desenvolvimento com todas as variações do corpo 3D
 ├── docs/                 documentação (este diretório)
 ├── public/               favicon.svg, ícones PWA
 ├── scripts/sync-data.mjs copia ../dados/*.json para src/data antes do dev/build
@@ -28,7 +30,8 @@ app/
     │   ├── ui.tsx        design system
     │   ├── sheets.tsx    check-in, peso, cardio, seletor de alimento e de exercício
     │   ├── Corpo.tsx     estimativa de gordura, personagem atual/meta, escolha de meta
-    │   ├── Personagem.tsx  personagem SVG paramétrico
+    │   ├── Corpo3D.tsx   corpo 3D que gira (arrastar, Frente/Lado/Costas, giro automático)
+    │   ├── Personagem.tsx  personagem SVG, usado quando não há WebGL2
     │   └── Periodizacao.tsx cartão e ajustes da periodização
     ├── data/             JSONs de alimentos, exercícios e cardios
     ├── lib/
@@ -37,6 +40,9 @@ app/
     │   ├── hooks.ts      consultas reativas e metas do dia
     │   ├── science.ts    TMB, GET, metas, tendência de peso, volume, fadiga
     │   ├── corpo.ts      % gordura, estado corporal, meta, recomendação de objetivo
+    │   ├── anatomia.ts   medidas do corpo 3D a partir de gordura, músculo e sexo
+    │   ├── shaderCorpo.ts shader WebGL2 do corpo (raymarching de SDF)
+    │   ├── motor3d.ts    contexto WebGL compartilhado e estado do giro
     │   ├── periodizacao.ts mesociclos, RIR, volume, deload, DUP
     │   ├── splits.ts     11 divisões de treino e o ranqueamento
     │   ├── dietGen.ts    gerador de dieta por orçamento

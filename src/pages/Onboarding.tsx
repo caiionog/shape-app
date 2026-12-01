@@ -108,7 +108,7 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
             {step === 2 && (
               <>
                 <Header kicker="Gordura corporal" title="Como está seu corpo hoje?" sub="Não precisa ser exato. Isso define seu personagem, o seu estado e o objetivo que faz mais sentido." />
-                <div className="grid items-start gap-5 sm:grid-cols-[1fr_170px]">
+                <div className="grid items-start gap-5 sm:grid-cols-[1fr_240px]">
                   <EstimativaGordura p={p} onChange={(bf, fonte) => setP((x) => ({ ...x, gorduraPct: bf, gorduraFonte: bf === undefined ? undefined : fonte, meta: undefined }))} />
                   <CorpoAtual p={p} peso={p.pesoInicial} className="order-first sm:order-none" />
                 </div>

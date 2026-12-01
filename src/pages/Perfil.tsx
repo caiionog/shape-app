@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowRight, Cloud, Download, Pencil, RotateCcw, Sparkles, Upload } from 'lucide-react'
+import { Cloud, Download, Pencil, RotateCcw, Sparkles, Upload } from 'lucide-react'
 import type { Tab } from '../App'
 import { Badge, Button, Card, SectionTitle, Sheet, brl, cn, fmt } from '../components/ui'
 import { db, exportAll, importAll, resetAll } from '../lib/db'
@@ -8,7 +8,7 @@ import { NIVEL_ATIVIDADE, OBJETIVOS, ffmi, imc } from '../lib/science'
 import { SPLIT_MAP } from '../lib/splits'
 import type { Objetivo, Profile } from '../lib/types'
 import Onboarding from './Onboarding'
-import { Personagem } from '../components/Personagem'
+import { ControlesGiro, Corpo3D, useGiro } from '../components/Corpo3D'
 import { EscolhaMeta, EstimativaGordura, personagemDe, personagemMeta } from '../components/Corpo'
 import { ESTADOS, bfEstimado, estadoCorporal, metaPadrao, previsaoMeta, recomendarObjetivo, type EstadoId } from '../lib/corpo'
 
@@ -19,6 +19,7 @@ export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) =
   const [sheet, setSheet] = useState<'gordura' | 'meta' | null>(null)
   const [draft, setDraft] = useState<Profile>(profile)
   const fileRef = useRef<HTMLInputElement>(null)
+  const giro = useGiro()
   if (editing) return <div className="-mx-4 sm:-mx-6"><Onboarding initial={profile} onDone={() => setEditing(false)} /></div>
   const peso = metas?.peso ?? profile.pesoInicial
   const f = ffmi(peso, profile.alturaCm, profile.gorduraPct)
@@ -53,22 +54,26 @@ export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) =
       <Card className="relative mb-4 overflow-hidden">
         <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-lime/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-0 h-64 w-64 rounded-full bg-cyan/10 blur-3xl" />
-        <SectionTitle action={<div className="flex gap-2"><Button size="sm" variant="secondary" onClick={() => { setDraft(profile); setSheet('gordura') }}>% de gordura</Button><Button size="sm" variant="secondary" onClick={() => { setDraft(profile); setSheet('meta') }}>Mudar meta</Button></div>}>
+        <SectionTitle action={<div className="flex gap-2"><Button size="sm" variant="secondary" className="whitespace-nowrap" onClick={() => { setDraft(profile); setSheet('gordura') }}><span className="sm:hidden">Gordura</span><span className="hidden sm:inline">% de gordura</span></Button><Button size="sm" variant="secondary" className="whitespace-nowrap" onClick={() => { setDraft(profile); setSheet('meta') }}><span className="sm:hidden">Meta</span><span className="hidden sm:inline">Mudar meta</span></Button></div>}>
           Seu corpo
         </SectionTitle>
-        <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto_1fr_1.2fr]">
-          <div className="flex flex-col items-center text-center">
-            <Personagem sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} className="h-60 w-auto" />
-            <p className="mt-2 text-xs text-zinc-500">Agora</p>
-            <p className="text-lg font-semibold">{ESTADOS[estado].nome}</p>
-            <p className="text-sm text-zinc-400 tabular">{fmt(peso, 1)} kg · ~{fmt(bf)}% gordura</p>
-          </div>
-          <ArrowRight className="mx-auto hidden text-zinc-600 md:block" />
-          <div className="flex flex-col items-center text-center">
-            <Personagem sexo={profile.sexo} gordura={parMeta.gordura} musculo={parMeta.musculo} alturaCm={profile.alturaCm} tom="cyan" className="h-60 w-auto" />
-            <p className="mt-2 text-xs text-zinc-500">Meta</p>
-            <p className="text-lg font-semibold text-cyan">{ESTADOS[meta.estado as EstadoId].nome}</p>
-            <p className="text-sm text-zinc-400 tabular">{fmt(meta.pesoKg, 1)} kg · ~{ESTADOS[meta.estado as EstadoId].bf[profile.sexo]}% gordura</p>
+        <div className="relative grid items-center gap-6 md:grid-cols-[1.6fr_1fr]">
+          <div>
+            <div className="grid grid-cols-2 gap-2 sm:gap-4">
+              <div className="flex flex-col items-center text-center">
+                <Corpo3D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} giro={giro} rotulo="Seu corpo agora" className="h-72 w-full sm:h-80" />
+                <p className="mt-1 text-xs text-zinc-500">Agora</p>
+                <p className="text-base font-semibold sm:text-lg">{ESTADOS[estado].nome}</p>
+                <p className="text-xs text-zinc-400 tabular sm:text-sm">{fmt(peso, 1)} kg · ~{fmt(bf)}% gordura</p>
+              </div>
+              <div className="flex flex-col items-center text-center">
+                <Corpo3D sexo={profile.sexo} gordura={parMeta.gordura} musculo={parMeta.musculo} alturaCm={profile.alturaCm} tom="cyan" giro={giro} rotulo="Seu corpo na meta" className="h-72 w-full sm:h-80" />
+                <p className="mt-1 text-xs text-zinc-500">Meta</p>
+                <p className="text-base font-semibold text-cyan sm:text-lg">{ESTADOS[meta.estado as EstadoId].nome}</p>
+                <p className="text-xs text-zinc-400 tabular sm:text-sm">{fmt(meta.pesoKg, 1)} kg · ~{ESTADOS[meta.estado as EstadoId].bf[profile.sexo]}% gordura</p>
+              </div>
+            </div>
+            <ControlesGiro giro={giro} className="mt-3" />
           </div>
           <div className="space-y-3">
             <div className="rounded-2xl bg-white/[0.04] p-4">

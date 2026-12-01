@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Badge, Input, Segmented, cn, fmt } from './ui'
-import { Personagem } from './Personagem'
+import { ControlesGiro, Corpo3D, useGiro } from './Corpo3D'
 import { ESTADOS, ESTADOS_META, PERGUNTAS, bfEstimado, bfMarinha, bfQuestionario, estadoCorporal, parametrosPersonagem, pesoParaEstado, type EstadoId } from '../lib/corpo'
 import { ffmi, imc } from '../lib/science'
 import type { Profile, Sexo } from '../lib/types'
@@ -74,9 +74,11 @@ export function CorpoAtual({ p, peso, className }: { p: Profile; peso: number; c
   const par = personagemDe(p, peso)
   const est = estadoCorporal(p, peso)
   const bf = bfEstimado(p, peso)
+  const giro = useGiro()
   return (
     <div className={cn('flex flex-col items-center', className)}>
-      <Personagem sexo={p.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={p.alturaCm} className="h-56 w-auto" />
+      <Corpo3D sexo={p.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={p.alturaCm} giro={giro} rotulo="Seu corpo" className="h-60 w-full max-w-[240px] sm:h-72" />
+      <ControlesGiro giro={giro} className="mt-2" />
       <Badge tone="lime" className="mt-2">{ESTADOS[est].nome}</Badge>
       <p className="mt-1 text-xs text-zinc-500 tabular">~{fmt(bf)}% de gordura{p.gorduraPct ? '' : ' (estimado pelo IMC)'}</p>
     </div>
@@ -91,19 +93,23 @@ export function EscolhaMeta({ p, peso, onChange }: { p: Profile; peso: number; o
   const pesoMeta = meta.pesoKg || sugeridos[meta.estado as EstadoId]
   const par = personagemDe(p, peso)
   const parMeta = personagemMeta(p.sexo, meta.estado as EstadoId)
+  const giro = useGiro()
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-2 rounded-3xl border border-white/[0.07] bg-white/[0.03] p-4">
+      <div className="rounded-3xl border border-white/[0.07] bg-white/[0.03] p-4">
+      <div className="grid grid-cols-2 gap-2">
         <div className="text-center">
-          <Personagem sexo={p.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={p.alturaCm} className="mx-auto h-44 w-auto" />
+          <Corpo3D sexo={p.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={p.alturaCm} giro={giro} rotulo="Seu corpo agora" className="mx-auto h-64 w-full" />
           <p className="mt-1 text-xs text-zinc-500">Agora</p>
           <p className="font-semibold">{ESTADOS[atual].nome} · {fmt(peso, 1)} kg</p>
         </div>
         <div className="text-center">
-          <Personagem sexo={p.sexo} gordura={parMeta.gordura} musculo={parMeta.musculo} alturaCm={p.alturaCm} tom="cyan" className="mx-auto h-44 w-auto" />
+          <Corpo3D sexo={p.sexo} gordura={parMeta.gordura} musculo={parMeta.musculo} alturaCm={p.alturaCm} tom="cyan" giro={giro} rotulo="Seu corpo na meta" className="mx-auto h-64 w-full" />
           <p className="mt-1 text-xs text-zinc-500">Meta</p>
           <p className="font-semibold text-cyan">{ESTADOS[meta.estado as EstadoId].nome} · {fmt(pesoMeta, 1)} kg</p>
         </div>
+      </div>
+      <ControlesGiro giro={giro} className="mt-3" />
       </div>
       <div className="space-y-2">
         {ESTADOS_META.map((e) => (
