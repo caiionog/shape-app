@@ -12,6 +12,10 @@ Primeiro módulo do **Assistente Pessoal**. Documentação completa em [`docs/`]
 8. [Inteligência artificial](docs/08-ia.md)
 9. [Próximos passos](docs/09-roadmap.md)
 
+![Celular](docs/img/celular.jpg)
+
+![Perfil no desktop](docs/img/desktop-perfil.jpg)
+
 React + Vite + TypeScript, Tailwind CSS v4, Motion, Dexie (IndexedDB, offline), Recharts, vite-plugin-pwa. Interface em português (Brasil), feita para celular e desktop.
 
 ## Rodar
