@@ -28,6 +28,43 @@ export interface Profile {
   criadoEm: string
   /** GET ajustado pelo peso real (kcal), quando houver dados suficientes */
   getAdaptativo?: number
+  /** Itens equipados no avatar, por slot */
+  visual?: Partial<Record<'top' | 'short' | 'cintura' | 'punhos' | 'cabeca' | 'pes', string>>
+  /** Conquistas já obtidas (id → data). Fica salvo para o item não sumir se um registro for apagado. */
+  conquistas?: Record<string, string>
+  /** O que o cartão de amigo mostra além do avatar */
+  compartilhar?: { peso: boolean; gordura: boolean }
+}
+
+/** Conta do usuário. Hoje fica só no aparelho; com o Supabase ligado, vira a conta da nuvem. */
+export interface Conta {
+  id: 'me'
+  usuario: string
+  nome: string
+  email: string
+  criadoEm: string
+  modo: 'local' | 'nuvem'
+  /** id do usuário no Supabase (auth.users.id), quando houver */
+  nuvemId?: string
+}
+
+/** Cartão público de um amigo (vem do código que ele compartilhou) */
+export interface Amigo {
+  usuario: string
+  nome: string
+  sexo: Sexo
+  alturaCm: number
+  gordura: number
+  musculo: number
+  estado: string
+  visual: Profile['visual']
+  recordes: { supino: number; agachamento: number; terra: number }
+  treinos: number
+  conquistas: string[]
+  pesoKg?: number
+  bf?: number
+  geradoEm: string
+  adicionadoEm: string
 }
 
 export interface WeightEntry { id?: number; date: string; kg: number }

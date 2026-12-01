@@ -25,17 +25,17 @@ const NOMES_E = [
   // cabelo
   'cabeloCap', 'prendedor',
   // tronco superior
-  'trapMeio', 'costelas', 'peito1', 'peito2', 'dorsal', 'escapula', 'deltoide', 'deltAnt', 'deltPost',
+  'trapMeio', 'costelas', 'peito1', 'peito2', 'dorsal', 'escapula', 'infraespinhal', 'redondoMaior', 'deltoide', 'deltAnt', 'deltPost',
   // tronco inferior
   'abdomen', 'barriga', 'flanco', 'obliquo', 'pelve', 'gluteo', 'gluteoMedio', 'quadril',
   // braço
   'biceps', 'braquial', 'tricepsLongo', 'tricepsLateral',
   // antebraço e mão
-  'braquiorradial', 'flexores', 'palma',
+  'braquiorradial', 'flexores', 'extensores', 'palma',
   // coxa
   'vastoLateral', 'retoFemoral', 'vastoMedial', 'adutor', 'isquio', 'culote',
   // perna e pé
-  'patela', 'tibialAnt', 'gastroMed', 'gastroLat', 'calcanhar', 'peCorpo', 'dedosPe', 'maleolo',
+  'patela', 'tibialAnt', 'soleo', 'gastroMed', 'gastroLat', 'calcanhar', 'peCorpo', 'dedosPe', 'maleolo',
 ] as const
 const NOMES_C = [
   'nariz', 'rabo1', 'rabo2', 'rabo3',
@@ -44,6 +44,12 @@ const NOMES_C = [
   'coxa', 'canela',
 ] as const
 type NomeE = (typeof NOMES_E)[number]
+/** Músculos (não estrutura): a união deles encurta com a definição */
+const MUSCULOS = new Set<string>([
+  'deltoide', 'deltAnt', 'deltPost', 'dorsal', 'escapula', 'infraespinhal', 'redondoMaior', 'trapMeio', 'obliquo',
+  'gluteo', 'gluteoMedio', 'biceps', 'braquial', 'tricepsLongo', 'tricepsLateral', 'braquiorradial', 'flexores', 'extensores',
+  'vastoLateral', 'retoFemoral', 'vastoMedial', 'adutor', 'isquio', 'patela', 'tibialAnt', 'soleo', 'gastroMed', 'gastroLat',
+])
 type NomeC = (typeof NOMES_C)[number]
 export const N_E = NOMES_E.length
 export const N_C = NOMES_C.length
@@ -57,15 +63,15 @@ const IC = Object.fromEntries(NOMES_C.map((n, i) => [n, i])) as Record<NomeC, nu
  */
 interface GrupoDef { nome: string; k: number; membros: string[] }
 export const GRUPOS: GrupoDef[] = [
-  { nome: 'troncoSup', k: 0.05, membros: ['e:costelas', 'c:pescoco', 'c:ecm', 'c:trapezio', 'e:trapMeio', 'c:clavicula', 'e:dorsal', 'e:escapula', 'e:deltoide', 'e:deltAnt', 'e:deltPost', 'e:peito2', 'e:peito1', '!d += relevo(q);'] },
+  { nome: 'troncoSup', k: 0.05, membros: ['e:costelas', 'c:pescoco', 'c:ecm', 'c:trapezio', 'e:trapMeio', 'c:clavicula', 'e:dorsal', 'e:escapula', 'e:infraespinhal', 'e:redondoMaior', 'e:deltoide', 'e:deltAnt', 'e:deltPost', 'e:peito2', 'e:peito1', '!d += relevo(q);'] },
   { nome: 'troncoInf', k: 0.08, membros: ['e:abdomen', 'e:pelve', 'e:barriga', 'e:flanco', 'e:obliquo', 'e:gluteoMedio', 'e:quadril', 'e:gluteo', '!d += relevo(q);'] },
   { nome: 'cabeca', k: 0.03, membros: ['e:cranio', 'e:boca', 'e:mandibula', 'e:queixo', 'e:macas', 'e:sobrancelha', '-e:orbita', 'c:nariz', 'e:narizPonta', 'e:narina', 'e:labioSup', 'e:labioInf', 'e:orelha'] },
   { nome: 'cabelo', k: 0.02, membros: ['e:cabeloCap', '!d = -smin(-d, -(uHair.x * q.y + uHair.y * q.z + uHair.z), 0.02);', 'c:rabo1', 'c:rabo2', 'c:rabo3', 'e:prendedor'] },
   { nome: 'braco', k: 0.03, membros: ['c:braco', 'e:biceps', 'e:braquial', 'e:tricepsLongo', 'e:tricepsLateral'] },
-  { nome: 'antebraco', k: 0.03, membros: ['c:antebraco', 'e:braquiorradial', 'e:flexores'] },
+  { nome: 'antebraco', k: 0.03, membros: ['c:antebraco', 'e:braquiorradial', 'e:flexores', 'e:extensores'] },
   { nome: 'mao', k: 0.006, membros: ['e:palma', 'c:indicador', 'c:medio', 'c:anelar', 'c:minimo', 'c:polegar'] },
   { nome: 'coxa', k: 0.04, membros: ['c:coxa', 'e:adutor', 'e:isquio', 'e:vastoLateral', 'e:retoFemoral', 'e:vastoMedial', 'e:culote'] },
-  { nome: 'canela', k: 0.03, membros: ['c:canela', 'e:patela', 'e:tibialAnt', 'e:gastroMed', 'e:gastroLat'] },
+  { nome: 'canela', k: 0.03, membros: ['c:canela', 'e:patela', 'e:tibialAnt', 'e:soleo', 'e:gastroMed', 'e:gastroLat'] },
   { nome: 'pe', k: 0.025, membros: ['e:maleolo', 'e:calcanhar', 'e:peCorpo', 'e:dedosPe'] },
 ]
 export const N_G = GRUPOS.length
@@ -169,6 +175,7 @@ export interface Anatomia {
   roupaShort: [number, number, number, number] // cintura, barra, -, gordura
   cabelo: [number, number, number, number] // plano da linha do cabelo (a·y + b·z + c), y mínimo do cabelo raspado
   limites: [number, number, number, number] // topo, raio do cilindro envolvente, -, -
+  marcas: Float32Array // 2 vec4: punho (x, y, z) e centro da cabeça (y); direção do antebraço e escala da cabeça
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
@@ -253,11 +260,16 @@ export function anatomia(sexo: Sexo, gordura: number, musculo: number): Anatomia
     el.peito1 = { c: [0.07 + 0.004 * m, 1.252 - 0.016 * g, 0.088 + 0.012 * g], r: [0.064 + 0.008 * m + 0.028 * g, 0.061 + 0.006 * m + 0.026 * g, 0.06 + 0.008 * m + 0.028 * g], rz: -0.14, k: 0.05 }
     el.peito2 = { c: [0.064, 1.302, 0.064], r: [0.06 + 0.006 * m + 0.02 * g, 0.056 + 0.02 * g, 0.042 + 0.02 * g], rz: -0.12, k: 0.05 }
   } else {
-    el.peito1 = { c: [0.068 + 0.012 * m, 1.322 - 0.03 * g, 0.058 + 0.012 * m + 0.022 * g], r: [0.07 + 0.02 * m + 0.016 * g, 0.052 + 0.01 * m + 0.02 * g, 0.04 + 0.022 * m + 0.02 * g], rz: 0.22, k: 0.03 }
+    // Peitoral masculino: placa larga e achatada sobre as costelas, com borda de baixo marcada
+    // (inclinado: a parte de cima entra no tórax e a de baixo sai, formando a borda inferior)
+    el.peito1 = { c: [0.07 + 0.012 * m, 1.315 - 0.03 * g, 0.066 + 0.012 * m + 0.02 * g], r: [0.08 + 0.022 * m + 0.016 * g, 0.064 + 0.012 * m + 0.02 * g, 0.036 + 0.014 * m + 0.022 * g], rz: 0.18, rx: -0.38, k: 0.035 }
     el.peito2 = { c: [0.13 + 0.02 * m, 1.356, 0.034], r: [0.04 + 0.01 * m, 0.03 + 0.008 * m, 0.026 + 0.01 * m], rz: 0.5, k: 0.03 }
   }
   el.dorsal = { c: [0.098 + 0.024 * m + 0.01 * g - 0.012 * F, 1.235, -0.035], r: [0.05 + 0.04 * m + 0.02 * g - 0.014 * F, 0.135, 0.07 + 0.012 * m + 0.01 * g], rz: -0.3, k: 0.07 }
   el.escapula = { c: [0.086 + 0.012 * m, 1.33, -0.082 - 0.005 * m], r: [0.05 + 0.012 * m - 0.008 * F, 0.05 + 0.008 * m, 0.024 + 0.012 * m - 0.006 * F], rz: 0.3, k: 0.035 }
+  // Infraespinhal e redondo maior: o relevo da escápula e a ponte até o dorsal, nas costas
+  el.infraespinhal = { c: [0.094 + 0.014 * m, 1.3, -0.084 - 0.008 * m], r: [0.04 + 0.012 * m - 0.008 * F, 0.04 + 0.006 * m, 0.016 + 0.012 * m - 0.005 * F], rz: 0.5, k: 0.025 }
+  el.redondoMaior = { c: [0.132 + 0.022 * m - 0.01 * F, 1.285, -0.062], r: [0.026 + 0.012 * m - 0.006 * F, 0.046, 0.022 + 0.012 * m - 0.005 * F], rz: 0.9, k: 0.03 }
   el.deltoide = { c: [sw + 0.012 + 0.008 * m * M, 1.392 + 0.005 * m, -0.006], r: [0.046 + 0.026 * m * (1 - 0.6 * F) + 0.012 * g - 0.012 * F, 0.068 + 0.016 * m * (1 - 0.5 * F) + 0.006 * g - 0.008 * F, 0.05 + 0.022 * m * (1 - 0.6 * F) + 0.01 * g - 0.01 * F], rz: 0.35, k: 0.045 + 0.02 * F }
   el.deltAnt = { c: [sw - 0.004 + 0.004 * m, 1.385, 0.036 + 0.01 * m - 0.008 * F], r: [0.024 + 0.01 * m - 0.006 * F, 0.046 + 0.008 * m, 0.022 + 0.01 * m - 0.008 * F], rz: 0.3, k: 0.03 }
   el.deltPost = { c: [sw - 0.002, 1.385, -0.044 - 0.008 * m + 0.008 * F], r: [0.024 + 0.01 * m - 0.006 * F, 0.044 + 0.008 * m, 0.02 + 0.008 * m - 0.008 * F], rz: 0.3, k: 0.03 }
@@ -295,6 +307,7 @@ export function anatomia(sexo: Sexo, gordura: number, musculo: number): Anatomia
   co.antebraco = { a: Co, b: Pu, r1: 0.036 + 0.012 * m + 0.014 * g - 0.009 * F, r2: 0.023 + 0.004 * m + 0.005 * g - 0.005 * F }
   el.braquiorradial = { c: soma(lerp3(Co, Pu, 0.22), [0.012, 0, 0.01]), r: [0.024 + 0.01 * m - 0.005 * F, 0.07, 0.024 + 0.008 * m - 0.005 * F], rz: angA }
   el.flexores = { c: soma(lerp3(Co, Pu, 0.28), [-0.012, 0, 0]), r: [0.026 + 0.01 * m + 0.006 * g - 0.006 * F, 0.08, 0.026 + 0.008 * m - 0.005 * F], rz: angA }
+  el.extensores = { c: soma(lerp3(Co, Pu, 0.3), [0.006, 0, -0.016]), r: [0.021 + 0.008 * m - 0.004 * F, 0.075, 0.02 + 0.008 * m - 0.004 * F], rz: angA }
   // Mão relaxada: palma virada para a coxa, dedos juntos e levemente curvados
   const ms = 1 - 0.1 * F
   el.palma = { c: soma(Pu, soma(escala(dir, 0.045 * ms), [-0.002, 0, 0.003])), r: [0.016 * ms, 0.045 * ms, 0.036 * ms], rz: angA }
@@ -328,6 +341,8 @@ export function anatomia(sexo: Sexo, gordura: number, musculo: number): Anatomia
   co.canela = { a: J, b: T, r1: 0.044 + 0.006 * m + 0.014 * g - 0.005 * F, r2: 0.026 + 0.003 * m + 0.007 * g - 0.004 * F }
   el.patela = { c: soma(J, [0, 0.012, 0.042]), r: [0.024 - 0.002 * F, 0.026, 0.014], k: 0.025 }
   el.tibialAnt = { c: soma(lerp3(J, T, 0.3), [0.016, 0, 0.022]), r: [0.018 + 0.006 * m - 0.003 * F, 0.1, 0.018 + 0.005 * m - 0.003 * F], rz: angP }
+  // Sóleo: alarga a parte de baixo da panturrilha, por baixo do gastrocnêmio
+  el.soleo = { c: soma(lerp3(J, T, 0.5), [0.008, 0, -0.018]), r: [0.03 + 0.008 * m + 0.01 * g - 0.006 * F, 0.1, 0.026 + 0.008 * m + 0.008 * g - 0.004 * F], rz: angP, k: 0.035 }
   el.gastroMed = { c: soma(lerp3(J, T, 0.3), [-0.014, 0, -0.03]), r: [0.034 + 0.014 * m + 0.012 * g - 0.007 * F, 0.09, 0.034 + 0.012 * m + 0.012 * g - 0.005 * F], rz: angP }
   el.gastroLat = { c: soma(lerp3(J, T, 0.24), [0.02, 0, -0.026]), r: [0.03 + 0.012 * m + 0.01 * g - 0.007 * F, 0.08, 0.03 + 0.01 * m + 0.01 * g - 0.005 * F], rz: angP }
   const ps = 1 - 0.08 * F
@@ -343,9 +358,11 @@ export function anatomia(sexo: Sexo, gordura: number, musculo: number): Anatomia
   const kGrupo: Record<string, number> = {}
   for (const gr of GRUPOS) for (const mb of gr.membros) if (!mb.startsWith('!')) kGrupo[mb.replace(/^-/, '')] = gr.k
   const suave = 1 + 0.8 * g // gordura deixa as transições mais macias
+  // Com definição, a união entre músculos fica mais curta: aparecem os sulcos entre eles
+  const sep = 1 - 0.35 * def
   NOMES_E.forEach((n, i) => {
     const e = el[n] ?? longeE
-    const k = (e.k ?? kGrupo[`e:${n}`] ?? 0.03) * suave
+    const k = (e.k ?? kGrupo[`e:${n}`] ?? 0.03) * suave * (MUSCULOS.has(n) ? sep : 1)
     dados.set([e.c[0], e.c[1], e.c[2], k, e.r[0], e.r[1], e.r[2], 0, Math.cos(e.rz ?? 0), Math.sin(e.rz ?? 0), Math.cos(e.rx ?? 0), Math.sin(e.rx ?? 0)], i * 12)
   })
   NOMES_C.forEach((n, i) => {
@@ -406,5 +423,6 @@ export function anatomia(sexo: Sexo, gordura: number, musculo: number): Anatomia
     roupaShort: [0.955 + 0.005 * F, 0.73 + 0.06 * F, 0, g],
     cabelo,
     limites: [topo + 0.01, raio + 0.02, 0, 0],
+    marcas: new Float32Array([Pu[0], Pu[1], Pu[2], hc[1], dir[0], dir[1], dir[2], hs]),
   }
 }

@@ -11,6 +11,7 @@ export interface Cena {
   anat: Anatomia
   escala: number
   acento: [number, number, number] // cor linear
+  roupa: Float32Array // itens equipados (blocoRoupa)
 }
 
 type Locs = Record<string, WebGLUniformLocation | null>
@@ -69,7 +70,7 @@ class Motor {
       return false
     }
     gl.useProgram(this.prog)
-    for (const n of ['uRelevo', 'uExtra', 'uTop', 'uShort', 'uHair', 'uLim', 'uCam', 'uAccent', 'uRes', 'uZero']) {
+    for (const n of ['uRelevo', 'uExtra', 'uTop', 'uShort', 'uHair', 'uLim', 'uCam', 'uAccent', 'uRes', 'uZero', 'uRoupa', 'uMarcas']) {
       this.locs[n] = gl.getUniformLocation(this.prog, n)
     }
     gl.uniform1i(this.locs.uZero, 0)
@@ -108,6 +109,8 @@ class Motor {
     gl.uniform4fv(L.uShort, a.roupaShort)
     gl.uniform4fv(L.uHair, a.cabelo)
     gl.uniform4fv(L.uLim, a.limites)
+    gl.uniform4fv(L.uMarcas, a.marcas)
+    gl.uniform4fv(L.uRoupa, cena.roupa)
     // Em telas estreitas a câmera recua para o corpo caber de lado
     const aspecto = w / h
     const dist = 5.3 * Math.max(1, 0.62 / aspecto)

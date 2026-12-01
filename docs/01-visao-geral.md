@@ -11,14 +11,16 @@
 | Treino | Registro de séries (carga, repetições, RIR), "última vez" e 1RM estimado. Inclui 11 divisões de treino ranqueadas e a periodização em mesociclos com deload. |
 | Dieta | Diário manual por refeição e plano automático que cabe no orçamento e segue o objetivo, inclusive bulking agressivo com comida "suja". Permite trocar alimentos e gera lista de compras. |
 | Evolução | Peso e tendência, ritmo real vs. alvo, volume semanal e frequência por grupo muscular vs. faixa-alvo (ajustada pela fadiga), fadiga, calorias, força e GET adaptativo. |
-| Perfil | Corpo 3D que gira e muda com o seu corpo (atual e meta), estado corporal, previsão da meta, objetivo recomendado, números, backup. |
+| Perfil | Corpo 3D que gira e muda com o seu corpo (atual e meta), estado corporal, previsão da meta, objetivo recomendado, números, conta, backup. |
+| Conquistas | 12 conquistas (constância, força, corpo, dieta) que dão itens para o avatar: regatas, shorts, cinturão, munhequeiras, faixa e tênis. 4 itens lendários, como a Regata do Centurião por 100 kg no supino. |
+| Amigos | Cadastro com `@usuário`, cartão de amigo por código e comparador de avatares e recordes lado a lado. |
 
 ## Princípios
 
 1. **Baseado em ciência**, com a fonte de cada número. Relatos de atletas e treinadores aparecem como inspiração e são sinalizados como tal.
 2. **Escolha do usuário, com recomendação.** O app sugere (divisão, objetivo, periodização) mas não impõe.
 3. **Offline primeiro.** Tudo grava no aparelho e funciona sem internet na academia.
-4. **Custo zero.** PWA estático e dados locais. Sincronização via Supabase (plano gratuito) fica para a próxima fase.
+4. **Custo zero.** PWA estático e dados locais. O banco do Supabase (plano gratuito) já está desenhado e testado ([10](10-social-e-nuvem.md)); a sincronização fica para a próxima fase.
 5. **Informa, não prescreve.** Há alertas para metas agressivas e avisos para menores, gestantes e pessoas com doenças.
 
 ## Histórico das decisões
@@ -33,4 +35,5 @@
 | 01/12/2026 | v0.2: sem emojis, periodização, personagem, estimativa de gordura, meta de peso e de estado, recomendação de objetivo | Este repositório |
 | 01/12/2026 | v0.3: personagem 3D que gira (arrastar, Frente/Lado/Costas, giro automático), mulher atlética com seios e glúteos grandes | Este repositório |
 | 01/12/2026 | v0.4: corpo 3D refeito com referências de escultura anatômica: homem com grupos musculares, mulheres mais femininas (cintura, quadril, seios em gota, glúteos), rosto de manequim | Este repositório |
+| 01/12/2026 | v0.5: músculos novos e sombreamento de sulcos (técnicas da skill `shader-dev`), conquistas com itens lendários no avatar, cadastro, amigos por código, comparador e migração SQL do Supabase com RLS | Este repositório |
 | — | Hospedagem no Cloudflare Pages: **adiada a pedido do Caio** | — |

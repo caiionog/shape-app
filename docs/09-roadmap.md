@@ -3,7 +3,9 @@
 | Prioridade | Item | Depende de |
 |---|---|---|
 | Alta | Publicar no Cloudflare Pages (build `npm run build`, saída `dist`) | Aprovação do Caio (adiado) |
-| Alta | Sincronização com Supabase (login, tabelas com RLS, sync ao abrir) | Conta Supabase |
+| Alta | Ligar o Supabase: aplicar as migrações (prontas e testadas), login por e-mail, `Servidor` com `supabase-js`, sync ao abrir, amizade pelo `@usuário` | Conta Supabase |
+| Média | Mais conquistas e itens (sequências maiores, recordes por grupo, temporadas) e escolha da cor da pele | — |
+| Média | Ranking entre amigos (força relativa ao peso, constância do mês) | Supabase |
 | Média | Testes automatizados (Vitest para `lib/`, Playwright para fluxos) | — |
 | Média | Editar e criar divisões próprias; trocar exercício por equivalente | — |
 | Média | Timer de descanso entre séries | — |

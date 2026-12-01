@@ -28,6 +28,12 @@ React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion,
 - O GLSL dos grupos é gerado de `GRUPOS` em `anatomia.ts` (`glslGrupos`/`glslFuncoes`); os parâmetros vão num bloco de uniforms. Para um músculo novo: nome em `NOMES_E`/`NOMES_C`, membro no grupo e medida em `anatomia()`.
 - Para conferir mudanças visuais: `npm run dev` e abra `/dev/galeria.html` (todas as variações; `?yaw=` fixa o ângulo).
 - Sem WebGL2, o app cai no SVG de `components/Personagem.tsx`.
+- Itens no corpo: `blocoRoupa()` em `lib/itens.ts` gera `uRoupa[9]`; o shader lê pela mesma posição (ver comentário em `itens.ts`). Na galeria, `?itens=id1,id2`.
+
+## Conquistas, amigos e Supabase
+- Catálogo em `src/lib/itens.ts`, regras em `src/lib/conquistas.ts`. Ao mudar um dos dois, rode `npm run sql:catalogo` para regerar `supabase/migrations/*_catalogo.sql` e ajuste as regras de `verificar_conquistas()` na migração inicial.
+- Migrações em `supabase/migrations/`; teste com `npm run test:sql` (PGlite, sem conta). Toda tabela nova precisa de RLS.
+- Não crie conta no Supabase nem publique no Cloudflare sem o Caio pedir.
 
 ## Documentação
-`docs/` explica arquitetura, fórmulas, periodização, dieta automática, corpo e metas, dados e uso de IA. Atualize junto com o código.
+`docs/` explica arquitetura, fórmulas, periodização, dieta automática, corpo e metas, dados, uso de IA, conquistas, amigos e nuvem. Atualize junto com o código.

@@ -1,9 +1,13 @@
 import { useRef, useState } from 'react'
-import { Cloud, Download, Pencil, RotateCcw, Sparkles, Upload } from 'lucide-react'
+import { ChevronRight, Cloud, Download, LogOut, Pencil, RotateCcw, Sparkles, Trophy, Upload, UserPlus } from 'lucide-react'
 import type { Tab } from '../App'
 import { Badge, Button, Card, SectionTitle, Sheet, brl, cn, fmt } from '../components/ui'
 import { db, exportAll, importAll, resetAll } from '../lib/db'
-import { useMetasDoDia } from '../lib/hooks'
+import { useConquistas, useConta, useMetasDoDia } from '../lib/hooks'
+import { CadastroSheet } from '../components/Conta'
+import { Amostra } from '../components/Itens'
+import { ITEM_MAP, RARIDADES } from '../lib/itens'
+import { servidorLocal } from '../lib/conta'
 import { NIVEL_ATIVIDADE, OBJETIVOS, ffmi, imc } from '../lib/science'
 import { SPLIT_MAP } from '../lib/splits'
 import type { Objetivo, Profile } from '../lib/types'
@@ -12,8 +16,11 @@ import { ControlesGiro, Corpo3D, useGiro } from '../components/Corpo3D'
 import { EscolhaMeta, EstimativaGordura, personagemDe, personagemMeta } from '../components/Corpo'
 import { ESTADOS, bfEstimado, estadoCorporal, metaPadrao, previsaoMeta, recomendarObjetivo, type EstadoId } from '../lib/corpo'
 
-export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) => void }) {
+export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: Tab) => void }) {
   const metas = useMetasDoDia()
+  const conq = useConquistas()
+  const conta = useConta()
+  const [cadastro, setCadastro] = useState(false)
   const [editing, setEditing] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [sheet, setSheet] = useState<'gordura' | 'meta' | null>(null)
@@ -61,13 +68,13 @@ export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) =
           <div>
             <div className="grid grid-cols-2 gap-2 sm:gap-4">
               <div className="flex flex-col items-center text-center">
-                <Corpo3D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} giro={giro} rotulo="Seu corpo agora" className="h-72 w-full sm:h-80" />
+                <Corpo3D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} giro={giro} rotulo="Seu corpo agora" visual={conq?.visual} className="h-72 w-full sm:h-80" />
                 <p className="mt-1 text-xs text-zinc-500">Agora</p>
                 <p className="text-base font-semibold sm:text-lg">{ESTADOS[estado].nome}</p>
                 <p className="text-xs text-zinc-400 tabular sm:text-sm">{fmt(peso, 1)} kg · ~{fmt(bf)}% gordura</p>
               </div>
               <div className="flex flex-col items-center text-center">
-                <Corpo3D sexo={profile.sexo} gordura={parMeta.gordura} musculo={parMeta.musculo} alturaCm={profile.alturaCm} tom="cyan" giro={giro} rotulo="Seu corpo na meta" className="h-72 w-full sm:h-80" />
+                <Corpo3D sexo={profile.sexo} gordura={parMeta.gordura} musculo={parMeta.musculo} alturaCm={profile.alturaCm} tom="cyan" giro={giro} rotulo="Seu corpo na meta" visual={conq?.visual} className="h-72 w-full sm:h-80" />
                 <p className="mt-1 text-xs text-zinc-500">Meta</p>
                 <p className="text-base font-semibold text-cyan sm:text-lg">{ESTADOS[meta.estado as EstadoId].nome}</p>
                 <p className="text-xs text-zinc-400 tabular sm:text-sm">{fmt(meta.pesoKg, 1)} kg · ~{ESTADOS[meta.estado as EstadoId].bf[profile.sexo]}% gordura</p>
@@ -93,6 +100,8 @@ export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) =
           </div>
         </div>
       </Card>
+
+      {conq && <ResumoConquistas conq={conq} sexo={profile.sexo} onAbrir={() => goTo('conquistas')} />}
 
       <div className="grid gap-4 md:grid-cols-2">
         <Card>
@@ -131,6 +140,26 @@ export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) =
         </Card>
 
         <Card>
+          <SectionTitle>Conta</SectionTitle>
+          {conta ? (
+            <>
+              <p className="font-semibold">{conta.nome} <span className="font-normal text-zinc-400">@{conta.usuario}</span></p>
+              <p className="text-sm text-zinc-400">{conta.email}</p>
+              <p className="mt-2 text-xs text-zinc-500">Conta salva neste aparelho desde {conta.criadoEm.split('-').reverse().join('/')}.</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button variant="secondary" size="sm" onClick={() => setCadastro(true)}><Pencil size={15} /> Editar</Button>
+                <Button variant="ghost" size="sm" onClick={() => servidorLocal.sair()}><LogOut size={15} /> Sair da conta</Button>
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-sm text-zinc-400">Crie uma conta para ter um @usuário, adicionar amigos e comparar avatares.</p>
+              <Button size="sm" className="mt-4" onClick={() => setCadastro(true)}><UserPlus size={15} /> Criar conta</Button>
+            </>
+          )}
+        </Card>
+
+        <Card>
           <SectionTitle>Seus dados</SectionTitle>
           <p className="text-sm text-zinc-400">Tudo fica salvo neste aparelho e funciona sem internet. Faça backup de vez em quando.</p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -143,7 +172,7 @@ export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) =
             }} />
           </div>
           <div className="mt-4 flex items-center gap-3 rounded-2xl border border-dashed border-white/10 px-4 py-3 text-sm text-zinc-400">
-            <Cloud size={18} className="shrink-0" /> Sincronização entre aparelhos (Supabase) chega em breve.
+            <Cloud size={18} className="shrink-0" /> Sincronização entre aparelhos (Supabase) chega em breve. O banco já está desenhado.
           </div>
         </Card>
 
@@ -169,6 +198,8 @@ export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) =
         <Button className="mt-4 w-full" onClick={async () => { await db.profile.update('me', { meta: draft.meta ?? meta }); setSheet(null) }}>Salvar meta</Button>
       </Sheet>
 
+      {conta !== null && <CadastroSheet key={cadastro ? 'aberto' : 'fechado'} open={cadastro} onClose={() => setCadastro(false)} conta={conta} nomeSugerido={profile.nome} />}
+
       <Sheet open={confirmReset} onClose={() => setConfirmReset(false)} title="Apagar tudo?">
         <p className="text-sm text-zinc-400">Isso remove perfil, treinos, refeições e pesagens deste aparelho. Não dá para desfazer. Exporte um backup antes, se quiser.</p>
         <div className="mt-5 flex gap-2">
@@ -177,6 +208,34 @@ export default function Perfil({ profile }: { profile: Profile; goTo: (t: Tab) =
         </div>
       </Sheet>
     </div>
+  )
+}
+
+function ResumoConquistas({ conq, sexo, onAbrir }: { conq: NonNullable<ReturnType<typeof useConquistas>>; sexo: Profile['sexo']; onAbrir: () => void }) {
+  const obtidas = conq.estados.filter((e) => e.obtida).length
+  const proxima = conq.estados.filter((e) => !e.obtida).sort((a, b) => b.progresso - a.progresso)[0]
+  const itemProx = proxima ? ITEM_MAP.get(proxima.conquista.item) : undefined
+  const equipados = Object.values(conq.visual).map((id) => ITEM_MAP.get(id!)).filter((x) => !!x)
+  return (
+    <button onClick={onAbrir} className="group mb-4 block w-full text-left">
+      <Card className="relative overflow-hidden transition group-hover:border-white/15">
+        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-amber/10 blur-3xl" />
+        <div className="relative flex flex-wrap items-center gap-4">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber/15 text-amber"><Trophy size={22} /></span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-zinc-400">Conquistas e itens</p>
+            <p className="font-semibold">{obtidas} de {conq.estados.length} conquistas{equipados.length ? ` · vestindo ${equipados.map((i) => i.nome).join(', ')}` : ''}</p>
+            {proxima && itemProx && (
+              <p className="mt-0.5 text-sm text-zinc-400">
+                Próxima: {proxima.conquista.descricao(sexo)} <span style={{ color: RARIDADES[itemProx.raridade].cor }}>{itemProx.nome}</span>
+              </p>
+            )}
+          </div>
+          {itemProx && <Amostra item={itemProx} className="hidden sm:grid" />}
+          <ChevronRight size={20} className="text-zinc-500 transition group-hover:translate-x-0.5 group-hover:text-zinc-300" />
+        </div>
+      </Card>
+    </button>
   )
 }
 

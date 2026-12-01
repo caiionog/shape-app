@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Dumbbell, Home, LineChart, Salad, UserRound } from 'lucide-react'
+import { Dumbbell, Home, LineChart, Salad, UserRound, Users } from 'lucide-react'
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { cn } from './components/ui'
 import { useProfile } from './lib/hooks'
@@ -9,19 +9,23 @@ import Treino from './pages/Treino'
 import Dieta from './pages/Dieta'
 const Evolucao = lazy(() => import('./pages/Evolucao'))
 import Perfil from './pages/Perfil'
+import Amigos from './pages/Amigos'
+import Conquistas from './pages/Conquistas'
+import { NovaConquista } from './components/Itens'
 
-export type Tab = 'hoje' | 'treino' | 'dieta' | 'evolucao' | 'perfil'
+export type Tab = 'hoje' | 'treino' | 'dieta' | 'evolucao' | 'amigos' | 'perfil' | 'conquistas'
 const TABS: { id: Tab; label: string; icon: typeof Home }[] = [
   { id: 'hoje', label: 'Hoje', icon: Home },
   { id: 'treino', label: 'Treino', icon: Dumbbell },
   { id: 'dieta', label: 'Dieta', icon: Salad },
   { id: 'evolucao', label: 'Evolução', icon: LineChart },
+  { id: 'amigos', label: 'Amigos', icon: Users },
   { id: 'perfil', label: 'Perfil', icon: UserRound },
 ]
 
 function readHash(): Tab {
   const h = location.hash.replace('#', '') as Tab
-  return TABS.some((t) => t.id === h) ? h : 'hoje'
+  return TABS.some((t) => t.id === h) || h === 'conquistas' ? h : 'hoje'
 }
 
 export default function App() {
@@ -40,7 +44,9 @@ export default function App() {
   if (profile === null) return <Splash />
   if (!profile) return <Onboarding />
 
-  const Page = { hoje: Hoje, treino: Treino, dieta: Dieta, evolucao: Evolucao, perfil: Perfil }[tab]
+  const Page = { hoje: Hoje, treino: Treino, dieta: Dieta, evolucao: Evolucao, amigos: Amigos, perfil: Perfil, conquistas: Conquistas }[tab]
+  // Conquistas é uma página do Perfil: o Perfil fica marcado na navegação
+  const marcada: Tab = tab === 'conquistas' ? 'perfil' : tab
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-[1400px]">
@@ -54,7 +60,7 @@ export default function App() {
           </div>
         </div>
         {TABS.map((t) => {
-          const active = t.id === tab
+          const active = t.id === marcada
           return (
             <button
               key={t.id}
@@ -80,11 +86,13 @@ export default function App() {
         </AnimatePresence>
       </main>
 
+      <NovaConquista profile={profile} />
+
       {/* Bottom nav (mobile/tablet) */}
       <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-safe lg:hidden">
         <div className="mx-auto mb-2 flex max-w-md items-center justify-between rounded-[26px] border border-white/10 bg-[#15151d]/85 p-1.5 shadow-[0_20px_50px_-12px_rgb(0_0_0/0.8)] backdrop-blur-2xl">
           {TABS.map((t) => {
-            const active = t.id === tab
+            const active = t.id === marcada
             return (
               <button key={t.id} onClick={() => setTab(t.id)} className="relative flex h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-[20px]" aria-label={t.label}>
                 {active && <motion.span layoutId="tab-active" className="absolute inset-0 rounded-[20px] bg-white/[0.08]" transition={{ type: 'spring', bounce: 0.25, duration: 0.5 }} />}

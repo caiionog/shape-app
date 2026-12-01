@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { Hand, Pause, RotateCw } from 'lucide-react'
 import { anatomia } from '../lib/anatomia'
+import { blocoRoupa, type Visual } from '../lib/itens'
 import { Giro, VISTAS, corLinear, obterMotor, suporta3D, type Cena, type Visualizador } from '../lib/motor3d'
 import type { Sexo } from '../lib/types'
 import { Personagem } from './Personagem'
@@ -19,25 +20,29 @@ export function useGiro(auto = true) {
  * Corpo 3D paramétrico. Gira arrastando (mouse ou dedo), com as setas do teclado,
  * pelos botões Frente/Lado/Costas ou sozinho. Sem WebGL2, mostra o personagem em 2D.
  */
-export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', giro, className, rotulo, estilo }: {
+export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', giro, className, rotulo, estilo, visual }: {
   sexo: Sexo; gordura: number; musculo: number; alturaCm?: number; tom?: 'lime' | 'cyan'; giro: Giro; className?: string; rotulo?: string; estilo?: CSSProperties
+  /** Itens equipados (regata, shorts, cinturão...) */
+  visual?: Visual
 }) {
   const caixa = useRef<HTMLDivElement>(null)
   const tela = useRef<HTMLCanvasElement>(null)
   const [modo, setModo] = useState<'carregando' | '3d' | '2d'>(() => (suporta3D() ? 'carregando' : '2d'))
   const anat = useMemo(() => anatomia(sexo, gordura, musculo), [sexo, gordura, musculo])
-  const cena = useRef<Cena>({ anat, escala: 1, acento: corLinear(ACENTO[tom]) })
+  const chaveVisual = JSON.stringify(visual ?? {})
+  const roupa = useMemo(() => blocoRoupa(JSON.parse(chaveVisual) as Visual), [chaveVisual])
+  const cena = useRef<Cena>({ anat, escala: 1, acento: corLinear(ACENTO[tom]), roupa })
   const vis = useRef<Visualizador | null>(null)
   const sem3d = modo === '2d'
 
-  cena.current = { anat, escala: Math.min(1.06, Math.max(0.94, alturaCm / 175)), acento: corLinear(ACENTO[tom]) }
+  cena.current = { anat, escala: Math.min(1.06, Math.max(0.94, alturaCm / 175)), acento: corLinear(ACENTO[tom]), roupa }
 
   useEffect(() => {
     if (vis.current) {
       vis.current.sujo = true
       giro.pedirQuadro()
     }
-  }, [anat, alturaCm, tom, giro])
+  }, [anat, alturaCm, tom, giro, roupa])
 
   useEffect(() => {
     if (sem3d) return

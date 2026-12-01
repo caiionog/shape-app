@@ -24,13 +24,17 @@ app/
 ├── docs/                 documentação (este diretório)
 ├── public/               favicon.svg, ícones PWA
 ├── scripts/sync-data.mjs copia ../dados/*.json para src/data antes do dev/build
+├── scripts/catalogo-sql.mjs gera a migração do catálogo de itens e conquistas
+├── supabase/migrations/  banco da nuvem (tabelas, RLS, funções); testes em supabase/testes
 └── src/
     ├── App.tsx           layout, navegação (barra inferior no celular, lateral no desktop), rotas por hash
     ├── components/
     │   ├── ui.tsx        design system
     │   ├── sheets.tsx    check-in, peso, cardio, seletor de alimento e de exercício
     │   ├── Corpo.tsx     estimativa de gordura, personagem atual/meta, escolha de meta
-    │   ├── Corpo3D.tsx   corpo 3D que gira (arrastar, Frente/Lado/Costas, giro automático)
+    │   ├── Corpo3D.tsx   corpo 3D que gira (arrastar, Frente/Lado/Costas, giro automático) e veste os itens
+    │   ├── Itens.tsx     amostra de item, selo de raridade, celebração de conquista nova
+    │   ├── Conta.tsx     cadastro (nome, @usuário, e-mail)
     │   ├── Personagem.tsx  personagem SVG, usado quando não há WebGL2
     │   └── Periodizacao.tsx cartão e ajustes da periodização
     ├── data/             JSONs de alimentos, exercícios e cardios
@@ -48,11 +52,15 @@ app/
     │   ├── dietGen.ts    gerador de dieta por orçamento
     │   ├── data.ts       carga dos JSONs, mapas e macros
     │   ├── date.ts       datas locais (YYYY-MM-DD)
+    │   ├── itens.ts      catálogo de itens, raridades e bloco de roupa do shader
+    │   ├── conquistas.ts regras das conquistas, recordes e progresso
+    │   ├── conta.ts      validação do cadastro e servidor local
+    │   ├── amigos.ts     código do cartão de amigo (montar, codificar, validar)
     │   └── nav.ts        ação pendente entre abas
-    └── pages/            Onboarding, Hoje, Treino, Dieta, Evolucao, Perfil
+    └── pages/            Onboarding, Hoje, Treino, Dieta, Evolucao, Amigos, Perfil, Conquistas
 ```
 
-## Modelo de dados (IndexedDB `shape-app`, versão 1)
+## Modelo de dados (IndexedDB `shape-app`, versão 2)
 
 | Tabela | Chave | Conteúdo |
 |---|---|---|
@@ -63,6 +71,10 @@ app/
 | `cardio` | `++id`, `date` | Atividade, minutos e kcal acima do repouso. |
 | `checkins` | `date` | Fadiga 1–10, sono (h), dor 1–5. |
 | `dietPlans` | `id = 'atual'` | Plano automático salvo. |
+| `conta` | `id = 'me'` | Cadastro local: nome, `@usuário`, e-mail (v0.5). |
+| `amigos` | `usuario` | Cartão de cada amigo: avatar, itens, recordes, conquistas (v0.5). |
+
+O perfil guarda também as conquistas ganhas (`conquistas`, com data), os itens vestidos (`visual`) e o que entra no cartão de amigo (`compartilhar`). O backup (`versao: 2`) leva conta e amigos e aceita backups da versão 1.
 
 Campos novos no perfil entram sem migração, porque o Dexie só indexa as chaves listadas.
 
