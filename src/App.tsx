@@ -47,7 +47,7 @@ export default function App() {
       {/* Sidebar (desktop) */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-1 border-r border-white/[0.06] px-4 py-6 lg:flex">
         <div className="mb-8 flex items-center gap-3 px-3">
-          <img src="/favicon.svg" alt="" className="h-9 w-9" />
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-9 w-9" />
           <div>
             <p className="font-semibold tracking-tight">Shape</p>
             <p className="text-xs text-zinc-500">Treino e dieta</p>
@@ -102,7 +102,7 @@ export default function App() {
 function Splash() {
   return (
     <div className="grid min-h-dvh place-items-center">
-      <motion.img src="/favicon.svg" className="h-16 w-16" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} />
+      <motion.img src={`${import.meta.env.BASE_URL}favicon.svg`} className="h-16 w-16" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} />
     </div>
   )
 }
