@@ -66,8 +66,22 @@ O sexo muda as proporções. Na mulher: ombros e trapézio menores, deltoides ma
 - **Pele (v0.5):** iluminação envolvente (*wrap lighting*), uma aproximação barata da luz que atravessa a pele, com um leve tom quente na borda da sombra. Itens dourados usam reflexo metálico na cor do item.
 - **Itens (v0.5):** regata, shorts, cinturão, munhequeiras, faixa de cabeça e tênis são pintados pelo shader sobre o corpo, a partir de um bloco de 9 vetores (`blocoRoupa` em `src/lib/itens.ts`). A posição do punho e da cabeça vem de `anatomia().marcas`. Na galeria, `?itens=regata_centuriao,cinturao_ferro` veste os itens. Ver [10](10-social-e-nuvem.md).
 - **Desempenho:** um único contexto WebGL fora da tela (`src/lib/motor3d.ts`) desenha todos os corpos e cada visualizador copia a imagem para seu canvas, então o shader compila uma vez só. O corpo só é redesenhado quando gira ou muda; para fora da tela (IntersectionObserver) ou com a aba oculta. Volumes envolventes por grupo (cabeça, tronco, braço, perna) evitam calcular partes longe do raio. Se o aparelho não acompanha, a resolução cai enquanto o corpo gira e volta ao parar.
-- **Sem WebGL2**, ou se o contexto for perdido, o app mostra o personagem 2D em SVG (`src/components/Personagem.tsx`).
+- **Sem WebGL2**, ou se o contexto for perdido, o app mostra o personagem 2D (abaixo).
 - Para ver todas as variações lado a lado: `npm run dev` e abra `http://localhost:5173/dev/galeria.html` (aceita `?yaw=1.57`, `?so=Mulher` e o tamanho de cada corpo com `?w=600&h=840`).
+
+## Personagem 2D (v0.6)
+
+![Personagem 2D de frente e de lado](img/personagem-2d.jpg)
+
+![Personagem 2D com itens](img/personagem-2d-itens.jpg)
+
+Ilustração em vetor, **de frente e de lado**, com os mesmos controles de gordura, músculo, sexo e altura do 3D e os mesmos itens das conquistas. O botão **3D / 2D** fica junto dos controles do corpo (Perfil, Conquistas, comparador de amigos) e a escolha é salva no perfil (`estiloCorpo`). Sem WebGL2, o app usa o 2D direto.
+
+- **Estilo:** formas chapadas sem contorno, como pede a skill *illustration-flat* (MengTo/skills). O volume vem de uma meia-lua de sombra do lado direito e de luz do lado esquerdo de cada forma (a forma, deslocada, vira máscara de si mesma). Músculos e dobras são linhas finas na cor da sombra da pele, com opacidade que cresce com a definição. A única cor de destaque é o contorno verde (agora) ou ciano (meta), como no 3D; itens lendários somam um brilho dourado.
+- **Medidas:** contornos em centímetros de um corpo de 175 cm (~7,8 cabeças), escritos como pontos que dependem de gordura, músculo e sexo e ligados por curvas Catmull-Rom (`src/lib/figura2d.ts`). Na frente: pescoço, trapézio, ombro, axila, dorsais (V), costelas, cintura, crista ilíaca, quadril, coxa, joelho, panturrilha, tornozelo e pé, com espaço entre as pernas. De lado: perfil do rosto, peitoral ou seio, barriga, púbis, coxa, joelho, canela, pé, calcanhar, panturrilha, posteriores, glúteo, lombar, escápula e nuca. Os braços são montados ao longo do eixo ombro, cotovelo, punho e dedos, com a largura de cada músculo em cada ponto.
+- **Gordura** alarga cintura, quadril e coxas, cria a barriga de lado, a dobra abaixo do umbigo, os flancos e a papada. **Músculo** alarga ombros, dorsais, braços e coxas, projeta peitoral, glúteo e panturrilha e deixa as linhas mais fortes.
+- **Escala:** a caixa de cada vista é fixa (72 × 184 cm na frente, 50 × 184 de lado), então um corpo mais largo aparece mais largo, e não menor.
+- Para ver todas as variações: `npm run dev` e abra `/dev/figura.html` (aceita `?so=Mulher`, `?itens=regata_centuriao,cinturao_ferro`, `?vista=lado` e `?h=600`).
 
 ## Meta
 

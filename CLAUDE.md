@@ -27,7 +27,7 @@ React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion,
 - Medidas em `src/lib/anatomia.ts` (só TypeScript), shader em `src/lib/shaderCorpo.ts`, contexto WebGL único e giro em `src/lib/motor3d.ts`, componente em `src/components/Corpo3D.tsx`.
 - O GLSL dos grupos é gerado de `GRUPOS` em `anatomia.ts` (`glslGrupos`/`glslFuncoes`); os parâmetros vão num bloco de uniforms. Para um músculo novo: nome em `NOMES_E`/`NOMES_C`, membro no grupo e medida em `anatomia()`.
 - Para conferir mudanças visuais: `npm run dev` e abra `/dev/galeria.html` (todas as variações; `?yaw=` fixa o ângulo).
-- Sem WebGL2, o app cai no SVG de `components/Personagem.tsx`.
+- Personagem 2D (frente e lado): formas em `src/lib/figura2d.ts`, desenho em `src/components/Figura2D.tsx`. Aparece quando o usuário escolhe 2D (botão 3D/2D nos controles, salvo em `profile.estiloCorpo`) e quando não há WebGL2. Galeria: `/dev/figura.html` (`?so=`, `?itens=`, `?vista=frente|lado`, `?h=`).
 - Itens no corpo: `blocoRoupa()` em `lib/itens.ts` gera `uRoupa[9]`; o shader lê pela mesma posição (ver comentário em `itens.ts`). Na galeria, `?itens=id1,id2`.
 
 ## Conquistas, amigos e Supabase

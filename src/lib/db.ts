@@ -34,6 +34,11 @@ export async function upsertWeight(date: string, kg: number) {
   else await db.weights.add({ date, kg })
 }
 
+/** Troca o corpo entre 3D que gira e 2D de frente e de lado */
+export async function definirEstiloCorpo(estilo: '3d' | '2d') {
+  await db.profile.update('me', { estiloCorpo: estilo })
+}
+
 export async function exportAll() {
   const [profile, weights, workouts, meals, cardio, checkins, dietPlans, conta, amigos] = await Promise.all([
     db.profile.toArray(), db.weights.toArray(), db.workouts.toArray(), db.meals.toArray(),

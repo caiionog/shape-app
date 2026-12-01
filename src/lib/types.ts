@@ -34,6 +34,8 @@ export interface Profile {
   conquistas?: Record<string, string>
   /** O que o cartão de amigo mostra além do avatar */
   compartilhar?: { peso: boolean; gordura: boolean }
+  /** Como o corpo aparece: 3D que gira ou 2D de frente e de lado */
+  estiloCorpo?: '3d' | '2d'
 }
 
 /** Conta do usuário. Hoje fica só no aparelho; com o Supabase ligado, vira a conta da nuvem. */

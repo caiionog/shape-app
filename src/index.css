@@ -37,3 +37,8 @@ input[type='range'].range::-webkit-slider-runnable-track { height: 10px; border-
 input[type='range'].range::-moz-range-track { height: 10px; border-radius: 999px; background: linear-gradient(90deg, #5ee7ff, #c8ff4d 40%, #ffc857 70%, #ff6b8b); }
 input[type='range'].range::-webkit-slider-thumb { -webkit-appearance: none; height: 26px; width: 26px; margin-top: -8px; border-radius: 999px; background: #fff; box-shadow: 0 4px 18px rgb(0 0 0 / .5), 0 0 0 4px rgb(255 255 255 / .12); }
 input[type='range'].range::-moz-range-thumb { height: 26px; width: 26px; border: 0; border-radius: 999px; background: #fff; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}

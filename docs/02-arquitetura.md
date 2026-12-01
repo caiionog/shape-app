@@ -35,7 +35,7 @@ app/
     │   ├── Corpo3D.tsx   corpo 3D que gira (arrastar, Frente/Lado/Costas, giro automático) e veste os itens
     │   ├── Itens.tsx     amostra de item, selo de raridade, celebração de conquista nova
     │   ├── Conta.tsx     cadastro (nome, @usuário, e-mail)
-    │   ├── Personagem.tsx  personagem SVG, usado quando não há WebGL2
+    │   ├── Figura2D.tsx  personagem 2D de frente e de lado (estilo 2D ou sem WebGL2)
     │   └── Periodizacao.tsx cartão e ajustes da periodização
     ├── data/             JSONs de alimentos, exercícios e cardios
     ├── lib/
@@ -46,6 +46,7 @@ app/
     │   ├── corpo.ts      % gordura, estado corporal, meta, recomendação de objetivo
     │   ├── anatomia.ts   músculos e medidas do corpo 3D (gordura, músculo, sexo) e geração do GLSL dos grupos
     │   ├── shaderCorpo.ts shader WebGL2 do corpo (raymarching de SDF)
+    │   ├── figura2d.ts   formas do personagem 2D (frente e lado) em caminhos SVG
     │   ├── motor3d.ts    contexto WebGL compartilhado e estado do giro
     │   ├── periodizacao.ts mesociclos, RIR, volume, deload, DUP
     │   ├── splits.ts     11 divisões de treino e o ranqueamento

@@ -4,7 +4,9 @@ import { anatomia } from '../lib/anatomia'
 import { blocoRoupa, type Visual } from '../lib/itens'
 import { Giro, VISTAS, corLinear, obterMotor, suporta3D, type Cena, type Visualizador } from '../lib/motor3d'
 import type { Sexo } from '../lib/types'
-import { Personagem } from './Personagem'
+import { definirEstiloCorpo } from '../lib/db'
+import { useEstiloCorpo } from '../lib/hooks'
+import { Figura2D } from './Figura2D'
 import { cn } from './ui'
 
 const ACENTO = { lime: '#c8ff4d', cyan: '#5ee7ff' } as const
@@ -18,7 +20,8 @@ export function useGiro(auto = true) {
 
 /**
  * Corpo 3D paramétrico. Gira arrastando (mouse ou dedo), com as setas do teclado,
- * pelos botões Frente/Lado/Costas ou sozinho. Sem WebGL2, mostra o personagem em 2D.
+ * pelos botões Frente/Lado/Costas ou sozinho. No estilo 2D (escolhido no perfil) ou sem WebGL2,
+ * mostra o personagem 2D de frente e de lado.
  */
 export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', giro, className, rotulo, estilo, visual }: {
   sexo: Sexo; gordura: number; musculo: number; alturaCm?: number; tom?: 'lime' | 'cyan'; giro: Giro; className?: string; rotulo?: string; estilo?: CSSProperties
@@ -28,12 +31,13 @@ export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', 
   const caixa = useRef<HTMLDivElement>(null)
   const tela = useRef<HTMLCanvasElement>(null)
   const [modo, setModo] = useState<'carregando' | '3d' | '2d'>(() => (suporta3D() ? 'carregando' : '2d'))
+  const estiloCorpo = useEstiloCorpo()
   const anat = useMemo(() => anatomia(sexo, gordura, musculo), [sexo, gordura, musculo])
   const chaveVisual = JSON.stringify(visual ?? {})
   const roupa = useMemo(() => blocoRoupa(JSON.parse(chaveVisual) as Visual), [chaveVisual])
   const cena = useRef<Cena>({ anat, escala: 1, acento: corLinear(ACENTO[tom]), roupa })
   const vis = useRef<Visualizador | null>(null)
-  const sem3d = modo === '2d'
+  const sem3d = modo === '2d' || estiloCorpo === '2d'
 
   cena.current = { anat, escala: Math.min(1.06, Math.max(0.94, alturaCm / 175)), acento: corLinear(ACENTO[tom]), roupa }
 
@@ -112,10 +116,10 @@ export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', 
     }
   }, [giro, sem3d])
 
-  if (modo === '2d') {
+  if (sem3d) {
     return (
       <div className={cn('flex items-center justify-center', className)} style={estilo}>
-        <Personagem sexo={sexo} gordura={gordura} musculo={musculo} alturaCm={alturaCm} tom={tom} className="h-full w-auto" />
+        <Figura2D sexo={sexo} gordura={gordura} musculo={musculo} alturaCm={alturaCm} tom={tom} visual={visual} rotulo={`${rotulo ?? 'Personagem'} de frente e de lado`} className="h-full w-full animate-[aparecer_0.4s_ease-out]" />
       </div>
     )
   }
@@ -150,9 +154,31 @@ export function Corpo3D({ sexo, gordura, musculo, alturaCm = 175, tom = 'lime', 
 /** Botões de vista e de giro automático, compartilhados por todos os corpos do mesmo giro */
 export function ControlesGiro({ giro, className }: { giro: Giro; className?: string }) {
   useSyncExternalStore(giro.inscrever, giro.instantaneo)
+  const estiloCorpo = useEstiloCorpo()
+  const tem3d = suporta3D()
+  const em2d = estiloCorpo === '2d' || !tem3d
+  const seletor = tem3d && (
+    <div className="inline-flex rounded-full bg-white/[0.05] p-1 ring-1 ring-white/[0.07]" role="group" aria-label="Estilo do corpo">
+      {(['3d', '2d'] as const).map((e) => (
+        <button key={e} type="button" onClick={() => definirEstiloCorpo(e)} aria-pressed={estiloCorpo === e}
+          className={cn('rounded-full px-2.5 py-1.5 text-xs font-semibold transition', estiloCorpo === e ? 'bg-lime/15 text-lime' : 'text-zinc-400 hover:text-zinc-200')}>
+          {e.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  )
+  if (em2d) {
+    return (
+      <div className={cn('flex flex-col items-center gap-2', className)}>
+        {seletor}
+        <p className="text-xs text-zinc-500">Frente e lado</p>
+      </div>
+    )
+  }
   return (
     <div className={cn('flex flex-col items-center gap-2', className)}>
-      <div className="flex items-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-center gap-1.5">
+        {seletor}
         <div className="inline-flex rounded-full bg-white/[0.05] p-1 ring-1 ring-white/[0.07]" role="group" aria-label="Vista do corpo">
           {VISTAS.map((v) => (
             <button key={v.id} type="button" onClick={() => giro.irPara(v.ang, v.id)} aria-pressed={giro.vista === v.id}
