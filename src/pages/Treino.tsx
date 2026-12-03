@@ -14,6 +14,8 @@ import { PeriodizacaoCard } from '../components/Periodizacao'
 import { analiseFadiga, epley, nomeMusculo } from '../lib/science'
 import { SPLITS, SPLIT_MAP, proximoDia, recomendarSplits, type Split } from '../lib/splits'
 import type { CardioEntry, Profile, Workout } from '../lib/types'
+import { LIMITES } from '../lib/limites'
+import { apagarRascunho, lerRascunho, salvarRascunho } from '../lib/rascunho'
 
 const SEMANA = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
 
@@ -24,6 +26,8 @@ export default function Treino({ profile }: { profile: Profile; goTo: (t: Tab) =
   const checkins = useCheckins()
   const metas = useMetasDoDia()
   const [editing, setEditing] = useState<Workout | null>(null)
+  const [rascunho, setRascunho] = useState(lerRascunho)
+  useEffect(() => { if (!editing) setRascunho(lerRascunho()) }, [editing])
   const [cardioOpen, setCardioOpen] = useState(false)
   const split = profile.splitId ? SPLIT_MAP.get(profile.splitId) : undefined
   const fadiga = useMemo(() => analiseFadiga(checkins), [checkins])
@@ -80,6 +84,18 @@ export default function Treino({ profile }: { profile: Profile; goTo: (t: Tab) =
       <AnimatePresence mode="wait">
         {view === 'historico' ? (
           <motion.div key="h" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-6">
+            {rascunho && (
+              <Card className="flex flex-wrap items-center justify-between gap-3 border-amber/30 bg-amber/[0.06]">
+                <div className="min-w-0">
+                  <p className="font-semibold text-amber">Treino não salvo</p>
+                  <p className="text-sm text-zinc-300">{rascunho.nome} · {fmtLong(rascunho.date).toLowerCase()} · {rascunho.exercises.reduce((n, e) => n + e.sets.length, 0)} séries</p>
+                </div>
+                <div className="flex gap-2">
+                  <Button size="sm" variant="secondary" onClick={() => { apagarRascunho(); setRascunho(undefined) }}>Descartar</Button>
+                  <Button size="sm" onClick={() => setEditing(rascunho)}>Continuar</Button>
+                </div>
+              </Card>
+            )}
             <PeriodizacaoCard profile={profile} fadigaAlta={fadiga.estado === 'alta'} />
             {split && (
               <Card>
@@ -183,6 +199,10 @@ function WorkoutEditor({ w, onClose, workouts }: { w: Workout | null; onClose: (
   const [draft, setDraft] = useState<Workout | null>(w)
   const [picker, setPicker] = useState(false)
   useEffect(() => setDraft(w ? structuredClone(w) : null), [w])
+  // Guarda o que mudou como rascunho, para não perder se o app fechar antes de salvar
+  useEffect(() => {
+    if (draft && w && draft.exercises.length && JSON.stringify(draft) !== JSON.stringify(w)) salvarRascunho(draft)
+  }, [draft, w])
   if (!draft) return <Sheet open={false} onClose={onClose}>{null}</Sheet>
   const split = (i: number, fn: (e: Workout['exercises'][number]) => void) => {
     const d = structuredClone(draft); fn(d.exercises[i]); setDraft(d)
@@ -191,6 +211,7 @@ function WorkoutEditor({ w, onClose, workouts }: { w: Workout | null; onClose: (
     const clean = { ...draft, exercises: draft.exercises.filter((e) => e.sets.length) }
     if (clean.id) await db.workouts.put(clean)
     else await db.workouts.add(clean)
+    apagarRascunho()
     onClose()
   }
   return (
@@ -228,8 +249,8 @@ function WorkoutEditor({ w, onClose, workouts }: { w: Workout | null; onClose: (
                 {we.sets.map((s, j) => (
                   <motion.div key={j} layout initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-[16px_minmax(0,1fr)_minmax(0,1fr)_auto_18px] items-center gap-1.5 sm:grid-cols-[24px_1fr_1fr_auto_28px] sm:gap-2">
                     <span className="text-center text-xs font-semibold text-zinc-500 sm:text-sm">{j + 1}</span>
-                    <Stepper value={s.kg} step={2.5} onChange={(v) => split(i, (e) => { e.sets[j].kg = v })} suffix="kg" />
-                    <Stepper value={s.reps} step={1} onChange={(v) => split(i, (e) => { e.sets[j].reps = Math.round(v) })} />
+                    <Stepper value={s.kg} step={2.5} min={LIMITES.cargaKg.min} max={LIMITES.cargaKg.max} onChange={(v) => split(i, (e) => { e.sets[j].kg = v })} suffix="kg" label={`Carga da série ${j + 1}`} />
+                    <Stepper value={s.reps} step={1} min={LIMITES.reps.min} max={LIMITES.reps.max} onChange={(v) => split(i, (e) => { e.sets[j].reps = Math.round(v) })} label={`Repetições da série ${j + 1}`} />
                     <div className="flex w-[96px] gap-0.5 sm:w-[124px] sm:gap-1">
                       {[0, 1, 2, 3].map((r) => (
                         <button key={r} onClick={() => split(i, (e) => { e.sets[j].rir = r })} className={cn('h-11 flex-1 rounded-lg text-[13px] font-semibold transition sm:rounded-xl sm:text-sm', s.rir === r ? 'bg-lime text-zinc-950' : 'bg-white/[0.04] text-zinc-400 hover:bg-white/[0.08]')}>
@@ -253,7 +274,7 @@ function WorkoutEditor({ w, onClose, workouts }: { w: Workout | null; onClose: (
           <Button className="flex-1" onClick={save} disabled={!draft.exercises.length}><Check size={16} /> Salvar treino</Button>
         </div>
         {draft.id && (
-          <Button variant="danger" size="sm" className="w-full" onClick={async () => { await db.workouts.delete(draft.id!); onClose() }}><Trash2 size={14} /> Excluir treino</Button>
+          <Button variant="danger" size="sm" className="w-full" onClick={async () => { await db.workouts.delete(draft.id!); apagarRascunho(); onClose() }}><Trash2 size={14} /> Excluir treino</Button>
         )}
       </div>
       <ExercisePicker open={picker} onClose={() => setPicker(false)} onPick={(id) => {

@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { ChevronRight, Cloud, CloudOff, Download, LogIn, LogOut, Pencil, RefreshCw, RotateCcw, Smartphone, Sparkles, Trophy, Upload, UserPlus } from 'lucide-react'
 import type { Tab } from '../App'
-import { Badge, Button, Card, SectionTitle, Sheet, brl, cn, fmt } from '../components/ui'
+import { Badge, Bar, Button, Card, SectionTitle, Sheet, brl, cn, fmt } from '../components/ui'
+import { LIMITES, dentro, faixaPesoMeta } from '../lib/limites'
 import { db, exportAll, importAll, resetAll } from '../lib/db'
 import { abrirInstalacao, dentroDeIframe, jaInstalado, plataforma } from '../lib/instalar'
 import { useConquistas, useConta, useMetasDoDia, useNuvem } from '../lib/hooks'
@@ -27,6 +28,7 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
   const [editing, setEditing] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [sheet, setSheet] = useState<'gordura' | 'meta' | null>(null)
+  const [gorduraOk, setGorduraOk] = useState(true)
   const [draft, setDraft] = useState<Profile>(profile)
   const fileRef = useRef<HTMLInputElement>(null)
   if (editing) return <div className="-mx-4 sm:-mx-6"><Onboarding initial={profile} onDone={() => setEditing(false)} /></div>
@@ -39,6 +41,8 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
   const bf = bfEstimado(profile, peso)
   const rec = recomendarObjetivo(profile, peso)
   const prev = previsaoMeta({ ...profile, meta }, peso)
+  // Progresso do peso inicial até a meta (0 a 1); some se o peso foi para o lado oposto desde o início
+  const caminho = Math.abs(profile.pesoInicial - meta.pesoKg) >= 0.3 ? Math.min(1, Math.max(0, (profile.pesoInicial - peso) / (profile.pesoInicial - meta.pesoKg))) : undefined
   const dataPrev = prev?.semanas ? new Date(Date.now() + prev.semanas * 7 * 864e5).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }) : ''
 
   async function exportar() {
@@ -92,6 +96,12 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
                   ? 'Seu objetivo atual não leva o peso na direção da meta.'
                   : prev.semanas === 0 ? 'Agora é manter e lapidar.' : `~${fmt(prev.semanas)} semanas no ritmo de ${OBJETIVOS[profile.objetivo].nome.toLowerCase()} (${dataPrev})`}
               </p>
+              {caminho !== undefined && (
+                <div className="mt-3">
+                  <Bar value={caminho} max={1} color="bg-cyan" />
+                  <p className="mt-1.5 text-xs text-zinc-500 tabular">{fmt(caminho * 100)}% do caminho desde {fmt(profile.pesoInicial, 1)} kg</p>
+                </div>
+              )}
             </div>
             <div className="rounded-2xl border border-lime/25 bg-lime/[0.05] p-4">
               <p className="flex items-center gap-2 text-sm font-semibold text-lime"><Sparkles size={14} /> Recomendamos: {OBJETIVOS[rec.objetivo].nome}</p>
@@ -203,16 +213,16 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
       </div>
 
       <Sheet open={sheet === 'gordura'} onClose={() => setSheet(null)} title="Estimar % de gordura">
-        <EstimativaGordura p={profile} onChange={(bf, fonte) => setDraft({ ...profile, gorduraPct: bf, gorduraFonte: fonte })} />
+        <EstimativaGordura p={profile} onValido={setGorduraOk} onChange={(bf, fonte) => setDraft({ ...profile, gorduraPct: bf, gorduraFonte: fonte })} />
         <div className="mt-4 flex items-center justify-between rounded-2xl bg-white/[0.04] px-4 py-3">
           <span className="text-sm text-zinc-400">Resultado</span>
           <span className="font-semibold tabular">{draft.gorduraPct !== undefined ? `${fmt(draft.gorduraPct, 1)}% · ${ESTADOS[estadoCorporal(draft, peso)].nome}` : '—'}</span>
         </div>
-        <Button className="mt-4 w-full" disabled={draft.gorduraPct === undefined} onClick={async () => { await db.profile.update('me', { gorduraPct: draft.gorduraPct, gorduraFonte: draft.gorduraFonte }); setSheet(null) }}>Salvar</Button>
+        <Button className="mt-4 w-full" disabled={!gorduraOk || !dentro(draft.gorduraPct, LIMITES.gorduraPct)} onClick={async () => { await db.profile.update('me', { gorduraPct: draft.gorduraPct, gorduraFonte: draft.gorduraFonte }); setSheet(null) }}>Salvar</Button>
       </Sheet>
       <Sheet open={sheet === 'meta'} onClose={() => setSheet(null)} title="Sua meta" wide>
         <EscolhaMeta p={{ ...profile, meta: draft.meta ?? meta }} peso={peso} onChange={(m) => setDraft({ ...draft, meta: m })} />
-        <Button className="mt-4 w-full" onClick={async () => { await db.profile.update('me', { meta: draft.meta ?? meta }); setSheet(null) }}>Salvar meta</Button>
+        <Button className="mt-4 w-full" disabled={!dentro((draft.meta ?? meta).pesoKg, faixaPesoMeta(profile.alturaCm))} onClick={async () => { await db.profile.update('me', { meta: draft.meta ?? meta }); setSheet(null) }}>Salvar meta</Button>
       </Sheet>
 
       {conta !== null && <CadastroSheet key={cadastro ?? 'fechado'} open={!!cadastro} modo={cadastro ?? undefined} onClose={() => setCadastro(null)} conta={conta} nomeSugerido={profile.nome} />}

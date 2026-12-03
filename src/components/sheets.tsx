@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Check, Search } from 'lucide-react'
-import { Badge, Button, Chip, Input, Sheet, Stepper, brl, cn, fmt } from './ui'
+import { Badge, Button, Chip, Input, Segmented, Sheet, Stepper, brl, cn, fmt } from './ui'
 import { db, upsertWeight } from '../lib/db'
 import { today } from '../lib/date'
 import { CARDIOS, CATEGORIAS_ALIMENTO, CATEGORIAS_CARDIO, EQUIPAMENTOS, EXERCISES, FOODS, GROUPS, macrosDe, normalizar } from '../lib/data'
 import { kcalCardio, nomeMusculo } from '../lib/science'
+import { LIMITES, dentro, limitar, textoFaixa } from '../lib/limites'
+import { UNIDADES, emUnidades, nomeUnidades, textoQtd } from '../lib/porcoes'
 import type { CheckIn, MuscleId } from '../lib/types'
 
 const FADIGA_LABEL = ['', 'Zerado', 'Muito descansado', 'Descansado', 'Bem', 'Normal', 'Um pouco cansado', 'Cansado', 'Muito cansado', 'Exausto', 'Destruído']
@@ -40,7 +42,7 @@ export function CheckInSheet({ open, onClose, date = today() }: { open: boolean;
         </div>
         <div className="flex items-center justify-between gap-4">
           <span className="text-sm text-zinc-400">Horas de sono</span>
-          <Stepper value={c.sono ?? 7} step={0.5} onChange={(v) => setC({ ...c, sono: v })} suffix="h" className="w-40" />
+          <Stepper value={c.sono ?? 7} step={0.5} min={LIMITES.sonoH.min} max={LIMITES.sonoH.max} onChange={(v) => setC({ ...c, sono: v })} suffix="h" className="w-40" label="Horas de sono" />
         </div>
         <Button className="w-full" size="lg" onClick={async () => { await db.checkins.put(c); onClose() }}>
           <Check size={18} /> Salvar check-in
@@ -52,25 +54,32 @@ export function CheckInSheet({ open, onClose, date = today() }: { open: boolean;
 
 export function WeightSheet({ open, onClose, last }: { open: boolean; onClose: () => void; last: number }) {
   const [kg, setKg] = useState(last)
+  const [txt, setTxt] = useState<string | null>(null)
   const [date, setDate] = useState(today())
-  useEffect(() => { if (open) { setKg(last); setDate(today()) } }, [open, last])
+  useEffect(() => { if (open) { setKg(last); setTxt(null); setDate(today()) } }, [open, last])
+  const ok = dentro(kg, LIMITES.pesoKg)
   return (
     <Sheet open={open} onClose={onClose} title="Registrar peso">
       <div className="space-y-5">
         <div className="flex items-center justify-center gap-3 py-4">
-          <button className="grid h-12 w-12 place-items-center rounded-full bg-white/[0.06] text-2xl" onClick={() => setKg(+(kg - 0.1).toFixed(1))}>−</button>
+          <button className="grid h-12 w-12 place-items-center rounded-full bg-white/[0.06] text-2xl" aria-label="Diminuir" onClick={() => { setTxt(null); setKg(limitar(+(kg - 0.1).toFixed(1), LIMITES.pesoKg)) }}>−</button>
           <input
             inputMode="decimal"
-            className="w-44 bg-transparent text-center text-6xl font-semibold tracking-tight outline-none tabular"
-            value={String(kg).replace('.', ',')}
-            onChange={(e) => { const v = parseFloat(e.target.value.replace(',', '.')); if (Number.isFinite(v)) setKg(v) }}
+            aria-label="Peso em kg"
+            className={cn('w-44 bg-transparent text-center text-6xl font-semibold tracking-tight outline-none tabular', !ok && 'text-rose')}
+            value={txt ?? String(kg).replace('.', ',')}
+            onFocus={(e) => e.target.select()}
+            onChange={(e) => { setTxt(e.target.value); const v = parseFloat(e.target.value.replace(',', '.')); setKg(Number.isFinite(v) ? Math.round(v * 10) / 10 : 0) }}
+            onBlur={() => setTxt(null)}
           />
-          <button className="grid h-12 w-12 place-items-center rounded-full bg-white/[0.06] text-2xl" onClick={() => setKg(+(kg + 0.1).toFixed(1))}>+</button>
+          <button className="grid h-12 w-12 place-items-center rounded-full bg-white/[0.06] text-2xl" aria-label="Aumentar" onClick={() => { setTxt(null); setKg(limitar(+(kg + 0.1).toFixed(1), LIMITES.pesoKg)) }}>+</button>
         </div>
         <p className="-mt-3 text-center text-zinc-500">kg</p>
+        {!ok && <p role="alert" className="-mt-2 text-center text-sm text-rose">{textoFaixa(LIMITES.pesoKg)}</p>}
+        {ok && last > 0 && Math.abs(kg - last) > 5 && <p className="-mt-2 text-center text-sm text-amber">{fmt(Math.abs(kg - last), 1)} kg de diferença da última pesagem. Confira o valor.</p>}
         <Input label="Data" type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} />
         <p className="text-xs text-zinc-500">Dica: pese-se em jejum, depois do banheiro, pelo menos 4× por semana. O app usa uma média móvel para filtrar a variação de água.</p>
-        <Button className="w-full" size="lg" onClick={async () => { await upsertWeight(date, kg); onClose() }}>
+        <Button className="w-full" size="lg" disabled={!ok || !date || date > today()} onClick={async () => { await upsertWeight(date, kg); onClose() }}>
           <Check size={18} /> Salvar
         </Button>
       </div>
@@ -114,7 +123,7 @@ export function CardioSheet({ open, onClose, peso }: { open: boolean; onClose: (
           </div>
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm text-zinc-400">Duração</span>
-            <Stepper value={min} step={5} onChange={setMin} suffix="min" className="w-44" />
+            <Stepper value={min} step={5} min={LIMITES.cardioMin.min} max={LIMITES.cardioMin.max} onChange={(v) => setMin(Math.round(v))} suffix="min" className="w-44" label="Duração em minutos" />
           </div>
           <div className="flex gap-2">{[20, 30, 45, 60, 90].map((m) => <Chip key={m} active={min === m} onClick={() => setMin(m)}>{m} min</Chip>)}</div>
           <Input label="Data" type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} />
@@ -123,7 +132,7 @@ export function CardioSheet({ open, onClose, peso }: { open: boolean; onClose: (
             <p className="text-3xl font-semibold tabular">{fmt(kcalCardio(c.met, peso, min))} <span className="text-base text-zinc-500">kcal</span></p>
             <p className="mt-1 text-xs text-zinc-500">{fmt(kcalCardio(c.met, peso, min, true))} kcal acima do repouso são somadas à meta do dia (MET × peso × horas, Compendium 2011).</p>
           </div>
-          <Button className="w-full" size="lg" onClick={async () => {
+          <Button className="w-full" size="lg" disabled={!date || date > today()} onClick={async () => {
             await db.cardio.add({ date, cardioId: c.id, minutos: min, kcal: kcalCardio(c.met, peso, min, true) })
             onClose()
           }}>
@@ -152,10 +161,11 @@ export function FoodPicker({ open, onClose, onPick, title = 'Adicionar alimento'
   const [cat, setCat] = useState('todos')
   const [sel, setSel] = useState<string>()
   const [g, setG] = useState(100)
-  useEffect(() => { if (open) { setSel(undefined); setQ(''); setG(100) } }, [open])
+  useEffect(() => { if (open) { setSel(undefined); setQ('') } }, [open])
   const list = useMemo(() => FOODS.filter((f) => f.id !== 'creatina' && (cat === 'todos' || f.categoria === cat) && normalizar(f.nome).includes(normalizar(q))), [q, cat])
   const f = FOODS.find((x) => x.id === sel)
   const m = f ? macrosDe(f.id, g) : undefined
+  const escolher = (id: string) => { setSel(id); setG(UNIDADES[id] ? UNIDADES[id].g : 100) }
   return (
     <Sheet open={open} onClose={onClose} title={title}>
       {!f ? (
@@ -167,10 +177,14 @@ export function FoodPicker({ open, onClose, onPick, title = 'Adicionar alimento'
           </div>
           <div className="space-y-1">
             {list.map((x) => (
-              <button key={x.id} onClick={() => setSel(x.id)} className="flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-left transition hover:bg-white/[0.05]">
+              <button key={x.id} onClick={() => escolher(x.id)} className="flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-left transition hover:bg-white/[0.05]">
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{x.nome}</span>
-                  <span className="text-xs text-zinc-500">{x.macros_por_100g.kcal} kcal · {fmt(x.macros_por_100g.proteina_g, 1)}g prot / 100g {x.macros_por_100g.estado ? `(${x.macros_por_100g.estado})` : ''}</span>
+                  <span className="text-xs text-zinc-500">
+                    {UNIDADES[x.id]
+                      ? `${fmt(macrosDe(x.id, UNIDADES[x.id].g).kcal)} kcal · ${fmt(macrosDe(x.id, UNIDADES[x.id].g).p, 1)}g prot / ${UNIDADES[x.id].um}`
+                      : `${x.macros_por_100g.kcal} kcal · ${fmt(x.macros_por_100g.proteina_g, 1)}g prot / 100g ${x.macros_por_100g.estado ? `(${x.macros_por_100g.estado})` : ''}`}
+                  </span>
                 </span>
                 {x.qualidade === 'sujo' && <Badge tone="rose">sujo</Badge>}
               </button>
@@ -184,11 +198,7 @@ export function FoodPicker({ open, onClose, onPick, title = 'Adicionar alimento'
             <p className="text-xl font-semibold">{f.nome}</p>
             <p className="text-sm text-zinc-400">Valores para o alimento {f.macros_por_100g.estado ?? ''}</p>
           </div>
-          <div className="flex items-center justify-between gap-3">
-            <span className="text-sm text-zinc-400">Quantidade</span>
-            <Stepper value={g} step={10} onChange={setG} suffix="g" className="w-44" />
-          </div>
-          <div className="flex flex-wrap gap-2">{[30, 50, 100, 150, 200, 300].map((v) => <Chip key={v} active={g === v} onClick={() => setG(v)}>{v} g</Chip>)}</div>
+          <QuantidadeAlimento foodId={f.id} grams={g} onChange={setG} />
           {m && (
             <div className="grid grid-cols-4 gap-2 text-center">
               <MiniStat label="kcal" v={fmt(m.kcal)} />
@@ -198,10 +208,50 @@ export function FoodPicker({ open, onClose, onPick, title = 'Adicionar alimento'
             </div>
           )}
           {m && <p className="text-center text-sm text-zinc-500">Custo estimado {brl(m.custo)}</p>}
-          <Button className="w-full" size="lg" onClick={() => { onPick(f.id, g); onClose() }}><Check size={18} /> Adicionar</Button>
+          <Button className="w-full" size="lg" disabled={!dentro(g, LIMITES.porcaoG)} onClick={() => { onPick(f.id, g); onClose() }}><Check size={18} /> Adicionar</Button>
         </div>
       )}
     </Sheet>
+  )
+}
+
+/**
+ * Escolha da quantidade de um alimento. Ovos, pães, frutas, fatias e colheres podem ser
+ * escolhidos por unidade; o valor salvo é sempre em gramas.
+ */
+export function QuantidadeAlimento({ foodId, grams, onChange }: { foodId: string; grams: number; onChange: (g: number) => void }) {
+  const u = UNIDADES[foodId]
+  const [modo, setModo] = useState<'un' | 'g'>(() => (u && emUnidades(foodId, grams) !== undefined ? 'un' : 'g'))
+  useEffect(() => { setModo(u && emUnidades(foodId, grams) !== undefined ? 'un' : 'g') }, [foodId]) // eslint-disable-line react-hooks/exhaustive-deps
+  const passo = u?.meio ? 0.5 : 1
+  const n = u ? Math.round((grams / u.g) / passo) * passo : 0
+  return (
+    <div className="space-y-3">
+      {u && (
+        <Segmented size="sm" value={modo} onChange={(m) => { setModo(m); if (m === 'un') onChange(Math.max(passo, n) * u.g) }} options={[{ value: 'un', label: `Em ${u.varios}` }, { value: 'g', label: 'Em gramas' }]} />
+      )}
+      {u && modo === 'un' ? (
+        <>
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm text-zinc-400">Quantidade</span>
+            <Stepper value={n} step={passo} min={passo} max={LIMITES.porcaoUn.max} onChange={(v) => onChange(Math.round(v / passo) * passo * u.g)} className="w-44" label={`Quantidade em ${u.varios}`} />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {(u.meio ? [0.5, 1, 1.5, 2, 3] : [1, 2, 3, 4, 6]).map((v) => <Chip key={v} active={n === v} onClick={() => onChange(v * u.g)}>{nomeUnidades(u, v)}</Chip>)}
+          </div>
+          <p className="text-xs text-zinc-500">{nomeUnidades(u, 1)} ≈ {fmt(u.g)} g. Total: {fmt(grams)} g.</p>
+        </>
+      ) : (
+        <>
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm text-zinc-400">Quantidade</span>
+            <Stepper value={grams} step={10} min={LIMITES.porcaoG.min} max={LIMITES.porcaoG.max} onChange={onChange} suffix="g" className="w-44" label="Quantidade em gramas" />
+          </div>
+          <div className="flex flex-wrap gap-2">{[30, 50, 100, 150, 200, 300].map((v) => <Chip key={v} active={grams === v} onClick={() => onChange(v)}>{v} g</Chip>)}</div>
+          {u && <p className="text-xs text-zinc-500">{fmt(grams)} g ≈ {textoQtd(foodId, Math.round(grams / u.g / passo) * passo * u.g)}.</p>}
+        </>
+      )}
+    </div>
   )
 }
 

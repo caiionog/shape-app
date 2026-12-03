@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
-import { useEffect, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useEffect, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react'
 
 export const cn = (...c: ClassValue[]) => twMerge(clsx(c))
 
@@ -56,21 +56,24 @@ export function Button({
   )
 }
 
-export function Input({ className, label, suffix, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label?: string; suffix?: string }) {
+export function Input({ className, label, suffix, erro, dica, ...rest }: InputHTMLAttributes<HTMLInputElement> & { label?: string; suffix?: string; erro?: string; dica?: string }) {
   return (
     <label className="block">
       {label && <span className="mb-1.5 block text-[13px] font-medium text-zinc-400">{label}</span>}
       <span className="relative block">
         <input
+          aria-invalid={!!erro || undefined}
           className={cn(
             'h-12 w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-[15px] text-white outline-none transition placeholder:text-zinc-500 focus:border-lime/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-lime/10 tabular',
             suffix && 'pr-14',
+            erro && 'border-rose/60 focus:border-rose/70 focus:ring-rose/10',
             className,
           )}
           {...rest}
         />
         {suffix && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-zinc-500">{suffix}</span>}
       </span>
+      {erro ? <span role="alert" className="mt-1.5 block text-xs text-rose">{erro}</span> : dica ? <span className="mt-1.5 block text-xs text-zinc-500">{dica}</span> : null}
     </label>
   )
 }
@@ -200,21 +203,37 @@ export function Sheet({ open, onClose, title, children, wide }: { open: boolean;
   )
 }
 
-export function Stepper({ value, onChange, step = 1, min = 0, suffix, className }: { value: number; onChange: (v: number) => void; step?: number; min?: number; suffix?: string; className?: string }) {
+/** Campo numérico com − e +. Respeita min e max: ao digitar fora da faixa, o valor volta para o limite ao sair do campo. */
+export function Stepper({ value, onChange, step = 1, min = 0, max = Infinity, suffix, className, label }: {
+  value: number; onChange: (v: number) => void; step?: number; min?: number; max?: number; suffix?: string; className?: string; label?: string
+}) {
+  const [txt, setTxt] = useState<string | null>(null)
+  const limitar = (v: number) => Math.min(max, Math.max(min, v))
+  const mostrar = (v: number) => (Number.isFinite(v) ? String(v).replace('.', ',') : '')
+  const ler = (t: string) => parseFloat(t.replace(',', '.'))
   return (
     <div className={cn('flex h-11 items-center rounded-xl border border-white/10 bg-white/[0.04]', className)}>
-      <button type="button" className="h-full w-7 shrink-0 text-lg text-zinc-400 hover:text-white sm:w-9" onClick={() => onChange(Math.max(min, +(value - step).toFixed(2)))}>−</button>
+      <button type="button" aria-label="Diminuir" disabled={value <= min} className="h-full w-7 shrink-0 text-lg text-zinc-400 hover:text-white disabled:opacity-30 sm:w-9" onClick={() => onChange(limitar(+(value - step).toFixed(2)))}>−</button>
       <input
         inputMode="decimal"
+        aria-label={label}
         className="w-full min-w-0 bg-transparent text-center text-[15px] font-semibold outline-none tabular"
-        value={Number.isFinite(value) ? String(value).replace('.', ',') : ''}
+        value={txt ?? mostrar(value)}
+        onFocus={(e) => e.target.select()}
         onChange={(e) => {
-          const v = parseFloat(e.target.value.replace(',', '.'))
-          onChange(Number.isFinite(v) ? v : 0)
+          setTxt(e.target.value)
+          const v = ler(e.target.value)
+          if (Number.isFinite(v) && v >= min && v <= max) onChange(v)
+        }}
+        onBlur={() => {
+          if (txt === null) return
+          const v = ler(txt)
+          onChange(limitar(Number.isFinite(v) ? v : value))
+          setTxt(null)
         }}
       />
       {suffix && <span className="hidden pr-1 text-xs text-zinc-500 min-[400px]:inline">{suffix}</span>}
-      <button type="button" className="h-full w-7 shrink-0 text-lg text-zinc-400 hover:text-white sm:w-9" onClick={() => onChange(+(value + step).toFixed(2))}>+</button>
+      <button type="button" aria-label="Aumentar" disabled={value >= max} className="h-full w-7 shrink-0 text-lg text-zinc-400 hover:text-white disabled:opacity-30 sm:w-9" onClick={() => onChange(limitar(+(value + step).toFixed(2)))}>+</button>
     </div>
   )
 }

@@ -94,12 +94,12 @@ async function novoAparelho() {
 }
 
 // ---- 1. Antes da conta: o app grava normalmente e os ganchos anotam
-const perfil = { id: 'me' as const, nome: 'Caio', sexo: 'M' as const, idade: 30, alturaCm: 178, pesoInicial: 86, gorduraPct: 18, gorduraFonte: 'manual' as const, nivelAtividade: 3 as const, experiencia: 'intermediario' as const, objetivo: 'manutencao' as const, diasTreino: 4, orcamentoMensal: 900, somarCardio: true, criadoEm: '2026-09-01', meta: { pesoKg: 80, estado: 'atletico' }, visual: { top: 'regata_centuriao' } }
+const perfil = { id: 'me' as const, nome: 'Caio', sexo: 'M' as const, idade: 30, alturaCm: 178, pesoInicial: 86, gorduraPct: 18, gorduraFonte: 'manual' as const, nivelAtividade: 3 as const, experiencia: 'intermediario' as const, objetivo: 'manutencao' as const, diasTreino: 4, orcamentoMensal: 900, somarCardio: true, criadoEm: '2026-09-01', meta: { pesoKg: 80, estado: 'atletico' }, visual: { top: 'regata_centuriao' }, dieta: { refeicoes: 6, restricao: 'vegetariana' as const, excluir: ['tofu'] } }
 await db.profile.put(perfil)
 await db.weights.bulkAdd([{ date: '2026-11-01', kg: 86 }, { date: '2026-11-15', kg: 85.4 }, { date: '2026-11-30', kg: 85 }])
 await db.workouts.add({ date: '2026-11-20', nome: 'Peito', exercises: [{ exerciseId: 'supino_reto_barra', sets: [{ kg: 100, reps: 1, rir: 0 }, { kg: 80, reps: 8 }] }] })
 await db.workouts.add({ date: '2026-11-22', nome: 'Pernas', duracaoMin: 70, splitDay: 'B', exercises: [{ exerciseId: 'agachamento_livre', sets: [{ kg: 120, reps: 5 }] }] })
-await db.meals.add({ date: '2026-11-20', nome: 'Almoço', items: [{ foodId: 'arroz_branco', grams: 150 }] })
+await db.meals.add({ date: '2026-11-20', nome: 'Almoço', items: [{ foodId: 'arroz_branco', grams: 150 }, { foodId: 'ovo_galinha', grams: 100, plano: true }] })
 await db.cardio.add({ date: '2026-11-21', cardioId: 'corrida', minutos: 30, kcal: 280 })
 await db.checkins.put({ date: '2026-11-20', fadiga: 4, sono: 7.5, dor: 2 })
 await db.dietPlans.put({ id: 'atual', criadoEm: '2026-11-01', objetivo: 'manutencao', kcal: 2600, meals: [{ nome: 'Café', items: [{ foodId: 'ovo', grams: 100 }] }], custoDia: 18, seed: 7 })
@@ -152,6 +152,8 @@ ok(r2.primeiraVez && p2?.alturaCm === 178 && p2?.nome === 'Caio', 'no aparelho n
 ok((await db.workouts.count()) === 1 && (await db.cardio.count()) === 2 && (await db.meals.count()) === 1, 'treinos, refeições e cardios descem para o aparelho novo')
 ok((await db.weights.count()) === 3 && await conta('pesagens', A) === 3, 'pesagem feita só no aparelho novo sobe para a nuvem')
 ok((await db.dietPlans.get('atual'))?.kcal === 2600, 'plano de dieta desce')
+ok(p2?.dieta?.refeicoes === 6 && p2.dieta.restricao === 'vegetariana' && p2.dieta.excluir?.[0] === 'tofu', 'preferências da dieta automática descem com o perfil')
+ok((await db.meals.toArray())[0]?.items.some((i) => i.foodId === 'ovo_galinha' && i.plano === true), 'item do plano marcado como comido desce com a marca')
 ok(JSON.stringify(p2?.conquistas ?? {}) === JSON.stringify(conquistasAntes ?? {}) || Object.keys(p2?.conquistas ?? {}).length >= Object.keys(conquistasAntes ?? {}).length, 'conquistas guardadas continuam')
 ok(S.pendentes() === 0, 'aparelho novo sem pendências')
 

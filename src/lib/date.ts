@@ -27,6 +27,7 @@ export function fmtLong(s: string) {
   const d = parseISO(s)
   if (s === today()) return 'Hoje'
   if (s === addDays(today(), -1)) return 'Ontem'
+  if (s === addDays(today(), 1)) return 'Amanhã'
   return `${DIAS[d.getDay()]}, ${d.getDate()} ${MESES[d.getMonth()]}`
 }
 export function saudacao() {

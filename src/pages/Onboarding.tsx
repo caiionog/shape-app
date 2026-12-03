@@ -7,6 +7,7 @@ import { today } from '../lib/date'
 import { NIVEL_ATIVIDADE, OBJETIVOS, metas } from '../lib/science'
 import { recomendarSplits } from '../lib/splits'
 import { metaPadrao, recomendarObjetivo } from '../lib/corpo'
+import { LIMITES, dentro, erroFaixa, faixaPesoMeta, textoFaixa } from '../lib/limites'
 import { CorpoAtual, EscolhaMeta, EstimativaGordura } from '../components/Corpo'
 import { CadastroSheet } from '../components/Conta'
 import { nuvemConfigurada } from '../lib/nuvem'
@@ -32,10 +33,17 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
   const rec = useMemo(() => recomendarObjetivo({ ...p, meta: p.meta ?? metaPadrao(p, p.pesoInicial) }, p.pesoInicial), [p])
   const recs = useMemo(() => recomendarSplits(p.diasTreino, p.experiencia), [p.diasTreino, p.experiencia])
 
+  const metaAtual = p.meta ?? metaPadrao(p, p.pesoInicial)
+  const [gorduraOk, setGorduraOk] = useState(true)
   const valid = [
-    p.nome.trim().length > 0 && p.idade >= 14 && p.idade <= 100,
-    p.alturaCm > 120 && p.alturaCm < 230 && p.pesoInicial > 30 && p.pesoInicial < 300,
-    true, true, true, true, p.orcamentoMensal >= 0, true,
+    p.nome.trim().length > 0 && dentro(p.idade, LIMITES.idade),
+    dentro(p.alturaCm, LIMITES.alturaCm) && dentro(p.pesoInicial, LIMITES.pesoKg),
+    gorduraOk && (p.gorduraPct === undefined || dentro(p.gorduraPct, LIMITES.gorduraPct)),
+    true,
+    dentro(metaAtual.pesoKg, faixaPesoMeta(p.alturaCm)),
+    true,
+    dentro(p.orcamentoMensal, LIMITES.orcamentoMensal),
+    true,
   ][step]
 
   const [objTocado, setObjTocado] = useState(!!initial)
@@ -99,32 +107,32 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
                   <span className="mb-1.5 block text-[13px] font-medium text-zinc-400">Sexo biológico (usado nas fórmulas)</span>
                   <Segmented<Sexo> value={p.sexo} onChange={(v) => set('sexo', v)} options={[{ value: 'M', label: 'Masculino' }, { value: 'F', label: 'Feminino' }]} />
                 </div>
-                <Input label="Idade" type="number" inputMode="numeric" suffix="anos" value={p.idade || ''} onChange={(e) => set('idade', +e.target.value)} />
-                {p.idade > 0 && p.idade < 18 && <p className="text-sm text-amber">Menores de 18 anos: metas agressivas ficam desativadas. Procure um profissional.</p>}
+                <Input label="Idade" type="number" inputMode="numeric" min={LIMITES.idade.min} max={LIMITES.idade.max} suffix="anos" value={p.idade || ''} onChange={(e) => set('idade', Math.round(+e.target.value))} erro={erroFaixa(p.idade, LIMITES.idade, false)} />
+                {dentro(p.idade, LIMITES.idade) && p.idade < 18 && <p className="text-sm text-amber">Menores de 18 anos: metas agressivas ficam desativadas. Procure um profissional.</p>}
               </>
             )}
             {step === 1 && (
               <>
                 <Header kicker="Corpo" title="Suas medidas" sub="O peso será atualizado conforme você registrar a balança." />
                 <div className="grid grid-cols-2 gap-3">
-                  <Input label="Altura" type="number" inputMode="numeric" suffix="cm" value={p.alturaCm || ''} onChange={(e) => set('alturaCm', +e.target.value)} />
-                  <Input label="Peso atual" type="number" inputMode="decimal" step="0.1" suffix="kg" value={p.pesoInicial || ''} onChange={(e) => set('pesoInicial', +e.target.value)} />
+                  <Input label="Altura" type="number" inputMode="numeric" min={LIMITES.alturaCm.min} max={LIMITES.alturaCm.max} suffix="cm" value={p.alturaCm || ''} onChange={(e) => set('alturaCm', Math.round(+e.target.value))} erro={erroFaixa(p.alturaCm, LIMITES.alturaCm, false)} />
+                  <Input label="Peso atual" type="number" inputMode="decimal" step="0.1" min={LIMITES.pesoKg.min} max={LIMITES.pesoKg.max} suffix="kg" value={p.pesoInicial || ''} onChange={(e) => set('pesoInicial', +e.target.value)} erro={erroFaixa(p.pesoInicial, LIMITES.pesoKg, false)} />
                 </div>
 
-                <Card className="flex items-center justify-between">
+                {valid && <Card className="flex items-center justify-between">
                   <div>
                     <p className="text-sm text-zinc-400">Taxa metabólica basal</p>
                     <p className="text-2xl font-semibold tabular">{fmt(m.tmb)} <span className="text-base text-zinc-500">kcal</span></p>
                   </div>
                   <Badge tone="cyan">{m.formulaTmb}</Badge>
-                </Card>
+                </Card>}
               </>
             )}
             {step === 2 && (
               <>
                 <Header kicker="Gordura corporal" title="Como está seu corpo hoje?" sub="Não precisa ser exato. Isso define seu personagem, o seu estado e o objetivo que faz mais sentido." />
                 <div className="grid items-start gap-5 sm:grid-cols-[1fr_240px]">
-                  <EstimativaGordura p={p} onChange={(bf, fonte) => setP((x) => ({ ...x, gorduraPct: bf, gorduraFonte: bf === undefined ? undefined : fonte, meta: undefined }))} />
+                  <EstimativaGordura p={p} onValido={setGorduraOk} onChange={(bf, fonte) => setP((x) => ({ ...x, gorduraPct: bf, gorduraFonte: bf === undefined ? undefined : fonte, meta: undefined }))} />
                   <CorpoAtual p={p} peso={p.pesoInicial} className="order-first sm:order-none" />
                 </div>
               </>
@@ -132,7 +140,7 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
             {step === 4 && (
               <>
                 <Header kicker="Meta" title="Onde você quer chegar?" sub="Escolha o físico que você busca. O app calcula um peso-meta e o tempo estimado." />
-                <EscolhaMeta p={{ ...p, meta: p.meta ?? metaPadrao(p, p.pesoInicial) }} peso={p.pesoInicial} onChange={(meta) => set('meta', meta)} />
+                <EscolhaMeta p={{ ...p, meta: metaAtual }} peso={p.pesoInicial} onChange={(meta) => set('meta', meta)} />
               </>
             )}
             {step === 3 && (
@@ -177,7 +185,7 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
             {step === 6 && (
               <>
                 <Header kicker="Orçamento" title="Quanto pode gastar com comida?" sub="A dieta automática escolhe os alimentos para caber nesse valor, com preços médios de 2026." />
-                <Input label="Por mês" type="number" inputMode="numeric" suffix="R$" value={p.orcamentoMensal || ''} onChange={(e) => set('orcamentoMensal', +e.target.value)} />
+                <Input label="Por mês" type="number" inputMode="numeric" min={LIMITES.orcamentoMensal.min} max={LIMITES.orcamentoMensal.max} suffix="R$" value={p.orcamentoMensal || ''} onChange={(e) => set('orcamentoMensal', Math.round(+e.target.value))} erro={erroFaixa(p.orcamentoMensal, LIMITES.orcamentoMensal, false)} dica={textoFaixa(LIMITES.orcamentoMensal)} />
                 <div className="flex flex-wrap gap-2">
                   {[400, 600, 900, 1200, 1800].map((v) => (
                     <button key={v} onClick={() => set('orcamentoMensal', v)} className={cn('rounded-full border px-4 py-2 text-sm', p.orcamentoMensal === v ? 'border-lime/60 bg-lime/15 text-lime' : 'border-white/10 text-zinc-400')}>

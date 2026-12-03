@@ -55,6 +55,28 @@ Fonte principal: doc **"Ciência da hipertrofia, dieta e composição corporal"*
 
 Ver [06-corpo-e-metas.md](06-corpo-e-metas.md).
 
+## Limites dos campos (`src/lib/limites.ts`, v0.10)
+
+Fora da faixa, o campo mostra o erro e o botão de continuar ou salvar fica desligado. Nos campos com − e +, o valor volta para o limite ao sair do campo.
+
+| Campo | Faixa | Motivo |
+|---|---|---|
+| Idade | 14 a 100 anos | Mifflin-St Jeor foi validada em adultos; de 14 a 17 o app avisa e evita metas agressivas |
+| Altura | 120 a 230 cm | Faixa adulta realista; a nuvem aceita 100 a 250 |
+| Peso (perfil e balança) | 30 a 300 kg | A nuvem aceita 25 a 400. A balança avisa se mudar mais de 5 kg da última pesagem |
+| % de gordura | 3 a 60% | Gordura essencial ~3% (H) e ~12% (M), segundo o ACE; acima de 60% as estimativas perdem sentido |
+| Fita métrica | cintura 40–200, pescoço 20–70, quadril 50–200 cm | Fora disso a fórmula da Marinha dá valores sem sentido |
+| Peso-meta | IMC de 18,5 a 35 para a altura | 18,5 é o limite de baixo peso da OMS; acima de 35 deixa de ser meta de físico |
+| Orçamento | R$ 150 a R$ 20.000 por mês | Abaixo de ~R$ 5/dia nenhuma combinação fecha as metas |
+| Porção de alimento | 1 a 2.000 g, ou 0,5 a 30 unidades | Evita digitação errada (ex.: 10.000 g) |
+| Cardio | 5 a 600 min | |
+| Sono | 0 a 16 h | |
+| Carga e repetições | 0 a 600 kg, 0 a 100 reps | Recorde mundial de agachamento fica abaixo de 600 kg |
+
+## Porções por unidade (`src/lib/porcoes.ts`, v0.10)
+
+Peso da parte comestível de 1 unidade, da tabela de **Medidas caseiras** da Faculdade de Nutrição da UFG (Silva MR), usada em inquéritos alimentares: ovo 50 g, pão francês 50 g, fatia de pão de forma 25 g, banana prata 75 g, banana nanica 100 g, maçã 130 g, laranja 150 g, morango 15 g, uva 12 g, fatia de mamão 200 g, fatia de melancia 300 g, fatia de abacaxi 90 g, tomate 100 g, fatia de muçarela 15 g, fatia de minas 30 g, castanha-do-pará 4 g, copo de leite 240 ml, colher de sopa de azeite 10 g, de óleo 8 g, de linhaça ou chia 10 g, de mel 15 g, pão de queijo 30 g, salsicha 45 g. Iogurte, bisnaguinha, hambúrguer, salgados e latas seguem a embalagem típica do `alimentos_precos_br.json`. Suplementos em pó: dose de 30 g do rótulo.
+
 ## Referências
 
-Mifflin 1990 · Cunningham 1980 · Frankenfield 2005 · Tinsley 2019 · Hodgdon e Beckett 1984 (Marinha dos EUA) · Deurenberg 1991 · Morton 2018 · Helms 2014, 2023 · Iraki 2019 · Barakat 2020 · Garthe 2011 · Murphy e Koehler 2022 · Schoenfeld 2016, 2017, 2021 · Pelland 2024 · Refalo 2023 · Robinson 2024 · Ainsworth 2011 (Compendium) · Rhea 2002 e Zourdos 2016 (DUP) · Israetel (Renaissance Periodization).
+Mifflin 1990 · Cunningham 1980 · Frankenfield 2005 · Tinsley 2019 · Hodgdon e Beckett 1984 (Marinha dos EUA) · Deurenberg 1991 · Morton 2018 · Helms 2014, 2023 · Iraki 2019 · Barakat 2020 · Garthe 2011 · Murphy e Koehler 2022 · Schoenfeld 2016, 2017, 2021 · Pelland 2024 · Refalo 2023 · Robinson 2024 · Ainsworth 2011 (Compendium) · OMS (IMC) · ACE (gordura essencial) · UFG, Medidas caseiras · Rhea 2002 e Zourdos 2016 (DUP) · Israetel (Renaissance Periodization).

@@ -6,7 +6,8 @@ import { CardioSheet, CheckInSheet, WeightSheet } from '../components/sheets'
 import { db } from '../lib/db'
 import { addDays, fmtLong, saudacao, today } from '../lib/date'
 import { CARDIO_MAP, EX_MAP, GROUPS, faixaGrupo, somaMacros } from '../lib/data'
-import { useCardio, useCheckins, useMeals, useMetasDoDia, useWeights, useWorkouts } from '../lib/hooks'
+import { useCardio, useCheckins, useDietPlan, useMeals, useMetasDoDia, useWeights, useWorkouts } from '../lib/hooks'
+import { planoDaData, progressoDoPlano } from '../lib/planoDia'
 import { analiseFadiga, ritmoReal, seriesPorMusculo, statusVolume, OBJETIVOS } from '../lib/science'
 import { SPLIT_MAP, proximoDia } from '../lib/splits'
 import type { Profile } from '../lib/types'
@@ -20,9 +21,11 @@ export default function Hoje({ profile, goTo }: { profile: Profile; goTo: (t: Ta
   const workouts = useWorkouts()
   const cardio = useCardio()
   const checkins = useCheckins()
+  const planoSalvo = useDietPlan()
   const [sheet, setSheet] = useState<'checkin' | 'peso' | 'cardio' | null>(null)
 
   const consumido = useMemo(() => somaMacros(meals.flatMap((m) => m.items)), [meals])
+  const plano = useMemo(() => progressoDoPlano(planoDaData(planoSalvo, today()), meals), [planoSalvo, meals])
   const fadiga = useMemo(() => analiseFadiga(checkins), [checkins])
   const split = profile.splitId ? SPLIT_MAP.get(profile.splitId) : undefined
   const treinouHoje = workouts.find((w) => w.date === today())
@@ -94,6 +97,15 @@ export default function Hoje({ profile, goTo }: { profile: Profile; goTo: (t: Ta
                 <MacroLine label="Gordura" v={consumido.g} max={metas.gordura} color="bg-amber" />
               </div>
             </div>
+            {plano && plano.total > 0 && (
+              <button className="mt-4 block w-full rounded-2xl bg-white/[0.04] px-4 py-3 text-left transition hover:bg-white/[0.07]" onClick={() => goTo('dieta')}>
+                <span className="mb-1.5 flex items-center justify-between text-sm">
+                  <span className="text-zinc-400">Plano de hoje</span>
+                  <span className="font-semibold tabular">{plano.feitos} de {plano.total} itens</span>
+                </span>
+                <Bar value={plano.feitos} max={plano.total} color="bg-lime" />
+              </button>
+            )}
             {metas.extraCardio > 0 && <p className="mt-3 text-xs text-zinc-500">Inclui +{fmt(metas.extraCardio)} kcal do cardio de hoje.</p>}
           </Card>
         </Item>
@@ -197,10 +209,11 @@ export default function Hoje({ profile, goTo }: { profile: Profile; goTo: (t: Ta
 }
 
 function MacroLine({ label, v, max, color }: { label: string; v: number; max: number; color: string }) {
+  const passou = max > 0 && v > max * 1.1
   return (
     <div>
-      <div className="mb-1 flex justify-between text-xs"><span className="text-zinc-400">{label}</span><span className="text-zinc-300 tabular">{fmt(v)}/{fmt(max)}g</span></div>
-      <Bar value={v} max={max} color={color} />
+      <div className="mb-1 flex justify-between text-xs"><span className="text-zinc-400">{label}</span><span className={cn('tabular', passou ? 'text-rose' : 'text-zinc-300')}>{fmt(v)}/{fmt(max)}g</span></div>
+      <Bar value={v} max={max} color={passou ? 'bg-rose' : color} />
     </div>
   )
 }

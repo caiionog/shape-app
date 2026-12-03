@@ -34,6 +34,19 @@ export interface Profile {
   conquistas?: Record<string, string>
   /** O que o cartão de amigo mostra além do avatar */
   compartilhar?: { peso: boolean; gordura: boolean }
+  /** Preferências da dieta automática */
+  dieta?: PrefsDieta
+}
+
+export type RestricaoDieta = 'nenhuma' | 'vegetariana' | 'sem_lactose'
+export interface PrefsDieta {
+  /** refeições por dia (3 a 6); sem valor, o app escolhe pelo objetivo */
+  refeicoes?: number
+  restricao?: RestricaoDieta
+  /** usar whey, albumina e outros suplementos (padrão: sim) */
+  suplementos?: boolean
+  /** alimentos que a pessoa não quer no plano */
+  excluir?: string[]
 }
 
 /** Conta do usuário. Hoje fica só no aparelho; com o Supabase ligado, vira a conta da nuvem. */
@@ -85,7 +98,8 @@ export interface Workout {
   splitDay?: string
 }
 
-export interface MealItem { foodId: string; grams: number }
+/** Item comido. `plano` marca que veio do plano alimentar (marcado como comido no diário). */
+export interface MealItem { foodId: string; grams: number; plano?: boolean }
 export interface Meal { id?: number; nuvemId?: string; date: string; nome: string; items: MealItem[] }
 
 export interface CardioEntry { id?: number; nuvemId?: string; date: string; cardioId: string; minutos: number; kcal: number }

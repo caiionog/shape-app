@@ -63,7 +63,7 @@ function PeriodizacaoSheet({ open, onClose, profile }: { open: boolean; onClose:
         ))}
         <div className="flex items-center justify-between gap-4 pt-2">
           <span className="text-sm text-zinc-400">Duração do ciclo (com 1 semana de deload)</span>
-          <Stepper value={semanas} min={3} step={1} onChange={(v) => setSemanas(Math.min(10, Math.max(3, Math.round(v))))} suffix="sem" className="w-36" />
+          <Stepper value={semanas} min={3} max={10} step={1} onChange={(v) => setSemanas(Math.min(10, Math.max(3, Math.round(v))))} suffix="sem" className="w-36" />
         </div>
         <div className="flex gap-2 pt-2">
           <Button variant="secondary" className="flex-1" onClick={async () => { await db.profile.update('me', { periodizacao: { modelo, semanas, inicio: inicioSemana() } }); onClose() }}>

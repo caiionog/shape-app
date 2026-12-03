@@ -39,5 +39,11 @@ React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion,
 - Ao criar uma tabela local nova que deva sincronizar: coluna na migração, conversão em `paraNuvem`/`doApp` e gancho em `rastrear()`.
 - Não crie conta no Supabase nem publique no Cloudflare sem o Caio pedir.
 
+## Dieta (v0.10)
+- Limites dos campos numéricos em `lib/limites.ts` (use `LIMITES`, `erroFaixa` e o `max` do `Stepper` em campo novo).
+- Unidades (ovo, pão, fatia, colher) e embalagens da lista de compras em `lib/porcoes.ts`. Registros continuam em gramas.
+- O plano salvo vale de `criadoEm` em diante (`lib/planoDia.ts`). Marcar no diário grava o item na refeição com `plano: true`; só o que está gravado conta como comido.
+- Preferências da dieta automática ficam em `profile.dieta` (sobem para a nuvem em `preferencias`).
+
 ## Documentação
 `docs/` explica arquitetura, fórmulas, periodização, dieta automática, corpo e metas, dados, uso de IA, conquistas, amigos e nuvem. Atualize junto com o código.

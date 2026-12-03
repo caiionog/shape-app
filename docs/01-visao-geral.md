@@ -41,4 +41,5 @@
 | 03/12/2026 | v0.7.1: botão "Resetar tudo" no Perfil, com confirmação e atalho para exportar backup; build pronto para o Cloudflare Pages (`.node-version`) | Este repositório |
 | 03/12/2026 | v0.8: novo nome Habitus e logo; aviso para instalar como app no celular; `wrangler.jsonc` para publicar no Cloudflare | Este repositório |
 | 03/12/2026 | v0.9: conta na nuvem (Supabase), sincronização entre aparelhos, amigos pelo @usuário e conquistas conferidas no servidor | Este repositório |
+| 03/12/2026 | v0.10: limites nos campos; dieta automática com 3 a 6 refeições, vegetariana, sem lactose e sem suplementos; alimentos por unidade; lista de compras por embalagem; plano valendo todo dia com marcação do que comeu; rascunho do treino | Este repositório |
 | 03/12/2026 | App no ar: https://habitus.caio-alves-nog.workers.dev (Cloudflare) | — |

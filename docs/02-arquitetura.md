@@ -48,7 +48,11 @@ app/
     │   ├── figura2d.ts   formas do personagem (frente e lado) em caminhos SVG
     │   ├── periodizacao.ts mesociclos, RIR, volume, deload, DUP
     │   ├── splits.ts     11 divisões de treino e o ranqueamento
-    │   ├── dietGen.ts    gerador de dieta por orçamento
+    │   ├── dietGen.ts    gerador de dieta por orçamento, refeições por dia e restrições
+    │   ├── porcoes.ts    alimentos por unidade (ovo, pão, fatia, colher) e embalagens da lista de compras
+    │   ├── planoDia.ts   plano salvo valendo a cada dia e o progresso do que foi marcado
+    │   ├── limites.ts    faixas aceitas nos campos numéricos (idade, peso, meta, orçamento, porções…)
+    │   ├── rascunho.ts   rascunho do treino em andamento (não perde séries se o app fechar)
     │   ├── data.ts       carga dos JSONs, mapas e macros
     │   ├── date.ts       datas locais (YYYY-MM-DD)
     │   ├── itens.ts      catálogo de itens e raridades
@@ -70,14 +74,14 @@ app/
 | `profile` | `id = 'me'` | Perfil, objetivo, meta, periodização, divisão ativa, GET adaptativo. |
 | `weights` | `++id`, `&date` | Uma pesagem por dia. |
 | `workouts` | `++id`, `date` | Treino: nome, dia da divisão, exercícios com séries `{kg, reps, rir}` e alvo. |
-| `meals` | `++id`, `date` | Refeição: nome e itens `{foodId, grams}`. |
+| `meals` | `++id`, `date` | Refeição: nome e itens comidos `{foodId, grams, plano?}`. `plano: true` marca um item do plano alimentar que foi marcado como comido (v0.10). |
 | `cardio` | `++id`, `date` | Atividade, minutos e kcal acima do repouso. |
 | `checkins` | `date` | Fadiga 1–10, sono (h), dor 1–5. |
-| `dietPlans` | `id = 'atual'` | Plano automático salvo. |
+| `dietPlans` | `id = 'atual'` | Plano automático salvo. Vale para todos os dias a partir de `criadoEm`. |
 | `conta` | `id = 'me'` | Cadastro local: nome, `@usuário`, e-mail (v0.5). |
 | `amigos` | `usuario` | Cartão de cada amigo: avatar, itens, recordes, conquistas (v0.5). |
 
-O perfil guarda também as conquistas ganhas (`conquistas`, com data), os itens vestidos (`visual`) e o que entra no cartão de amigo (`compartilhar`). O backup (`versao: 2`) leva conta e amigos e aceita backups da versão 1.
+O perfil guarda também as conquistas ganhas (`conquistas`, com data), os itens vestidos (`visual`), o que entra no cartão de amigo (`compartilhar`) e as preferências da dieta automática (`dieta`: refeições por dia, restrição, suplementos e alimentos excluídos). O backup (`versao: 2`) leva conta e amigos e aceita backups da versão 1.
 
 Campos novos no perfil entram sem migração, porque o Dexie só indexa as chaves listadas.
 
