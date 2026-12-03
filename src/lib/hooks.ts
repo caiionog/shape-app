@@ -10,11 +10,6 @@ export function useProfile() {
   return useLiveQuery(() => db.profile.get('me'), [], null)
 }
 
-/** Estilo do corpo escolhido no perfil (3D por padrão) */
-export function useEstiloCorpo(): '3d' | '2d' {
-  return useLiveQuery(() => db.profile.get('me').then((p) => p?.estiloCorpo ?? '3d'), [], '3d')
-}
-
 export function useWeights() {
   return useLiveQuery(() => db.weights.orderBy('date').toArray(), [], [])
 }

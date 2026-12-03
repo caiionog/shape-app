@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Crown } from 'lucide-react'
 import { Badge, Button, Sheet, cn } from './ui'
-import { Corpo3D, useGiro } from './Corpo3D'
+import { Figura2D } from './Figura2D'
 import { personagemDe } from './Corpo'
 import { db } from '../lib/db'
 import { ITEM_MAP, RARIDADES, SLOTS, type Item, type Raridade, type Visual } from '../lib/itens'
@@ -36,7 +36,6 @@ export async function equipar(visual: Visual, item: Item, ligado = true) {
 export function NovaConquista({ profile }: { profile: Profile }) {
   const c = useConquistas()
   const metas = useMetasDoDia()
-  const giro = useGiro()
   const [aberto, setAberto] = useState(false)
   const novas = c?.novas ?? []
   useEffect(() => {
@@ -61,7 +60,7 @@ export function NovaConquista({ profile }: { profile: Profile }) {
     <Sheet open={aberto} onClose={() => fechar(false)} title={novas.length > 1 ? `${novas.length} conquistas desbloqueadas` : 'Conquista desbloqueada'}>
       <div className="relative">
         <div className="pointer-events-none absolute inset-x-10 top-6 h-48 rounded-full blur-3xl" style={{ background: RARIDADES[destaque.raridade].cor + '30' }} />
-        <Corpo3D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} giro={giro} visual={preview} rotulo={`Seu avatar com ${destaque.nome}`} className="relative h-72 w-full" />
+        <Figura2D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} visual={preview} rotulo={`Seu avatar com ${destaque.nome}`} className="relative h-72 w-full" />
       </div>
       <div className="mt-2 space-y-2">
         {novas.map((n) => {

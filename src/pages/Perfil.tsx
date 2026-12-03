@@ -12,7 +12,7 @@ import { NIVEL_ATIVIDADE, OBJETIVOS, ffmi, imc } from '../lib/science'
 import { SPLIT_MAP } from '../lib/splits'
 import type { Objetivo, Profile } from '../lib/types'
 import Onboarding from './Onboarding'
-import { ControlesGiro, Corpo3D, useGiro } from '../components/Corpo3D'
+import { Figura2D } from '../components/Figura2D'
 import { EscolhaMeta, EstimativaGordura, personagemDe, personagemMeta } from '../components/Corpo'
 import { ESTADOS, bfEstimado, estadoCorporal, metaPadrao, previsaoMeta, recomendarObjetivo, type EstadoId } from '../lib/corpo'
 
@@ -26,7 +26,6 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
   const [sheet, setSheet] = useState<'gordura' | 'meta' | null>(null)
   const [draft, setDraft] = useState<Profile>(profile)
   const fileRef = useRef<HTMLInputElement>(null)
-  const giro = useGiro()
   if (editing) return <div className="-mx-4 sm:-mx-6"><Onboarding initial={profile} onDone={() => setEditing(false)} /></div>
   const peso = metas?.peso ?? profile.pesoInicial
   const f = ffmi(peso, profile.alturaCm, profile.gorduraPct)
@@ -68,19 +67,18 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
           <div>
             <div className="grid grid-cols-2 gap-2 sm:gap-4">
               <div className="flex flex-col items-center text-center">
-                <Corpo3D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} giro={giro} rotulo="Seu corpo agora" visual={conq?.visual} className="h-72 w-full sm:h-80" />
+                <Figura2D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} rotulo="Seu corpo agora" visual={conq?.visual} className="h-72 w-full sm:h-80" />
                 <p className="mt-1 text-xs text-zinc-500">Agora</p>
                 <p className="text-base font-semibold sm:text-lg">{ESTADOS[estado].nome}</p>
                 <p className="text-xs text-zinc-400 tabular sm:text-sm">{fmt(peso, 1)} kg · ~{fmt(bf)}% gordura</p>
               </div>
               <div className="flex flex-col items-center text-center">
-                <Corpo3D sexo={profile.sexo} gordura={parMeta.gordura} musculo={parMeta.musculo} alturaCm={profile.alturaCm} tom="cyan" giro={giro} rotulo="Seu corpo na meta" visual={conq?.visual} className="h-72 w-full sm:h-80" />
+                <Figura2D sexo={profile.sexo} gordura={parMeta.gordura} musculo={parMeta.musculo} alturaCm={profile.alturaCm} tom="cyan" rotulo="Seu corpo na meta" visual={conq?.visual} className="h-72 w-full sm:h-80" />
                 <p className="mt-1 text-xs text-zinc-500">Meta</p>
                 <p className="text-base font-semibold text-cyan sm:text-lg">{ESTADOS[meta.estado as EstadoId].nome}</p>
                 <p className="text-xs text-zinc-400 tabular sm:text-sm">{fmt(meta.pesoKg, 1)} kg · ~{ESTADOS[meta.estado as EstadoId].bf[profile.sexo]}% gordura</p>
               </div>
             </div>
-            <ControlesGiro giro={giro} className="mt-3" />
           </div>
           <div className="space-y-3">
             <div className="rounded-2xl bg-white/[0.04] p-4">

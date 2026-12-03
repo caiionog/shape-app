@@ -11,7 +11,7 @@
 | Animação | Motion (`motion/react`) | Transições de tela, indicadores com `layoutId`, sheets com mola. |
 | Dados locais | Dexie 4 (IndexedDB) + `dexie-react-hooks` | Offline; `useLiveQuery` re-renderiza quando o banco muda. |
 | Gráficos | Recharts 3 | Peso, fadiga, calorias. Carregado sob demanda (lazy) na aba Evolução. |
-| 3D | WebGL2 puro (shader próprio, sem biblioteca) | Corpo 3D por raymarching de SDF, shader gerado da lista de grupos de `anatomia.ts`; ~8,5 kB comprimidos. Ver [06](06-corpo-e-metas.md). |
+| Personagem | SVG gerado em TypeScript | Ilustração de frente e de lado que muda com gordura, músculo e sexo, sem biblioteca. Ver [06](06-corpo-e-metas.md). |
 | PWA | vite-plugin-pwa (Workbox) | Manifesto, ícones, service worker com cache de todos os assets. |
 | Ícones | lucide-react | Traço fino, consistente. |
 | Fonte | Inter Variable (`@fontsource-variable/inter`) | Embutida, funciona offline. |
@@ -20,7 +20,7 @@
 
 ```
 app/
-├── dev/galeria.html      galeria de desenvolvimento com todas as variações do corpo 3D
+├── dev/figura.html       galeria de desenvolvimento com todas as variações do personagem
 ├── docs/                 documentação (este diretório)
 ├── public/               favicon.svg, ícones PWA
 ├── scripts/sync-data.mjs copia ../dados/*.json para src/data antes do dev/build
@@ -32,10 +32,9 @@ app/
     │   ├── ui.tsx        design system
     │   ├── sheets.tsx    check-in, peso, cardio, seletor de alimento e de exercício
     │   ├── Corpo.tsx     estimativa de gordura, personagem atual/meta, escolha de meta
-    │   ├── Corpo3D.tsx   corpo 3D que gira (arrastar, Frente/Lado/Costas, giro automático) e veste os itens
     │   ├── Itens.tsx     amostra de item, selo de raridade, celebração de conquista nova
     │   ├── Conta.tsx     cadastro (nome, @usuário, e-mail)
-    │   ├── Figura2D.tsx  personagem 2D de frente e de lado (estilo 2D ou sem WebGL2)
+    │   ├── Figura2D.tsx  personagem de frente e de lado, com os itens das conquistas
     │   └── Periodizacao.tsx cartão e ajustes da periodização
     ├── data/             JSONs de alimentos, exercícios e cardios
     ├── lib/
@@ -44,16 +43,13 @@ app/
     │   ├── hooks.ts      consultas reativas e metas do dia
     │   ├── science.ts    TMB, GET, metas, tendência de peso, volume, fadiga
     │   ├── corpo.ts      % gordura, estado corporal, meta, recomendação de objetivo
-    │   ├── anatomia.ts   músculos e medidas do corpo 3D (gordura, músculo, sexo) e geração do GLSL dos grupos
-    │   ├── shaderCorpo.ts shader WebGL2 do corpo (raymarching de SDF)
-    │   ├── figura2d.ts   formas do personagem 2D (frente e lado) em caminhos SVG
-    │   ├── motor3d.ts    contexto WebGL compartilhado e estado do giro
+    │   ├── figura2d.ts   formas do personagem (frente e lado) em caminhos SVG
     │   ├── periodizacao.ts mesociclos, RIR, volume, deload, DUP
     │   ├── splits.ts     11 divisões de treino e o ranqueamento
     │   ├── dietGen.ts    gerador de dieta por orçamento
     │   ├── data.ts       carga dos JSONs, mapas e macros
     │   ├── date.ts       datas locais (YYYY-MM-DD)
-    │   ├── itens.ts      catálogo de itens, raridades e bloco de roupa do shader
+    │   ├── itens.ts      catálogo de itens e raridades
     │   ├── conquistas.ts regras das conquistas, recordes e progresso
     │   ├── conta.ts      validação do cadastro e servidor local
     │   ├── amigos.ts     código do cartão de amigo (montar, codificar, validar)

@@ -1,7 +1,7 @@
 import { ArrowLeft, Check, Lock } from 'lucide-react'
 import type { Tab } from '../App'
 import { Bar, Button, Card, SectionTitle, cn, fmt } from '../components/ui'
-import { ControlesGiro, Corpo3D, useGiro } from '../components/Corpo3D'
+import { Figura2D } from '../components/Figura2D'
 import { personagemDe } from '../components/Corpo'
 import { Amostra, BadgeRaridade, equipar } from '../components/Itens'
 import { useConquistas, useMetasDoDia } from '../lib/hooks'
@@ -13,7 +13,6 @@ import type { Profile } from '../lib/types'
 export default function Conquistas({ profile, goTo }: { profile: Profile; goTo: (t: Tab) => void }) {
   const c = useConquistas()
   const metas = useMetasDoDia()
-  const giro = useGiro()
   if (!c) return null
   const par = personagemDe(profile, metas?.peso ?? profile.pesoInicial)
   const porItem = new Map(c.estados.map((e) => [e.conquista.item, e]))
@@ -33,8 +32,7 @@ export default function Conquistas({ profile, goTo }: { profile: Profile; goTo: 
         <Card className="relative overflow-hidden">
           <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber/10 blur-3xl" />
           <SectionTitle>Seu avatar</SectionTitle>
-          <Corpo3D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} giro={giro} visual={c.visual} rotulo="Seu avatar com os itens equipados" className="h-80 w-full sm:h-96" />
-          <ControlesGiro giro={giro} className="mt-2" />
+          <Figura2D sexo={profile.sexo} gordura={par.gordura} musculo={par.musculo} alturaCm={profile.alturaCm} visual={c.visual} rotulo="Seu avatar com os itens equipados" className="h-80 w-full sm:h-96" />
           <div className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
             {(Object.keys(SLOTS) as Slot[]).map((s) => {
               const it = ITENS.find((i) => i.id === c.visual[s])

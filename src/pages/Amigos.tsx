@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { ArrowLeftRight, Check, Copy, Share2, Trash2, UserPlus, Users } from 'lucide-react'
 import type { Tab } from '../App'
 import { Badge, Button, Card, Empty, SectionTitle, Sheet, cn, fmt } from '../components/ui'
-import { ControlesGiro, Corpo3D, useGiro } from '../components/Corpo3D'
+import { Figura2D } from '../components/Figura2D'
 import { personagemDe } from '../components/Corpo'
 import { CadastroSheet } from '../components/Conta'
 import { db } from '../lib/db'
@@ -176,7 +176,6 @@ const num = (n: number, dec?: number) => fmt(n, dec ?? (Number.isInteger(n) ? 0 
 
 /** Os dois avatares lado a lado, girando juntos, e os números em barras */
 function Comparador({ eu, amigo, onClose }: { eu: Amigo; amigo: Amigo; onClose: () => void }) {
-  const giro = useGiro()
   const linhas: { nome: string; a: number | undefined; b: number | undefined; un: string; dec?: number }[] = [
     { nome: 'Supino', a: eu.recordes.supino, b: amigo.recordes.supino, un: 'kg' },
     { nome: 'Agachamento', a: eu.recordes.agachamento, b: amigo.recordes.agachamento, un: 'kg' },
@@ -191,10 +190,9 @@ function Comparador({ eu, amigo, onClose }: { eu: Amigo; amigo: Amigo; onClose: 
   return (
     <Sheet open onClose={onClose} wide title={<>Você <span className="text-zinc-500">x</span> {amigo.nome}</>}>
       <div className="grid grid-cols-2 gap-2">
-        <Lado p={eu} tom="lime" giro={giro} rotulo="Seu avatar" />
-        <Lado p={amigo} tom="cyan" giro={giro} rotulo={`Avatar de ${amigo.nome}`} />
+        <Lado p={eu} tom="lime" rotulo="Seu avatar" />
+        <Lado p={amigo} tom="cyan" rotulo={`Avatar de ${amigo.nome}`} />
       </div>
-      <ControlesGiro giro={giro} className="mt-2" />
       <div className="mt-4 space-y-3">
         {linhas.map((l) => {
           const max = Math.max(l.a ?? 0, l.b ?? 0, 1)
@@ -224,11 +222,11 @@ function Comparador({ eu, amigo, onClose }: { eu: Amigo; amigo: Amigo; onClose: 
   )
 }
 
-function Lado({ p, tom, giro, rotulo }: { p: Amigo; tom: 'lime' | 'cyan'; giro: ReturnType<typeof useGiro>; rotulo: string }) {
+function Lado({ p, tom, rotulo }: { p: Amigo; tom: 'lime' | 'cyan'; rotulo: string }) {
   const itens = Object.values(p.visual ?? {}).map((id) => ITEM_MAP.get(id!)).filter((x) => !!x)
   return (
     <div className="flex min-w-0 flex-col items-center text-center">
-      <Corpo3D sexo={p.sexo} gordura={p.gordura} musculo={p.musculo} alturaCm={p.alturaCm} tom={tom} giro={giro} visual={p.visual as Visual} rotulo={rotulo} className="h-64 w-full sm:h-80" />
+      <Figura2D sexo={p.sexo} gordura={p.gordura} musculo={p.musculo} alturaCm={p.alturaCm} tom={tom} visual={p.visual as Visual} rotulo={rotulo} className="h-64 w-full sm:h-80" />
       <p className="mt-1 truncate font-semibold">{p.nome}</p>
       <p className={cn('text-sm', tom === 'lime' ? 'text-lime' : 'text-cyan')}>{ESTADOS[p.estado as EstadoId]?.nome}</p>
       <div className="mt-2 flex flex-wrap justify-center gap-1.5">

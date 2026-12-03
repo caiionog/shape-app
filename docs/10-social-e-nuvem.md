@@ -25,7 +25,7 @@ Cada conquista dá um item que o avatar veste. As conquistas são calculadas a p
 
 - **Carga que conta:** a maior carga de uma série com pelo menos 1 repetição. Série com 0 repetições (tentativa falha) não conta.
 - **Limites das mulheres:** são metas de jogo escolhidas à mão, não números científicos. Ficam entre 60% e 65% dos limites masculinos, para que a dificuldade seja parecida. "1000 lb" (454 kg) é um marco tradicional de academia.
-- **Itens no corpo:** seis lugares (regata, shorts, cinturão, munhequeiras, faixa de cabeça e tênis), um item por lugar. O shader pinta cada item sobre o corpo (cor, segunda cor, padrão, emblema, brilho metálico). Os itens lendários têm acabamento dourado e um brilho de contorno dourado.
+- **Itens no corpo:** seis lugares (regata, shorts, cinturão, munhequeiras, faixa de cabeça e tênis), um item por lugar. O personagem desenha cada item sobre o corpo, de frente e de lado (cor, segunda cor, padrão, emblema). Os itens lendários têm acabamento dourado e um brilho de contorno dourado.
 - **Celebração:** ao ganhar uma conquista nova, abre uma janela com o avatar já vestindo o item e o botão "Vestir".
 - Tela: Perfil, cartão "Conquistas", ou `#conquistas`.
 

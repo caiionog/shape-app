@@ -11,7 +11,7 @@
 | Treino | Registro de séries (carga, repetições, RIR), "última vez" e 1RM estimado. Inclui 11 divisões de treino ranqueadas e a periodização em mesociclos com deload. |
 | Dieta | Diário manual por refeição e plano automático que cabe no orçamento e segue o objetivo, inclusive bulking agressivo com comida "suja". Permite trocar alimentos e gera lista de compras. |
 | Evolução | Peso e tendência, ritmo real vs. alvo, volume semanal e frequência por grupo muscular vs. faixa-alvo (ajustada pela fadiga), fadiga, calorias, força e GET adaptativo. |
-| Perfil | Corpo 3D que gira e muda com o seu corpo (atual e meta), estado corporal, previsão da meta, objetivo recomendado, números, conta, backup. |
+| Perfil | Personagem de frente e de lado que muda com o seu corpo (atual e meta), estado corporal, previsão da meta, objetivo recomendado, números, conta, backup. |
 | Conquistas | 12 conquistas (constância, força, corpo, dieta) que dão itens para o avatar: regatas, shorts, cinturão, munhequeiras, faixa e tênis. 4 itens lendários, como a Regata do Centurião por 100 kg no supino. |
 | Amigos | Cadastro com `@usuário`, cartão de amigo por código e comparador de avatares e recordes lado a lado. |
 
@@ -35,6 +35,7 @@
 | 01/12/2026 | v0.2: sem emojis, periodização, personagem, estimativa de gordura, meta de peso e de estado, recomendação de objetivo | Este repositório |
 | 01/12/2026 | v0.3: personagem 3D que gira (arrastar, Frente/Lado/Costas, giro automático), mulher atlética com seios e glúteos grandes | Este repositório |
 | 01/12/2026 | v0.4: corpo 3D refeito com referências de escultura anatômica: homem com grupos musculares, mulheres mais femininas (cintura, quadril, seios em gota, glúteos), rosto de manequim | Este repositório |
-| 01/12/2026 | v0.6: personagem 2D de frente e de lado, com botão 3D / 2D (estilo da skill `illustration-flat`) | Este repositório |
 | 01/12/2026 | v0.5: músculos novos e sombreamento de sulcos (técnicas da skill `shader-dev`), conquistas com itens lendários no avatar, cadastro, amigos por código, comparador e migração SQL do Supabase com RLS | Este repositório |
+| 01/12/2026 | v0.6: personagem 2D de frente e de lado, com botão 3D / 2D (estilo da skill `illustration-flat`) | Este repositório |
+| 02/12/2026 | v0.7: corpo 3D retirado; o app fica só com o personagem 2D. Versão publicada | Este repositório |
 | — | Hospedagem no Cloudflare Pages: **adiada a pedido do Caio** | — |

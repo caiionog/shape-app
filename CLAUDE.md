@@ -23,12 +23,11 @@ React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion,
 - Componentes base em `src/components/ui.tsx`: Card, Button, Input, Segmented, Chip, Badge, Ring, Bar, Sheet, Stepper, Empty.
 - Mobile: barra inferior flutuante. Desktop (≥ lg): barra lateral.
 
-## Corpo 3D
-- Medidas em `src/lib/anatomia.ts` (só TypeScript), shader em `src/lib/shaderCorpo.ts`, contexto WebGL único e giro em `src/lib/motor3d.ts`, componente em `src/components/Corpo3D.tsx`.
-- O GLSL dos grupos é gerado de `GRUPOS` em `anatomia.ts` (`glslGrupos`/`glslFuncoes`); os parâmetros vão num bloco de uniforms. Para um músculo novo: nome em `NOMES_E`/`NOMES_C`, membro no grupo e medida em `anatomia()`.
-- Para conferir mudanças visuais: `npm run dev` e abra `/dev/galeria.html` (todas as variações; `?yaw=` fixa o ângulo).
-- Personagem 2D (frente e lado): formas em `src/lib/figura2d.ts`, desenho em `src/components/Figura2D.tsx`. Aparece quando o usuário escolhe 2D (botão 3D/2D nos controles, salvo em `profile.estiloCorpo`) e quando não há WebGL2. Galeria: `/dev/figura.html` (`?so=`, `?itens=`, `?vista=frente|lado`, `?h=`).
-- Itens no corpo: `blocoRoupa()` em `lib/itens.ts` gera `uRoupa[9]`; o shader lê pela mesma posição (ver comentário em `itens.ts`). Na galeria, `?itens=id1,id2`.
+## Personagem (2D, frente e lado)
+- Formas em `src/lib/figura2d.ts` (só TypeScript, medidas em cm de um corpo de 175 cm, y para cima, curvas Catmull-Rom); desenho e itens em `src/components/Figura2D.tsx`.
+- Estilo da skill illustration-flat: formas chapadas sem contorno, volume por meia-lua de sombra/luz, linhas de músculo na cor da sombra da pele. Sem degradê, exceto na regata de padrão 2.
+- Para conferir mudanças visuais: `npm run dev` e abra `/dev/figura.html` (`?so=`, `?itens=id1,id2`, `?vista=frente|lado`, `?h=`).
+- Não existe mais corpo 3D (retirado na v0.7 a pedido do Caio). O código antigo está no commit `e733147` (tag `v0.6`).
 
 ## Conquistas, amigos e Supabase
 - Catálogo em `src/lib/itens.ts`, regras em `src/lib/conquistas.ts`. Ao mudar um dos dois, rode `npm run sql:catalogo` para regerar `supabase/migrations/*_catalogo.sql` e ajuste as regras de `verificar_conquistas()` na migração inicial.

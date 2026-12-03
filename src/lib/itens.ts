@@ -1,7 +1,7 @@
 /**
  * Catálogo de itens do avatar. Cada item vem de uma conquista (ver conquistas.ts) e aparece
- * no corpo 3D: regatas, shorts, cinturão, munhequeiras, faixa de cabeça e tênis.
- * As cores são sRGB em hex; o motor converte para linear.
+ * no personagem: regatas, shorts, cinturão, munhequeiras, faixa de cabeça e tênis.
+ * As cores são sRGB em hex.
  */
 
 export type Raridade = 'comum' | 'raro' | 'epico' | 'lendario'
@@ -67,44 +67,4 @@ export function visualValido(v: Visual | undefined, ganhos: Set<string>): Visual
     if (it && it.slot === slot && ganhos.has(id)) out[slot] = id
   }
   return out
-}
-
-function linear(hex: string): [number, number, number] {
-  const n = parseInt(hex.slice(1), 16)
-  const c = (v: number) => Math.pow(((n >> v) & 255) / 255, 2.2)
-  return [c(16), c(8), c(0)]
-}
-
-/** Quantidade de vec4 do bloco de roupas no shader */
-export const N_ROUPA = 9
-
-/**
- * Bloco de roupas para o shader (N_ROUPA vec4):
- * 0 top cor + estilo (0 padrão, 1 regata) · 1 top cor2 + padrão · 2 short cor + padrão ·
- * 3 short cor2 + brilho · 4 cinturão cor + ligado · 5 munhequeira cor + ligado ·
- * 6 faixa cor + ligado · 7 tênis cor + ligado · 8 brilho do top, aura lendária, brilho do cinturão, shorts de item
- */
-export function blocoRoupa(v: Visual): Float32Array {
-  const d = new Float32Array(N_ROUPA * 4)
-  const put = (i: number, rgb: [number, number, number], w: number) => d.set([...rgb, w], i * 4)
-  const top = v.top ? ITEM_MAP.get(v.top) : undefined
-  const sh = v.short ? ITEM_MAP.get(v.short) : undefined
-  const ci = v.cintura ? ITEM_MAP.get(v.cintura) : undefined
-  const pu = v.punhos ? ITEM_MAP.get(v.punhos) : undefined
-  const ca = v.cabeca ? ITEM_MAP.get(v.cabeca) : undefined
-  const pe = v.pes ? ITEM_MAP.get(v.pes) : undefined
-  if (top) {
-    put(0, linear(top.cor), 1)
-    put(1, linear(top.cor2), top.padrao)
-  }
-  // Shorts padrão: tecido escuro liso
-  put(2, sh ? linear(sh.cor) : [0.028, 0.03, 0.037], sh ? sh.padrao : 0)
-  put(3, sh ? linear(sh.cor2) : [0.028, 0.03, 0.037], sh ? sh.brilho : 0)
-  if (ci) put(4, linear(ci.cor), 1)
-  if (pu) put(5, linear(pu.cor), 1)
-  if (ca) put(6, linear(ca.cor), 1)
-  if (pe) put(7, linear(pe.cor), 1)
-  const lendario = [top, sh, ci].some((i) => i?.raridade === 'lendario')
-  put(8, [top?.brilho ?? 0, lendario ? 1 : 0, ci?.brilho ?? 0], sh ? 1 : 0)
-  return d
 }
