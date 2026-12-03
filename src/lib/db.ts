@@ -59,7 +59,8 @@ export async function importAll(data: Omit<Backup, 'conta' | 'amigos'> & Partial
   })
 }
 
+/** Apaga todo o banco deste aparelho e volta para o começo do app */
 export async function resetAll() {
   await db.delete()
-  location.reload()
+  location.replace(location.pathname)
 }

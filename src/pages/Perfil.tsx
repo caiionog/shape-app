@@ -174,12 +174,17 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
           </div>
         </Card>
 
+        <Card className="border-rose/20">
+          <SectionTitle>Resetar tudo</SectionTitle>
+          <p className="text-sm text-zinc-400">Apaga todos os seus dados deste aparelho e o app volta para o cadastro inicial, como se fosse a primeira vez.</p>
+          <Button variant="danger" size="sm" className="mt-4" onClick={() => setConfirmReset(true)}><RotateCcw size={14} /> Resetar tudo</Button>
+        </Card>
+
         <Card>
           <SectionTitle>Sobre</SectionTitle>
           <p className="text-sm leading-relaxed text-zinc-400">
             Cálculos baseados em Mifflin-St Jeor / Cunningham (TMB), Morton et al. 2018 (proteína), Schoenfeld 2017 e Pelland 2024 (volume), Helms 2014 e Iraki 2019 (bulking/cutting) e Compendium of Physical Activities (cardio). O app informa, não prescreve: para gestantes, menores de idade, doenças renais, diabetes ou histórico de transtorno alimentar, procure nutricionista e médico.
           </p>
-          <Button variant="danger" size="sm" className="mt-4" onClick={() => setConfirmReset(true)}><RotateCcw size={14} /> Apagar todos os dados</Button>
         </Card>
       </div>
 
@@ -198,11 +203,14 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
 
       {conta !== null && <CadastroSheet key={cadastro ? 'aberto' : 'fechado'} open={cadastro} onClose={() => setCadastro(false)} conta={conta} nomeSugerido={profile.nome} />}
 
-      <Sheet open={confirmReset} onClose={() => setConfirmReset(false)} title="Apagar tudo?">
-        <p className="text-sm text-zinc-400">Isso remove perfil, treinos, refeições e pesagens deste aparelho. Não dá para desfazer. Exporte um backup antes, se quiser.</p>
+      <Sheet open={confirmReset} onClose={() => setConfirmReset(false)} title="Resetar tudo?">
+        <p className="text-sm text-zinc-400">Isso apaga deste aparelho:</p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-300">perfil e meta, treinos, refeições e plano de dieta, pesagens, cardio, check-ins, conquistas e itens, conta e amigos.</p>
+        <p className="mt-3 text-sm text-zinc-400">Não dá para desfazer. Se quiser guardar, exporte um backup antes.</p>
+        <Button variant="secondary" size="sm" className="mt-4" onClick={exportar}><Download size={15} /> Exportar backup</Button>
         <div className="mt-5 flex gap-2">
           <Button variant="secondary" className="flex-1" onClick={() => setConfirmReset(false)}>Cancelar</Button>
-          <Button variant="danger" className="flex-1" onClick={resetAll}>Apagar</Button>
+          <Button variant="danger" className="flex-1" onClick={resetAll}>Resetar tudo</Button>
         </div>
       </Sheet>
     </div>
