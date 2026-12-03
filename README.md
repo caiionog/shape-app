@@ -38,7 +38,7 @@ Plano gratuito. Cada push na `main` publica de novo sozinho. O arquivo `wrangler
 1. Em dash.cloudflare.com, abra Workers & Pages > Create > Import a repository e escolha `caiionog/shape-app`.
 2. Project name: `habitus`. Tem que ser igual ao `name` do `wrangler.jsonc`.
 3. Build command `npm run build`. Deploy command: deixe `npx wrangler deploy`. Não existe campo de pasta de saída nesse fluxo: ela vem do `wrangler.jsonc`.
-4. O endereço fica em Workers & Pages > habitus, no formato `habitus.<seu-subdominio>.workers.dev`.
+4. O endereço fica em Workers & Pages > habitus > Domains (workers.dev precisa estar ligado; o `wrangler.jsonc` já liga). Endereço atual: https://habitus.caio-alves-nog.workers.dev
 
 O Node 22 vem do arquivo `.node-version`. Os JSONs de `src/data/` estão no repositório, então o build não precisa da pasta `../dados`.
 
