@@ -1,10 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useMemo } from 'react'
+import { useMemo, useSyncExternalStore } from 'react'
 import { db } from './db'
 import { today } from './date'
 import { cardioExtraDoDia, metas, pesoAtual } from './science'
 import { avaliar, itensGanhos } from './conquistas'
 import { visualValido } from './itens'
+import { assinarNuvem, estadoNuvem } from './nuvem'
 
 export function useProfile() {
   return useLiveQuery(() => db.profile.get('me'), [], null)
@@ -71,4 +72,9 @@ export function useConquistas() {
     const novas = estados.filter((e) => e.obtida && !salvas[e.conquista.id])
     return { estados, ganhos, visual, novas }
   }, [profile, workouts, weights, meals, cardio])
+}
+
+/** Estado da nuvem: sessão, sincronização e pedidos de amizade */
+export function useNuvem() {
+  return useSyncExternalStore(assinarNuvem, estadoNuvem)
 }

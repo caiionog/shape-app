@@ -1,6 +1,6 @@
 # 10. Conquistas, itens, amigos e nuvem
 
-Versão 0.5. O app continua offline e sem servidor. Conquistas, itens, cadastro e amigos já funcionam no aparelho, e o banco do Supabase está desenhado e testado para quando a nuvem for ligada.
+Versão 0.5, nuvem ligada na 0.9. O app continua funcionando offline. Com a conta, os dados sincronizam com o Supabase, as conquistas são conferidas no servidor e os amigos se acham pelo @usuário.
 
 ## Conquistas e itens
 
@@ -35,7 +35,7 @@ O catálogo (`src/lib/itens.ts`) e as regras (`src/lib/conquistas.ts`) são a fo
 
 `src/components/Conta.tsx` e `src/lib/conta.ts`. Nome (2 a 40 letras), usuário (`@`, 3 a 20 caracteres: letras minúsculas, números, `_` e `.`, sem ponto no começo, no fim ou repetido) e e-mail opcional.
 
-Por enquanto a conta fica **só no aparelho** (tabela `conta` do IndexedDB) e serve para o cartão de amigo. A interface `Servidor` em `conta.ts` tem a versão local (`servidorLocal`); a versão do Supabase vai implementar a mesma interface, com o login por e-mail do Supabase Auth e o `@usuário` reservado no servidor.
+Desde a v0.9 a conta é do Supabase Auth (e-mail e senha). O cadastro manda `usuario` e `nome` nos metadados, o gatilho do banco cria o perfil e, se o @ já era de alguém, dá um provisório que a pessoa troca em Editar. A conta fica espelhada na tabela `conta` do IndexedDB (`modo: 'nuvem'`, `nuvemId`). Contas antigas, só do aparelho (`modo: 'local'`), têm o botão "Ativar na nuvem". Sem `.env`, o app volta ao modo antigo (`servidorLocal`).
 
 ## Amigos e comparador
 
@@ -86,9 +86,31 @@ Arquivos em `supabase/migrations/`:
 
 `npm run test:sql` roda as migrações num Postgres em memória ([PGlite](https://pglite.dev)), com um esquema `auth` parecido com o do Supabase, e confere 30 casos: cadastro, usuário repetido, conquistas certas (e sem duplicar), tentativa de se dar um item, troca de item no mesmo lugar, privacidade do avatar, amizade, cartão do amigo e acesso de visitante. Não precisa de conta nem de Docker.
 
-### Como aplicar quando a conta existir
+### Projeto no ar (v0.9)
 
-1. Criar o projeto no Supabase (plano gratuito). Ainda não foi criado: depende da aprovação do Caio.
-2. `npx supabase link --project-ref <id>` e `npx supabase db push`, ou colar os dois arquivos, em ordem, no SQL Editor.
-3. Em Authentication, ligar login por e-mail e mandar `usuario` e `nome` nos metadados do cadastro.
-4. No app: implementar `Servidor` com `@supabase/supabase-js`, enviar os registros do IndexedDB na primeira entrada e chamar `verificar_conquistas()` depois de salvar um treino.
+O projeto do Supabase foi criado pelo Caio e as duas migrações já rodaram. O app usa a URL e a chave **publishable** do `.env` (valores públicos: a chave vai no app de qualquer jeito e só faz o que a RLS deixa). A chave secret nunca entra no app nem no repositório.
+
+Configuração no painel do Supabase:
+
+- Authentication > Sign In / Providers > Email: login por e-mail ligado e **Confirm email desligado**. O e-mail grátis do Supabase só entrega para quem é da equipe do projeto, no máximo 2 por hora ([doc](https://supabase.com/docs/guides/auth/auth-smtp)), então com a confirmação ligada os amigos não conseguem terminar o cadastro. Para ligar de novo, configure um SMTP próprio.
+- Authentication > URL Configuration > Site URL: o endereço do app (`https://habitus.caio-alves-nog.workers.dev`).
+
+## Sincronização (v0.9)
+
+Arquivos: `src/lib/sincronizar.ts` (lógica, sem supabase-js), `src/lib/nuvem.ts` (cliente, sessão, quando sincronizar, estado das telas), `src/lib/amigosNuvem.ts` (pedidos e cartões).
+
+- **O app continua offline.** Tudo é gravado no IndexedDB, como antes. Ganchos do Dexie anotam o que mudou ("sujos") e o que foi apagado, e dão a cada treino, refeição e cardio um `nuvemId` (uuid) já na criação. Pesagens e check-ins usam a data como chave; perfil e plano de dieta são uma linha só.
+- **Sincronizar** = enviar o que mudou, apagar na nuvem o que foi apagado aqui e baixar o resto. O que está sujo aqui não é sobrescrito. O que sumiu da nuvem (apagado em outro aparelho) some daqui.
+- **Primeira vez de uma conta num aparelho:** nuvem vazia, envia tudo. Nuvem com dados, junta os dois: o perfil e o plano de dieta da nuvem vencem; o que só existe no aparelho sobe. Se o aparelho tinha dados de **outra** conta, fica com os da conta que entrou (os da outra continuam na nuvem dela).
+- **Quando:** 2,5 s depois de qualquer mudança, ao entrar, ao voltar a internet, ao reabrir o app (se passou 1 minuto) e no botão Sincronizar do Perfil. Sem internet, as mudanças esperam.
+- **Depois de enviar:** chama `verificar_conquistas()` (o servidor confere os treinos e dá conquistas e itens), acerta os itens vestidos em `itens_usuario` e envia o avatar (gordura, músculo, estado; peso e % de gordura só se a pessoa escolheu mostrar).
+- **Perfil:** os campos com coluna própria vão para `perfis_privados`; o resto do perfil (objetivo, divisão, orçamento, periodização, conquistas guardadas, itens vestidos…) vai em `preferencias`.
+- **Sair da conta** mantém os dados no aparelho. **Resetar tudo** apaga o aparelho e a sessão; a nuvem continua.
+
+### Amigos pela nuvem
+
+Com a conta na nuvem, a tela de Amigos troca o código pelo @usuário: **Pedir** chama `pedir_amizade()`, quem recebe vê "Pedidos de amizade" e aceita ou recusa, e cada amigo aceito tem o cartão baixado por `cartao_amigo()` e guardado na tabela local `amigos` (com `nuvemId`), para o comparador funcionar igual. Amigo que ainda não abriu o app com a conta aparece sem avatar. O código `HABITUS1.` continua para quem ainda não tem conta.
+
+### Testes da sincronização
+
+`npm run test:sync` roda `sincronizar.ts` e `amigosNuvem.ts` contra as migrações reais num Postgres em memória (PGlite, com a RLS valendo) e um IndexedDB falso (`fake-indexeddb`). São 38 casos: envio inicial, edição e exclusão, mudança vinda de outro aparelho, aparelho novo juntando com cadastro local, conquistas e item vestido no servidor, pedido, aceite e desfazer de amizade, cartão com peso escondido ou mostrado, troca de conta no mesmo aparelho e RLS barrando a leitura e a exclusão de dados de outra pessoa.

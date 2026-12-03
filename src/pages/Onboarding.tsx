@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowLeft, ArrowRight, Check, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, LogIn, Sparkles } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { Badge, Button, Card, Input, Segmented, cn, fmt, brl } from '../components/ui'
 import { db, upsertWeight } from '../lib/db'
@@ -8,12 +8,17 @@ import { NIVEL_ATIVIDADE, OBJETIVOS, metas } from '../lib/science'
 import { recomendarSplits } from '../lib/splits'
 import { metaPadrao, recomendarObjetivo } from '../lib/corpo'
 import { CorpoAtual, EscolhaMeta, EstimativaGordura } from '../components/Corpo'
+import { CadastroSheet } from '../components/Conta'
+import { nuvemConfigurada } from '../lib/nuvem'
+import { useNuvem } from '../lib/hooks'
 import type { Experiencia, Objetivo, Profile, Sexo } from '../lib/types'
 
 const STEPS = ['Você', 'Corpo', 'Gordura', 'Rotina', 'Meta', 'Objetivo', 'Orçamento', 'Resumo'] as const
 
 export default function Onboarding({ initial, onDone }: { initial?: Profile; onDone?: () => void }) {
   const [step, setStep] = useState(0)
+  const [entrar, setEntrar] = useState(false)
+  const nuvem = useNuvem()
   const [dir, setDir] = useState(1)
   const [p, setP] = useState<Profile>(
     initial ?? {
@@ -78,7 +83,17 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
           >
             {step === 0 && (
               <>
-                <Header kicker={initial ? 'Editar perfil' : 'Bem-vindo ao Habitus'} title="Vamos montar seu plano" sub="Treino, dieta e evolução calculados com base em ciência. Tudo fica salvo só no seu aparelho." />
+                <Header kicker={initial ? 'Editar perfil' : 'Bem-vindo ao Habitus'} title="Vamos montar seu plano" sub="Treino, dieta e evolução calculados com base em ciência. Tudo fica salvo no seu aparelho e, se quiser, na sua conta." />
+                {!initial && nuvemConfigurada && (
+                  nuvem.uid ? (
+                    <p className="rounded-2xl bg-white/[0.04] px-4 py-3 text-sm text-zinc-400">{nuvem.fase === 'sincronizando' ? 'Buscando seus dados na nuvem…' : 'Você entrou, mas sua conta ainda não tem perfil. Preencha abaixo.'}</p>
+                  ) : (
+                    <button type="button" onClick={() => setEntrar(true)} className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left text-sm transition hover:bg-white/[0.07]">
+                      <LogIn size={18} className="shrink-0 text-lime" />
+                      <span><span className="block font-medium text-zinc-100">Já tenho conta</span><span className="text-zinc-400">Entre para trazer seus treinos e sua dieta.</span></span>
+                    </button>
+                  )
+                )}
                 <Input label="Como podemos te chamar?" placeholder="Seu nome" value={p.nome} onChange={(e) => set('nome', e.target.value)} autoFocus />
                 <div>
                   <span className="mb-1.5 block text-[13px] font-medium text-zinc-400">Sexo biológico (usado nas fórmulas)</span>
@@ -231,6 +246,7 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
           </Button>
         )}
       </div>
+      {entrar && <CadastroSheet open modo="entrar" onClose={() => setEntrar(false)} />}
     </div>
   )
 }

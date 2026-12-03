@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
-import { ChevronRight, Cloud, Download, LogOut, Pencil, RotateCcw, Smartphone, Sparkles, Trophy, Upload, UserPlus } from 'lucide-react'
+import { ChevronRight, Cloud, CloudOff, Download, LogIn, LogOut, Pencil, RefreshCw, RotateCcw, Smartphone, Sparkles, Trophy, Upload, UserPlus } from 'lucide-react'
 import type { Tab } from '../App'
 import { Badge, Button, Card, SectionTitle, Sheet, brl, cn, fmt } from '../components/ui'
 import { db, exportAll, importAll, resetAll } from '../lib/db'
 import { abrirInstalacao, dentroDeIframe, jaInstalado, plataforma } from '../lib/instalar'
-import { useConquistas, useConta, useMetasDoDia } from '../lib/hooks'
-import { CadastroSheet } from '../components/Conta'
+import { useConquistas, useConta, useMetasDoDia, useNuvem } from '../lib/hooks'
+import { CadastroSheet, type ModoConta } from '../components/Conta'
+import { nuvemConfigurada, sair, sincronizarAgora, type EstadoNuvem } from '../lib/nuvem'
 import { Amostra } from '../components/Itens'
 import { ITEM_MAP, RARIDADES } from '../lib/itens'
 import { servidorLocal } from '../lib/conta'
@@ -21,7 +22,8 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
   const metas = useMetasDoDia()
   const conq = useConquistas()
   const conta = useConta()
-  const [cadastro, setCadastro] = useState(false)
+  const [cadastro, setCadastro] = useState<ModoConta | null>(null)
+  const nuvem = useNuvem()
   const [editing, setEditing] = useState(false)
   const [confirmReset, setConfirmReset] = useState(false)
   const [sheet, setSheet] = useState<'gordura' | 'meta' | null>(null)
@@ -144,23 +146,34 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
             <>
               <p className="font-semibold">{conta.nome} <span className="font-normal text-zinc-400">@{conta.usuario}</span></p>
               <p className="text-sm text-zinc-400">{conta.email}</p>
-              <p className="mt-2 text-xs text-zinc-500">Conta salva neste aparelho desde {conta.criadoEm.split('-').reverse().join('/')}.</p>
+              {conta.modo === 'nuvem' ? (
+                <StatusNuvem n={nuvem} />
+              ) : (
+                <p className="mt-2 text-xs text-zinc-500">Conta salva só neste aparelho desde {conta.criadoEm.split('-').reverse().join('/')}.{nuvemConfigurada && ' Ative na nuvem para guardar seus dados e usar em outro aparelho.'}</p>
+              )}
               <div className="mt-4 flex flex-wrap gap-2">
-                <Button variant="secondary" size="sm" onClick={() => setCadastro(true)}><Pencil size={15} /> Editar</Button>
-                <Button variant="ghost" size="sm" onClick={() => servidorLocal.sair()}><LogOut size={15} /> Sair da conta</Button>
+                {conta.modo === 'local' && nuvemConfigurada && <Button size="sm" onClick={() => setCadastro('criar')}><Cloud size={15} /> Ativar na nuvem</Button>}
+                {conta.modo === 'nuvem' && nuvem.uid && <Button variant="secondary" size="sm" disabled={nuvem.fase === 'sincronizando'} onClick={() => void sincronizarAgora()}><RefreshCw size={15} className={cn(nuvem.fase === 'sincronizando' && 'animate-spin')} /> Sincronizar</Button>}
+                {conta.modo === 'nuvem' && !nuvem.uid && <Button size="sm" onClick={() => setCadastro('entrar')}><LogIn size={15} /> Entrar de novo</Button>}
+                <Button variant="secondary" size="sm" onClick={() => setCadastro(conta.modo === 'nuvem' ? 'editar' : 'criar')}><Pencil size={15} /> Editar</Button>
+                <Button variant="ghost" size="sm" onClick={() => (conta.modo === 'nuvem' ? void sair() : void servidorLocal.sair())}><LogOut size={15} /> Sair da conta</Button>
               </div>
+              {conta.modo === 'nuvem' && <p className="mt-3 text-xs text-zinc-500">Ao sair, seus dados continuam neste aparelho.</p>}
             </>
           ) : (
             <>
-              <p className="text-sm text-zinc-400">Crie uma conta para ter um @usuário, adicionar amigos e comparar avatares.</p>
-              <Button size="sm" className="mt-4" onClick={() => setCadastro(true)}><UserPlus size={15} /> Criar conta</Button>
+              <p className="text-sm text-zinc-400">{nuvemConfigurada ? 'Crie uma conta para guardar seus dados na nuvem, usar o Habitus em outro aparelho e adicionar amigos pelo @usuário.' : 'Crie uma conta para ter um @usuário, adicionar amigos e comparar avatares.'}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button size="sm" onClick={() => setCadastro('criar')}><UserPlus size={15} /> Criar conta</Button>
+                {nuvemConfigurada && <Button variant="secondary" size="sm" onClick={() => setCadastro('entrar')}><LogIn size={15} /> Já tenho conta</Button>}
+              </div>
             </>
           )}
         </Card>
 
         <Card>
           <SectionTitle>Seus dados</SectionTitle>
-          <p className="text-sm text-zinc-400">Tudo fica salvo neste aparelho e funciona sem internet. Faça backup de vez em quando.</p>
+          <p className="text-sm text-zinc-400">{conta?.modo === 'nuvem' ? 'Tudo fica salvo neste aparelho, funciona sem internet e vai para a nuvem quando há conexão.' : 'Tudo fica salvo neste aparelho e funciona sem internet. Faça backup de vez em quando.'}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button variant="secondary" size="sm" onClick={exportar}><Download size={15} /> Exportar backup</Button>
             <Button variant="secondary" size="sm" onClick={() => fileRef.current?.click()}><Upload size={15} /> Importar</Button>
@@ -172,9 +185,6 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
               if (!file) return
               try { await importAll(JSON.parse(await file.text())); location.reload() } catch { alert('Arquivo inválido') }
             }} />
-          </div>
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-dashed border-white/10 px-4 py-3 text-sm text-zinc-400">
-            <Cloud size={18} className="shrink-0" /> Sincronização entre aparelhos (Supabase) chega em breve. O banco já está desenhado.
           </div>
         </Card>
 
@@ -205,12 +215,12 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
         <Button className="mt-4 w-full" onClick={async () => { await db.profile.update('me', { meta: draft.meta ?? meta }); setSheet(null) }}>Salvar meta</Button>
       </Sheet>
 
-      {conta !== null && <CadastroSheet key={cadastro ? 'aberto' : 'fechado'} open={cadastro} onClose={() => setCadastro(false)} conta={conta} nomeSugerido={profile.nome} />}
+      {conta !== null && <CadastroSheet key={cadastro ?? 'fechado'} open={!!cadastro} modo={cadastro ?? undefined} onClose={() => setCadastro(null)} conta={conta} nomeSugerido={profile.nome} />}
 
       <Sheet open={confirmReset} onClose={() => setConfirmReset(false)} title="Resetar tudo?">
         <p className="text-sm text-zinc-400">Isso apaga deste aparelho:</p>
         <p className="mt-2 text-sm leading-relaxed text-zinc-300">perfil e meta, treinos, refeições e plano de dieta, pesagens, cardio, check-ins, conquistas e itens, conta e amigos.</p>
-        <p className="mt-3 text-sm text-zinc-400">Não dá para desfazer. Se quiser guardar, exporte um backup antes.</p>
+        <p className="mt-3 text-sm text-zinc-400">Não dá para desfazer. Se quiser guardar, exporte um backup antes.{conta?.modo === 'nuvem' && ' O que já está na nuvem continua na sua conta: é só entrar de novo.'}</p>
         <Button variant="secondary" size="sm" className="mt-4" onClick={exportar}><Download size={15} /> Exportar backup</Button>
         <div className="mt-5 flex gap-2">
           <Button variant="secondary" className="flex-1" onClick={() => setConfirmReset(false)}>Cancelar</Button>
@@ -257,4 +267,23 @@ function Stat({ k, v, sub }: { k: string; v: string; sub?: string }) {
       {sub && <p className="text-[11px] text-zinc-500">{sub}</p>}
     </div>
   )
+}
+
+/** Linha de status da sincronização no cartão da conta */
+function StatusNuvem({ n }: { n: EstadoNuvem }) {
+  const hora = (t: number) => {
+    const d = new Date(t)
+    const hoje = new Date().toDateString() === d.toDateString()
+    return hoje ? `às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : `em ${d.toLocaleDateString('pt-BR')}`
+  }
+  const pend = n.pendentes ? ` ${n.pendentes} ${n.pendentes === 1 ? 'mudança espera' : 'mudanças esperam'} para subir.` : ''
+  const [icone, texto, cor] =
+    !n.uid ? [CloudOff, 'Sessão encerrada neste aparelho. Entre de novo para sincronizar.', 'text-amber']
+      : n.fase === 'sincronizando' ? [RefreshCw, 'Sincronizando…', 'text-zinc-400']
+        : n.fase === 'offline' ? [CloudOff, `Sem internet. Sincroniza quando a conexão voltar.${pend}`, 'text-amber']
+          : n.fase === 'erro' ? [CloudOff, `Não deu para sincronizar: ${n.erro ?? 'erro desconhecido'}.${pend}`, 'text-rose']
+            : n.ultima ? [Cloud, `Sincronizado ${hora(n.ultima)}.${pend}`, 'text-lime']
+              : [Cloud, 'Conectado à nuvem.', 'text-lime']
+  const Icone = icone
+  return <p className={cn('mt-2 flex items-start gap-1.5 text-xs', cor)}><Icone size={14} className="mt-px shrink-0" /> {texto}</p>
 }

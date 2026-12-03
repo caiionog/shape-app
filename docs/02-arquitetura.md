@@ -56,6 +56,9 @@ app/
     │   ├── conta.ts      validação do cadastro e servidor local
     │   ├── amigos.ts     código do cartão de amigo (montar, codificar, validar)
     │   ├── instalar.ts   plataforma, pedido de instalação e quando lembrar
+    │   ├── sincronizar.ts sincronização aparelho ↔ nuvem (ganchos do Dexie, enviar, baixar)
+    │   ├── nuvem.ts      Supabase: cliente, login, sessão, quando sincronizar
+    │   ├── amigosNuvem.ts pedidos de amizade e cartões vindos do servidor
     │   └── nav.ts        ação pendente entre abas
     └── pages/            Onboarding, Hoje, Treino, Dieta, Evolucao, Amigos, Perfil, Conquistas
 ```

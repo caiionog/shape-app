@@ -32,6 +32,14 @@ npm run build    # gera dist/ (pronto para o Cloudflare)
 
 `npm run dev` e `npm run build` copiam automaticamente os JSONs de `../dados/` (alimentos, exercícios, cardios) para `src/data/`.
 
+## Nuvem (Supabase)
+URL e chave publishable no `.env` (públicas; a segurança é a RLS do banco). No painel do Supabase: rodar as migrações de `supabase/migrations`, desligar **Confirm email** em Authentication > Sign In / Providers > Email e pôr o endereço do app em Authentication > URL Configuration > Site URL. Detalhes em [docs/10](docs/10-social-e-nuvem.md).
+
+```bash
+npm run test:sql    # migrações e RLS (PGlite)
+npm run test:sync   # sincronização do app contra as migrações
+```
+
 ## Publicar no Cloudflare
 Plano gratuito. Cada push na `main` publica de novo sozinho. O arquivo `wrangler.jsonc` já diz ao Cloudflare para servir a pasta `dist` como app de uma página só.
 

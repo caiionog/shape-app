@@ -65,6 +65,9 @@ export interface Amigo {
   bf?: number
   geradoEm: string
   adicionadoEm: string
+  /** Amigo da nuvem: id do perfil e da amizade no Supabase (sem isso, veio de um código) */
+  nuvemId?: string
+  amizadeId?: string
 }
 
 export interface WeightEntry { id?: number; date: string; kg: number }
@@ -73,6 +76,8 @@ export interface SetEntry { kg: number; reps: number; rir?: number }
 export interface WorkoutExercise { exerciseId: string; sets: SetEntry[]; alvo?: string }
 export interface Workout {
   id?: number
+  /** id do registro na nuvem (uuid), criado junto com o registro */
+  nuvemId?: string
   date: string
   nome: string
   exercises: WorkoutExercise[]
@@ -81,9 +86,9 @@ export interface Workout {
 }
 
 export interface MealItem { foodId: string; grams: number }
-export interface Meal { id?: number; date: string; nome: string; items: MealItem[] }
+export interface Meal { id?: number; nuvemId?: string; date: string; nome: string; items: MealItem[] }
 
-export interface CardioEntry { id?: number; date: string; cardioId: string; minutos: number; kcal: number }
+export interface CardioEntry { id?: number; nuvemId?: string; date: string; cardioId: string; minutos: number; kcal: number }
 
 export interface CheckIn {
   date: string

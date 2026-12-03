@@ -1,12 +1,14 @@
-import { useMemo, useState } from 'react'
-import { ArrowLeftRight, Check, Copy, Share2, Trash2, UserPlus, Users } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { ArrowLeftRight, Check, Clock, Copy, LogIn, Share2, Trash2, UserPlus, Users, X } from 'lucide-react'
 import type { Tab } from '../App'
 import { Badge, Button, Card, Empty, SectionTitle, Sheet, cn, fmt } from '../components/ui'
 import { Figura2D } from '../components/Figura2D'
 import { personagemDe } from '../components/Corpo'
 import { CadastroSheet } from '../components/Conta'
 import { db } from '../lib/db'
-import { useAmigos, useConquistas, useConta, useMetasDoDia, useWorkouts } from '../lib/hooks'
+import { useAmigos, useConquistas, useConta, useMetasDoDia, useNuvem, useWorkouts } from '../lib/hooks'
+import { atualizarAmizades, desfazer, nuvemConfigurada, pedirAmizadePor, responder } from '../lib/nuvem'
+import type { ModoConta } from '../components/Conta'
 import { codificar, decodificar, montarCartao } from '../lib/amigos'
 import { ESTADOS, bfEstimado, estadoCorporal, type EstadoId } from '../lib/corpo'
 import { CONQUISTAS } from '../lib/conquistas'
@@ -20,7 +22,14 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
   const workouts = useWorkouts()
   const conq = useConquistas()
   const metas = useMetasDoDia()
-  const [cadastro, setCadastro] = useState(false)
+  const [cadastro, setCadastro] = useState<ModoConta | null>(null)
+  const nuvem = useNuvem()
+  const naNuvem = conta?.modo === 'nuvem' && !!nuvem.uid
+  const [arroba, setArroba] = useState('')
+  const [pedindo, setPedindo] = useState(false)
+  const [verCodigo, setVerCodigo] = useState(false)
+  const [respondendo, setRespondendo] = useState<string | null>(null)
+  useEffect(() => { if (naNuvem) void atualizarAmizades() }, [naNuvem])
   const [texto, setTexto] = useState('')
   const [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null)
   const [copiado, setCopiado] = useState(false)
@@ -39,6 +48,7 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
   }, [conta, conq, profile, peso, workouts])
 
   if (conta === null) return null
+  const semCartao = naNuvem ? nuvem.amizades.amigos.filter((p) => !amigos.some((a) => a.nuvemId === p.id)) : []
   const share = profile.compartilhar ?? { peso: false, gordura: false }
 
   async function copiar() {
@@ -54,6 +64,22 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
     try {
       await navigator.share({ title: 'Meu Habitus', text: `Me adiciona no Habitus: ${codigo}` })
     } catch { /* cancelado ou indisponível */ }
+  }
+  async function pedir() {
+    setPedindo(true)
+    const erro = await pedirAmizadePor(arroba, conta?.usuario)
+    setPedindo(false)
+    if (erro) return setMsg({ ok: false, t: erro })
+    setMsg({ ok: true, t: `Pedido enviado para @${arroba.trim().replace(/^@/, '').toLowerCase()}.` })
+    setArroba('')
+  }
+  async function responderPedido(id: string, aceitar: boolean) {
+    setRespondendo(id)
+    try { await responder(id, aceitar) } catch { setMsg({ ok: false, t: 'Não deu para responder agora. Tente de novo.' }) }
+    setRespondendo(null)
+  }
+  async function compartilharArroba() {
+    try { await navigator.share({ title: 'Meu Habitus', text: `Me adiciona no Habitus: @${conta?.usuario}` }) } catch { /* cancelado */ }
   }
   async function adicionar() {
     const r = decodificar(texto)
@@ -77,23 +103,53 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
           <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-violet/10 blur-3xl" />
           <div className="relative max-w-lg">
             <p className="text-lg font-semibold">Crie sua conta para adicionar amigos</p>
-            <p className="mt-1 text-sm text-zinc-400">Com a conta você ganha um @usuário e um código. Mande o código para um amigo, cole o dele aqui e comparem os avatares, os recordes e os itens lendários.</p>
-            <Button className="mt-4" onClick={() => setCadastro(true)}><UserPlus size={17} /> Criar conta</Button>
+            <p className="mt-1 text-sm text-zinc-400">{nuvemConfigurada ? 'Com a conta você ganha um @usuário. Peça amizade pelo @ do seu amigo e comparem os avatares, os recordes e os itens lendários.' : 'Com a conta você ganha um @usuário e um código. Mande o código para um amigo, cole o dele aqui e comparem os avatares, os recordes e os itens lendários.'}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button onClick={() => setCadastro('criar')}><UserPlus size={17} /> Criar conta</Button>
+              {nuvemConfigurada && <Button variant="secondary" onClick={() => setCadastro('entrar')}><LogIn size={17} /> Já tenho conta</Button>}
+            </div>
           </div>
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <>
+        {naNuvem && nuvem.amizades.recebidos.length > 0 && (
+          <Card className="mb-4 border-lime/20">
+            <SectionTitle>Pedidos de amizade</SectionTitle>
+            <div className="divide-y divide-white/[0.05]">
+              {nuvem.amizades.recebidos.map((p) => (
+                <div key={p.amizadeId} className="flex flex-wrap items-center gap-3 py-3">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/[0.06] text-lg font-semibold text-zinc-300">{p.nome[0]?.toUpperCase()}</span>
+                  <div className="min-w-0 flex-1"><p className="truncate font-semibold">{p.nome}</p><p className="truncate text-sm text-zinc-500">@{p.usuario}</p></div>
+                  <div className="flex gap-2">
+                    <Button size="sm" variant="ghost" disabled={respondendo === p.amizadeId} onClick={() => responderPedido(p.amizadeId, false)}>Recusar</Button>
+                    <Button size="sm" disabled={respondendo === p.amizadeId} onClick={() => responderPedido(p.amizadeId, true)}><Check size={15} /> Aceitar</Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
+        )}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Card>
             <SectionTitle>Seu cartão</SectionTitle>
             <p className="text-lg font-semibold">{conta.nome}</p>
             <p className="text-sm text-zinc-400">@{conta.usuario}</p>
-            <div className="mt-3 rounded-2xl bg-black/30 p-3 font-mono text-[11px] leading-relaxed text-zinc-400 [overflow-wrap:anywhere]" aria-label="Seu código">
-              {codigo.slice(0, 64)}…
-            </div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Button size="sm" onClick={copiar}>{copiado ? <><Check size={15} /> Copiado</> : <><Copy size={15} /> Copiar código</>}</Button>
-              {'share' in navigator && <Button size="sm" variant="secondary" onClick={compartilhar}><Share2 size={15} /> Compartilhar</Button>}
-            </div>
+            {naNuvem ? (
+              <>
+                <p className="mt-3 text-sm text-zinc-400">Seus amigos te acham pelo @{conta.usuario}. Seu avatar, itens e recordes atualizam sozinhos para eles.</p>
+                {'share' in navigator && <Button size="sm" variant="secondary" className="mt-3" onClick={compartilharArroba}><Share2 size={15} /> Mandar meu @</Button>}
+              </>
+            ) : (
+              <>
+                <div className="mt-3 rounded-2xl bg-black/30 p-3 font-mono text-[11px] leading-relaxed text-zinc-400 [overflow-wrap:anywhere]" aria-label="Seu código">
+                  {codigo.slice(0, 64)}…
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Button size="sm" onClick={copiar}>{copiado ? <><Check size={15} /> Copiado</> : <><Copy size={15} /> Copiar código</>}</Button>
+                  {'share' in navigator && <Button size="sm" variant="secondary" onClick={compartilhar}><Share2 size={15} /> Compartilhar</Button>}
+                </div>
+              </>
+            )}
             <div className="mt-4 space-y-2 text-sm">
               <p className="text-[13px] text-zinc-500">O cartão sempre mostra avatar, itens, recordes e conquistas. Escolha o resto:</p>
               <Alternar ligado={share.peso} onChange={(v) => db.profile.update('me', { compartilhar: { ...share, peso: v } })}>Mostrar meu peso</Alternar>
@@ -103,7 +159,51 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
 
           <Card>
             <SectionTitle>Adicionar amigo</SectionTitle>
-            <label className="block text-[13px] font-medium text-zinc-400" htmlFor="codigo-amigo">Cole o código que seu amigo mandou</label>
+            {naNuvem ? (
+              <>
+                <form onSubmit={(e) => { e.preventDefault(); void pedir() }} className="flex gap-2">
+                  <input
+                    value={arroba}
+                    onChange={(e) => { setArroba(e.target.value); setMsg(null) }}
+                    placeholder="@usuario do amigo"
+                    autoCapitalize="none" autoCorrect="off" spellCheck={false} aria-label="@usuário do amigo"
+                    className="h-11 min-w-0 flex-1 rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-[15px] text-white outline-none transition placeholder:text-zinc-500 focus:border-lime/60 focus:ring-4 focus:ring-lime/10"
+                  />
+                  <Button type="submit" disabled={!arroba.trim() || pedindo}><UserPlus size={17} /> Pedir</Button>
+                </form>
+                {msg && <p className={cn('mt-2 text-sm', msg.ok ? 'text-lime' : 'text-rose')}>{msg.t}</p>}
+                {nuvem.amizades.enviados.length > 0 && (
+                  <div className="mt-4 space-y-2">
+                    <p className="text-[13px] text-zinc-500">Esperando resposta</p>
+                    {nuvem.amizades.enviados.map((p) => (
+                      <div key={p.amizadeId} className="flex items-center gap-2 rounded-2xl bg-white/[0.04] px-3 py-2 text-sm">
+                        <Clock size={15} className="shrink-0 text-zinc-500" />
+                        <span className="min-w-0 flex-1 truncate">{p.nome} <span className="text-zinc-500">@{p.usuario}</span></span>
+                        <button onClick={() => void desfazer(p.amizadeId)} className="grid h-7 w-7 place-items-center rounded-lg text-zinc-500 hover:bg-white/[0.06] hover:text-rose" aria-label={`Cancelar pedido para ${p.nome}`}><X size={15} /></button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <button onClick={() => setVerCodigo(!verCodigo)} className="mt-4 block text-left text-[13px] text-zinc-500 underline-offset-4 hover:text-zinc-300 hover:underline">{verCodigo ? 'Esconder' : 'Seu amigo ainda não tem conta? Cole o código dele'}</button>
+                {verCodigo && (
+                  <div className="mt-3">
+                    <label className="block text-[13px] font-medium text-zinc-400" htmlFor="codigo-amigo">Cole o código que seu amigo mandou</label>
+            <textarea
+              id="codigo-amigo"
+              value={texto}
+              onChange={(e) => { setTexto(e.target.value); setMsg(null) }}
+              rows={4}
+              placeholder="HABITUS1.…"
+              className="mt-1.5 w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 font-mono text-[13px] text-white outline-none transition placeholder:text-zinc-600 focus:border-lime/60 focus:ring-4 focus:ring-lime/10"
+            />
+                        <Button className="mt-3 w-full" disabled={!texto.trim()} onClick={adicionar}><UserPlus size={17} /> Adicionar</Button>
+            <p className="mt-3 text-xs leading-relaxed text-zinc-500">Para atualizar os números de um amigo, cole o código novo dele. Quando a nuvem for ligada, a amizade vai ser pelo @usuário e tudo atualiza sozinho.</p>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <label className="block text-[13px] font-medium text-zinc-400" htmlFor="codigo-amigo">Cole o código que seu amigo mandou</label>
             <textarea
               id="codigo-amigo"
               value={texto}
@@ -115,15 +215,18 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
             {msg && <p className={cn('mt-2 text-sm', msg.ok ? 'text-lime' : 'text-rose')}>{msg.t}</p>}
             <Button className="mt-3 w-full" disabled={!texto.trim()} onClick={adicionar}><UserPlus size={17} /> Adicionar</Button>
             <p className="mt-3 text-xs leading-relaxed text-zinc-500">Para atualizar os números de um amigo, cole o código novo dele. Quando a nuvem for ligada, a amizade vai ser pelo @usuário e tudo atualiza sozinho.</p>
+              </>
+            )}
           </Card>
         </div>
+        </>
       )}
 
       {conta && (
         <Card className="mt-4">
           <SectionTitle>Seus amigos</SectionTitle>
-          {amigos.length === 0 ? (
-            <Empty icon={<Users size={22} />} title="Nenhum amigo ainda">Mande seu código e cole o de um amigo para comparar os avatares.</Empty>
+          {amigos.length === 0 && semCartao.length === 0 ? (
+            <Empty icon={<Users size={22} />} title="Nenhum amigo ainda">{naNuvem ? 'Peça amizade pelo @ de um amigo para comparar os avatares.' : 'Mande seu código e cole o de um amigo para comparar os avatares.'}</Empty>
           ) : (
             <div className="divide-y divide-white/[0.05]">
               {amigos.map((a) => {
@@ -138,7 +241,7 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
                     {remover === a.usuario ? (
                       <div className="flex gap-2">
                         <Button size="sm" variant="ghost" onClick={() => setRemover(null)}>Cancelar</Button>
-                        <Button size="sm" variant="danger" onClick={() => { db.amigos.delete(a.usuario); setRemover(null) }}>Remover</Button>
+                        <Button size="sm" variant="danger" onClick={() => { if (a.amizadeId) void desfazer(a.amizadeId); else void db.amigos.delete(a.usuario); setRemover(null) }}>Remover</Button>
                       </div>
                     ) : (
                       <div className="flex gap-2">
@@ -151,10 +254,20 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
               })}
             </div>
           )}
+          {semCartao.map((p) => (
+            <div key={p.amizadeId} className="flex items-center gap-3 border-t border-white/[0.05] py-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/[0.06] text-lg font-semibold text-zinc-500">{p.nome[0]?.toUpperCase()}</span>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-semibold">{p.nome} <span className="text-sm font-normal text-zinc-500">@{p.usuario}</span></p>
+                <p className="text-[13px] text-zinc-500">Ainda não abriu o Habitus com a conta. O avatar aparece quando abrir.</p>
+              </div>
+            </div>
+          ))}
+
         </Card>
       )}
 
-      <CadastroSheet key={cadastro ? 'aberto' : 'fechado'} open={cadastro} onClose={() => setCadastro(false)} nomeSugerido={profile.nome} />
+      <CadastroSheet key={cadastro ?? 'fechado'} open={!!cadastro} modo={cadastro ?? undefined} onClose={() => setCadastro(null)} conta={conta} nomeSugerido={profile.nome} />
       {eu && comparar && <Comparador eu={eu} amigo={comparar} onClose={() => setComparar(null)} />}
     </div>
   )

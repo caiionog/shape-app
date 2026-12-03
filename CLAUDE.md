@@ -35,6 +35,8 @@ React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion,
 ## Conquistas, amigos e Supabase
 - Catálogo em `src/lib/itens.ts`, regras em `src/lib/conquistas.ts`. Ao mudar um dos dois, rode `npm run sql:catalogo` para regerar `supabase/migrations/*_catalogo.sql` e ajuste as regras de `verificar_conquistas()` na migração inicial.
 - Migrações em `supabase/migrations/`; teste com `npm run test:sql` (PGlite, sem conta). Toda tabela nova precisa de RLS.
+- Nuvem ligada na v0.9 (`.env` com URL e chave publishable; nunca a secret). Sincronização em `lib/sincronizar.ts` (ganchos do Dexie marcam o que mudou; grave sempre pelo Dexie, nunca direto no IndexedDB), cliente e sessão em `lib/nuvem.ts`, amigos em `lib/amigosNuvem.ts`. Teste com `npm run test:sync`.
+- Ao criar uma tabela local nova que deva sincronizar: coluna na migração, conversão em `paraNuvem`/`doApp` e gancho em `rastrear()`.
 - Não crie conta no Supabase nem publique no Cloudflare sem o Caio pedir.
 
 ## Documentação

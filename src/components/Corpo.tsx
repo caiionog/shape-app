@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Badge, Input, Segmented, cn, fmt } from './ui'
 import { Figura2D } from './Figura2D'
-import { ESTADOS, ESTADOS_META, PERGUNTAS, bfEstimado, bfMarinha, bfQuestionario, estadoCorporal, parametrosPersonagem, pesoParaEstado, type EstadoId } from '../lib/corpo'
-import { ffmi, imc } from '../lib/science'
+import { ESTADOS, ESTADOS_META, PERGUNTAS, bfEstimado, bfMarinha, bfQuestionario, estadoCorporal, personagemDe, pesoParaEstado, type EstadoId } from '../lib/corpo'
 import type { Profile, Sexo } from '../lib/types'
 
 type Modo = 'quiz' | 'fita' | 'manual'
@@ -58,10 +57,7 @@ export function EstimativaGordura({ p, onChange }: { p: Profile; onChange: (bf: 
   )
 }
 
-export function personagemDe(p: Profile, peso: number) {
-  const bf = bfEstimado(p, peso)
-  return parametrosPersonagem(p.sexo, bf, p.gorduraPct ? ffmi(peso, p.alturaCm, p.gorduraPct) : undefined, imc(peso, p.alturaCm))
-}
+export { personagemDe }
 
 export function personagemMeta(sexo: Sexo, estado: EstadoId) {
   const e = ESTADOS[estado]

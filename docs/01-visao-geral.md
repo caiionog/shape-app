@@ -40,4 +40,5 @@
 | 02/12/2026 | v0.7: corpo 3D retirado; o app fica só com o personagem 2D. Versão publicada | Este repositório |
 | 03/12/2026 | v0.7.1: botão "Resetar tudo" no Perfil, com confirmação e atalho para exportar backup; build pronto para o Cloudflare Pages (`.node-version`) | Este repositório |
 | 03/12/2026 | v0.8: novo nome Habitus e logo; aviso para instalar como app no celular; `wrangler.jsonc` para publicar no Cloudflare | Este repositório |
-| — | Hospedagem no Cloudflare: conta criada pelo Caio; projeto `habitus` (passo a passo no README) | — |
+| 03/12/2026 | v0.9: conta na nuvem (Supabase), sincronização entre aparelhos, amigos pelo @usuário e conquistas conferidas no servidor | Este repositório |
+| 03/12/2026 | App no ar: https://habitus.caio-alves-nog.workers.dev (Cloudflare) | — |

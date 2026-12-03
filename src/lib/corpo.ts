@@ -157,3 +157,9 @@ export function metaPadrao(p: Profile, peso: number) {
   const estado: EstadoId = atual === 'gordo' || atual === 'acima' ? 'normal' : 'atletico'
   return { estado, pesoKg: Math.round(pesoParaEstado(p, peso, estado) * 2) / 2 }
 }
+
+/** Gordura e músculo (0 a 1) do personagem de uma pessoa com este peso */
+export function personagemDe(p: Profile, peso: number) {
+  const bf = bfEstimado(p, peso)
+  return parametrosPersonagem(p.sexo, bf, p.gorduraPct ? ffmi(peso, p.alturaCm, p.gorduraPct) : undefined, imc(peso, p.alturaCm))
+}
