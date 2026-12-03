@@ -14,7 +14,7 @@ import type { Amigo, Conta, Profile, Workout } from './types'
  * conferidas no servidor (função verificar_conquistas na migração SQL).
  */
 
-export const PREFIXO = 'SHAPE1.'
+export const PREFIXO = 'HABITUS1.'
 
 export interface Cartao {
   v: 1
@@ -76,8 +76,9 @@ const IDS_CONQUISTA = new Set(CONQUISTAS.map((c) => c.id))
  * então tudo é conferido: tipos, faixas, itens e conquistas que existem.
  */
 export function decodificar(texto: string): { ok: true; amigo: Amigo } | { ok: false; erro: string } {
-  const m = texto.match(/SHAPE1\.([A-Za-z0-9_-]{10,6000})/)
-  if (!m) return { ok: false, erro: 'Não encontrei um código do Shape nesse texto.' }
+  // SHAPE1 é o prefixo de antes do nome Habitus: códigos antigos continuam valendo
+  const m = texto.match(/(?:HABITUS1|SHAPE1)\.([A-Za-z0-9_-]{10,6000})/)
+  if (!m) return { ok: false, erro: 'Não encontrei um código do Habitus nesse texto.' }
   let c: Partial<Cartao>
   try {
     c = JSON.parse(deBase64Url(m[1]))

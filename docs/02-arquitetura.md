@@ -22,7 +22,8 @@
 app/
 ├── dev/figura.html       galeria de desenvolvimento com todas as variações do personagem
 ├── docs/                 documentação (este diretório)
-├── public/               favicon.svg, ícones PWA
+├── public/               favicon.svg (logo), ícones PWA (192, 512, maskable) e apple-touch-icon
+├── wrangler.jsonc        publicação no Cloudflare (pasta dist, modo SPA)
 ├── scripts/sync-data.mjs copia ../dados/*.json para src/data antes do dev/build
 ├── scripts/catalogo-sql.mjs gera a migração do catálogo de itens e conquistas
 ├── supabase/migrations/  banco da nuvem (tabelas, RLS, funções); testes em supabase/testes
@@ -35,6 +36,7 @@ app/
     │   ├── Itens.tsx     amostra de item, selo de raridade, celebração de conquista nova
     │   ├── Conta.tsx     cadastro (nome, @usuário, e-mail)
     │   ├── Figura2D.tsx  personagem de frente e de lado, com os itens das conquistas
+    │   ├── InstalarApp.tsx aviso para instalar como app no celular
     │   └── Periodizacao.tsx cartão e ajustes da periodização
     ├── data/             JSONs de alimentos, exercícios e cardios
     ├── lib/
@@ -53,6 +55,7 @@ app/
     │   ├── conquistas.ts regras das conquistas, recordes e progresso
     │   ├── conta.ts      validação do cadastro e servidor local
     │   ├── amigos.ts     código do cartão de amigo (montar, codificar, validar)
+    │   ├── instalar.ts   plataforma, pedido de instalação e quando lembrar
     │   └── nav.ts        ação pendente entre abas
     └── pages/            Onboarding, Hoje, Treino, Dieta, Evolucao, Amigos, Perfil, Conquistas
 ```

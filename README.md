@@ -1,4 +1,6 @@
-# Shape — app de treino e dieta (PWA)
+# Habitus — app de treino e dieta (PWA)
+
+*Habitus*, em latim, é o porte e a condição do corpo. O app se chamava Shape até a v0.7.
 
 Primeiro módulo do **Assistente Pessoal**. Documentação completa em [`docs/`](docs/):
 
@@ -25,21 +27,23 @@ React + Vite + TypeScript, Tailwind CSS v4, Motion, Dexie (IndexedDB, offline), 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # gera dist/ (pronto para Cloudflare Pages)
+npm run build    # gera dist/ (pronto para o Cloudflare)
 ```
 
 `npm run dev` e `npm run build` copiam automaticamente os JSONs de `../dados/` (alimentos, exercícios, cardios) para `src/data/`.
 
-## Deploy no Cloudflare Pages
-Plano gratuito. Cada push na `main` publica de novo sozinho.
+## Publicar no Cloudflare
+Plano gratuito. Cada push na `main` publica de novo sozinho. O arquivo `wrangler.jsonc` já diz ao Cloudflare para servir a pasta `dist` como app de uma página só.
 
-1. Crie a conta em dash.cloudflare.com.
-2. Workers & Pages > Create > Pages > Connect to Git e escolha `caiionog/shape-app`.
-3. Project name: o nome do app (vira `nome.pages.dev`).
-4. Framework preset: None. Build command `npm run build`. Build output directory `dist`.
-5. Save and Deploy. O Node 22 vem do arquivo `.node-version`.
+1. Em dash.cloudflare.com, abra Workers & Pages > Create > Import a repository e escolha `caiionog/shape-app`.
+2. Project name: `habitus`. Tem que ser igual ao `name` do `wrangler.jsonc`.
+3. Build command `npm run build`. Deploy command: deixe `npx wrangler deploy`. Não existe campo de pasta de saída nesse fluxo: ela vem do `wrangler.jsonc`.
+4. O endereço fica em Workers & Pages > habitus, no formato `habitus.<seu-subdominio>.workers.dev`.
 
-Os JSONs de `src/data/` estão no repositório, então o build não precisa da pasta `../dados`.
+O Node 22 vem do arquivo `.node-version`. Os JSONs de `src/data/` estão no repositório, então o build não precisa da pasta `../dados`.
+
+### Instalar no celular
+O app mostra sozinho, 5 segundos depois de abrir no celular, um aviso com o passo a passo para instalar (Android: botão Instalar; iPhone: Compartilhar > Adicionar à Tela de Início). Depois de "Agora não", volta em 7 dias. Também dá para abrir pelo Perfil, em Seus dados > Instalar o app. Não aparece no desktop, dentro de iframe nem no app já instalado.
 
 ## O que tem
 - **Onboarding**: nome, sexo, idade, altura, peso, % de gordura (espelho, fita ou valor), atividade, experiência, dias de treino, meta de físico e peso, objetivo (com recomendação) e orçamento.
@@ -47,7 +51,7 @@ Os JSONs de `src/data/` estão no repositório, então o build não precisa da p
 - **Treino**: periodização (linear, ondulatória, blocos, autorregulada) com deload; registro de séries (carga, reps, RIR) com alvo da semana, "última vez" e 1RM estimado; 11 divisões (Full Body, AB, Upper/Lower, ABC, PPL, ABCD, UL+PPL, PHAT, Arnold, ABCDE, HIT) ranqueadas por dias, nível e evidência.
 - **Dieta**: diário manual por refeição e plano automático por orçamento e objetivo (inclui bulking agressivo com ~25% de ultraprocessados), troca de alimentos, lista de compras.
 - **Evolução**: peso + tendência (média móvel), ritmo real vs alvo, volume semanal por grupo (contagem fracionada) vs faixa-alvo ajustada pela fadiga, frequência por grupo, fadiga, calorias, força (1RM), GET adaptativo.
-- **Perfil**: personagem de frente e de lado que muda com gordura, músculo e sexo, atual e meta lado a lado; estado corporal, previsão da meta, objetivo recomendado, backup/importação em JSON e "Resetar tudo".
+- **Perfil**: personagem de frente e de lado que muda com gordura, músculo e sexo, atual e meta lado a lado; estado corporal, previsão da meta, objetivo recomendado, backup/importação em JSON, "Resetar tudo" e "Instalar o app".
 
 ## Ciência (resumo; detalhes em docs/03)
 TMB Mifflin-St Jeor ou Cunningham (com % gordura); GET = TMB × fator de atividade; meta = GET + ritmo semanal × kcal/kg ÷ 7; proteína 1,6–2,2 g/kg; gordura ≥ 0,6 g/kg e 25–30% kcal; GET adaptativo = 0,7 × atual + 0,3 × observado (≥14 dias). Volume: faixas por grupo de `dados/exercicios.json`, reduzidas 15% (fadiga moderada) ou 40% (alta).

@@ -12,6 +12,7 @@ import Perfil from './pages/Perfil'
 import Amigos from './pages/Amigos'
 import Conquistas from './pages/Conquistas'
 import { NovaConquista } from './components/Itens'
+import { InstalarApp } from './components/InstalarApp'
 
 export type Tab = 'hoje' | 'treino' | 'dieta' | 'evolucao' | 'amigos' | 'perfil' | 'conquistas'
 const TABS: { id: Tab; label: string; icon: typeof Home }[] = [
@@ -55,7 +56,7 @@ export default function App() {
         <div className="mb-8 flex items-center gap-3 px-3">
           <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-9 w-9" />
           <div>
-            <p className="font-semibold tracking-tight">Shape</p>
+            <p className="font-semibold tracking-tight">Habitus</p>
             <p className="text-xs text-zinc-500">Treino e dieta</p>
           </div>
         </div>
@@ -87,6 +88,7 @@ export default function App() {
       </main>
 
       <NovaConquista profile={profile} />
+      <InstalarApp />
 
       {/* Bottom nav (mobile/tablet) */}
       <nav className="fixed inset-x-0 bottom-0 z-40 px-3 pb-safe lg:hidden">

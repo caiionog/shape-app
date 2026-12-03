@@ -52,7 +52,7 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
   }
   async function compartilhar() {
     try {
-      await navigator.share({ title: 'Meu Shape', text: `Me adiciona no Shape: ${codigo}` })
+      await navigator.share({ title: 'Meu Habitus', text: `Me adiciona no Habitus: ${codigo}` })
     } catch { /* cancelado ou indisponível */ }
   }
   async function adicionar() {
@@ -109,7 +109,7 @@ export default function Amigos({ profile }: { profile: Profile; goTo: (t: Tab) =
               value={texto}
               onChange={(e) => { setTexto(e.target.value); setMsg(null) }}
               rows={4}
-              placeholder="SHAPE1.…"
+              placeholder="HABITUS1.…"
               className="mt-1.5 w-full resize-none rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 font-mono text-[13px] text-white outline-none transition placeholder:text-zinc-600 focus:border-lime/60 focus:ring-4 focus:ring-lime/10"
             />
             {msg && <p className={cn('mt-2 text-sm', msg.ok ? 'text-lime' : 'text-rose')}>{msg.t}</p>}

@@ -41,7 +41,7 @@ Por enquanto a conta fica **só no aparelho** (tabela `conta` do IndexedDB) e se
 
 Sem servidor, a amizade é por **código de cartão**:
 
-1. Em Amigos, você copia (ou compartilha) o seu código. Ele começa com `SHAPE1.` e leva nome, `@usuário`, sexo, altura, gordura e músculo do avatar, estado, itens vestidos, recordes de supino, agachamento e terra, número de treinos, conquistas e a data.
+1. Em Amigos, você copia (ou compartilha) o seu código. Ele começa com `HABITUS1.` (códigos antigos com `SHAPE1.` continuam aceitos) e leva nome, `@usuário`, sexo, altura, gordura e músculo do avatar, estado, itens vestidos, recordes de supino, agachamento e terra, número de treinos, conquistas e a data.
 2. Peso e % de gordura só entram se você ligar "Mostrar meu peso" e "Mostrar meu % de gordura".
 3. O amigo cola o código em "Adicionar amigo". O app confere o formato, os limites de cada número e se os itens existem. Para atualizar os números de um amigo, cole o código novo dele.
 

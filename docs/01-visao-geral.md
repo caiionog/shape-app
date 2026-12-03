@@ -1,6 +1,6 @@
 # 1. Visão geral
 
-**Shape** é o primeiro módulo do projeto **Assistente Pessoal**: um app de musculação, dieta e evolução corporal, em português do Brasil, que funciona no celular e no computador e não custa nada para manter.
+**Habitus** (antes Shape) é o primeiro módulo do projeto **Assistente Pessoal**: um app de musculação, dieta e evolução corporal, em português do Brasil, que funciona no celular e no computador e não custa nada para manter.
 
 ## O que o app faz
 
@@ -39,4 +39,5 @@
 | 01/12/2026 | v0.6: personagem 2D de frente e de lado, com botão 3D / 2D (estilo da skill `illustration-flat`) | Este repositório |
 | 02/12/2026 | v0.7: corpo 3D retirado; o app fica só com o personagem 2D. Versão publicada | Este repositório |
 | 03/12/2026 | v0.7.1: botão "Resetar tudo" no Perfil, com confirmação e atalho para exportar backup; build pronto para o Cloudflare Pages (`.node-version`) | Este repositório |
-| — | Hospedagem no Cloudflare Pages: build pronto, aguardando a conta do Cloudflare (passo a passo no README) | — |
+| 03/12/2026 | v0.8: novo nome Habitus e logo; aviso para instalar como app no celular; `wrangler.jsonc` para publicar no Cloudflare | Este repositório |
+| — | Hospedagem no Cloudflare: conta criada pelo Caio; projeto `habitus` (passo a passo no README) | — |

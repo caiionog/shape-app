@@ -30,7 +30,7 @@ export function CadastroSheet({ open, onClose, conta, nomeSugerido = '' }: { ope
     <Sheet open={open} onClose={onClose} title={conta ? 'Editar conta' : 'Criar conta'}>
       <form onSubmit={salvar} className="space-y-4" noValidate>
         <p className="text-sm text-zinc-400">
-          A conta é o seu nome no Shape: é com ela que seus amigos te encontram e comparam avatares.
+          A conta é o seu nome no Habitus: é com ela que seus amigos te encontram e comparam avatares.
         </p>
         <Campo erro={tentou ? erros.nome : undefined}>
           <Input label="Nome" value={form.nome} onChange={set('nome')} autoComplete="name" placeholder="Como aparece para os amigos" />

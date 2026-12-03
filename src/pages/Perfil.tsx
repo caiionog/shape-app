@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
-import { ChevronRight, Cloud, Download, LogOut, Pencil, RotateCcw, Sparkles, Trophy, Upload, UserPlus } from 'lucide-react'
+import { ChevronRight, Cloud, Download, LogOut, Pencil, RotateCcw, Smartphone, Sparkles, Trophy, Upload, UserPlus } from 'lucide-react'
 import type { Tab } from '../App'
 import { Badge, Button, Card, SectionTitle, Sheet, brl, cn, fmt } from '../components/ui'
 import { db, exportAll, importAll, resetAll } from '../lib/db'
+import { abrirInstalacao, dentroDeIframe, jaInstalado, plataforma } from '../lib/instalar'
 import { useConquistas, useConta, useMetasDoDia } from '../lib/hooks'
 import { CadastroSheet } from '../components/Conta'
 import { Amostra } from '../components/Itens'
@@ -43,7 +44,7 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `shape-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `habitus-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
   }
 
@@ -163,6 +164,9 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
           <div className="mt-4 flex flex-wrap gap-2">
             <Button variant="secondary" size="sm" onClick={exportar}><Download size={15} /> Exportar backup</Button>
             <Button variant="secondary" size="sm" onClick={() => fileRef.current?.click()}><Upload size={15} /> Importar</Button>
+            {plataforma() !== 'desktop' && !jaInstalado() && !dentroDeIframe() && (
+              <Button variant="secondary" size="sm" onClick={abrirInstalacao}><Smartphone size={15} /> Instalar o app</Button>
+            )}
             <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={async (e) => {
               const file = e.target.files?.[0]
               if (!file) return

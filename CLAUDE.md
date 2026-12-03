@@ -1,11 +1,14 @@
 # CLAUDE.md
 
-App **Shape** (módulo de treino e dieta do projeto Assistente Pessoal). PWA offline em português do Brasil.
+App **Habitus** (módulo de treino e dieta do projeto Assistente Pessoal; chamava-se Shape até a v0.7). PWA offline em português do Brasil.
+
+Nomes internos antigos ficam como estão para não perder dados: banco IndexedDB `shape-app`, repositório `shape-app`, códigos de amigo `SHAPE1.` (ainda aceitos; os novos usam `HABITUS1.`).
 
 ## Stack
 React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion, Dexie (IndexedDB), Recharts (lazy), vite-plugin-pwa, lucide-react, Inter Variable.
 
 ## Comandos
+- Publicação: Cloudflare Workers com arquivos estáticos (`wrangler.jsonc`, `name: habitus`, pasta `dist`, modo SPA). Passo a passo no README.
 - `npm run dev`, `npm run build` (ambos rodam `scripts/sync-data.mjs`, que copia `../dados/*.json` para `src/data/` quando existir)
 - Sempre rode `npm run build` (inclui `tsc -b`) antes de entregar.
 

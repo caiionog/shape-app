@@ -78,7 +78,7 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
           >
             {step === 0 && (
               <>
-                <Header kicker={initial ? 'Editar perfil' : 'Bem-vindo ao Shape'} title="Vamos montar seu plano" sub="Treino, dieta e evolução calculados com base em ciência. Tudo fica salvo só no seu aparelho." />
+                <Header kicker={initial ? 'Editar perfil' : 'Bem-vindo ao Habitus'} title="Vamos montar seu plano" sub="Treino, dieta e evolução calculados com base em ciência. Tudo fica salvo só no seu aparelho." />
                 <Input label="Como podemos te chamar?" placeholder="Seu nome" value={p.nome} onChange={(e) => set('nome', e.target.value)} autoFocus />
                 <div>
                   <span className="mb-1.5 block text-[13px] font-medium text-zinc-400">Sexo biológico (usado nas fórmulas)</span>

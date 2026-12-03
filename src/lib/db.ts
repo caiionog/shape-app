@@ -39,7 +39,7 @@ export async function exportAll() {
     db.profile.toArray(), db.weights.toArray(), db.workouts.toArray(), db.meals.toArray(),
     db.cardio.toArray(), db.checkins.toArray(), db.dietPlans.toArray(), db.conta.toArray(), db.amigos.toArray(),
   ])
-  return { app: 'shape', versao: 2, exportadoEm: new Date().toISOString(), profile, weights, workouts, meals, cardio, checkins, dietPlans, conta, amigos }
+  return { app: 'habitus', versao: 2, exportadoEm: new Date().toISOString(), profile, weights, workouts, meals, cardio, checkins, dietPlans, conta, amigos }
 }
 
 type Backup = Awaited<ReturnType<typeof exportAll>>
@@ -62,5 +62,7 @@ export async function importAll(data: Omit<Backup, 'conta' | 'amigos'> & Partial
 /** Apaga todo o banco deste aparelho e volta para o começo do app */
 export async function resetAll() {
   await db.delete()
+  // Avisos já vistos (como o de instalar) também voltam ao começo
+  try { localStorage.clear() } catch { /* sem acesso: segue */ }
   location.replace(location.pathname)
 }
