@@ -27,7 +27,7 @@ React 19 + Vite 8 + TypeScript, Tailwind v4 (tokens em `src/index.css`), Motion,
 - Formas em `src/lib/figura2d.ts` (só TypeScript, medidas em cm de um corpo de 175 cm, y para cima, curvas Catmull-Rom); desenho e itens em `src/components/Figura2D.tsx`.
 - Estilo da skill illustration-flat: formas chapadas sem contorno, volume por meia-lua de sombra/luz, linhas de músculo na cor da sombra da pele. Sem degradê, exceto na regata de padrão 2.
 - Para conferir mudanças visuais: `npm run dev` e abra `/dev/figura.html` (`?so=`, `?itens=id1,id2`, `?vista=frente|lado`, `?h=`).
-- Não existe mais corpo 3D (retirado na v0.7 a pedido do Caio). O código antigo está no commit `e733147` (tag `v0.6`).
+- Não existe mais corpo 3D (retirado na v0.7 a pedido do Caio). O código antigo está no commit `e733147`.
 
 ## Conquistas, amigos e Supabase
 - Catálogo em `src/lib/itens.ts`, regras em `src/lib/conquistas.ts`. Ao mudar um dos dois, rode `npm run sql:catalogo` para regerar `supabase/migrations/*_catalogo.sql` e ajuste as regras de `verificar_conquistas()` na migração inicial.

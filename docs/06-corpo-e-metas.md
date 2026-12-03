@@ -51,7 +51,7 @@ O sexo muda as proporções: na mulher, ombros menores, cintura mais fina, quadr
 
 ### Corpo 3D (v0.3 a v0.6, retirado na v0.7)
 
-De v0.3 a v0.6 o app tinha um corpo 3D que girava, desenhado por *raymarching* de campos de distância num shader WebGL2 próprio (73 primitivas em 10 grupos, sombreamento de sulcos, itens pintados no shader). Na v0.6 ganhou a opção 2D e, na v0.7, o Caio pediu para tirar o 3D: o app ficou só com o personagem 2D, mais leve e igual em qualquer aparelho. O código do 3D (`anatomia.ts`, `shaderCorpo.ts`, `motor3d.ts`, `Corpo3D.tsx` e a galeria `dev/galeria.html`) continua no histórico do Git, no commit `e733147` (tag `v0.6`), para voltar se um dia fizer sentido.
+De v0.3 a v0.6 o app tinha um corpo 3D que girava, desenhado por *raymarching* de campos de distância num shader WebGL2 próprio (73 primitivas em 10 grupos, sombreamento de sulcos, itens pintados no shader). Na v0.6 ganhou a opção 2D e, na v0.7, o Caio pediu para tirar o 3D: o app ficou só com o personagem 2D, mais leve e igual em qualquer aparelho. O código do 3D (`anatomia.ts`, `shaderCorpo.ts`, `motor3d.ts`, `Corpo3D.tsx` e a galeria `dev/galeria.html`) continua no histórico do Git, no commit `e733147`, para voltar se um dia fizer sentido.
 
 ## Meta
 
