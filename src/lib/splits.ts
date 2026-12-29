@@ -1,4 +1,5 @@
-import type { Experiencia } from './types'
+import type { Experiencia, Sexo } from './types'
+import { EX_MAP } from './data'
 
 export interface SplitExercise { id: string; series: number; reps: string; obs?: string }
 export interface SplitDay { nome: string; foco: string; exercicios: SplitExercise[] }
@@ -312,13 +313,21 @@ export const SPLITS: Split[] = [
 
 export const SPLIT_MAP = new Map(SPLITS.map((s) => [s.id, s]))
 
-export function recomendarSplits(dias: number, exp: Experiencia) {
+const MUSCULOS_INFERIORES = new Set(['quadriceps', 'posteriores', 'gluteos', 'panturrilhas'])
+
+export function recomendarSplits(dias: number, exp: Experiencia, sexo?: Sexo) {
   return SPLITS.map((s) => {
     let score = 0
     if (dias >= s.diasMin && dias <= s.diasMax) score += 3
     else score -= Math.min(Math.abs(dias - s.diasMin), Math.abs(dias - s.diasMax))
     if (s.niveis.includes(exp)) score += 2
     score += s.evidencia === 'alta' ? 1.5 : s.evidencia === 'moderada' ? 0.5 : 0
+    // Para quem marcou perfil feminino, dá um leve desempate a rotinas com mais trabalho de inferiores.
+    if (sexo === 'F') {
+      const ids = s.dias.flatMap((d) => d.exercicios.map((x) => x.id))
+      const focoInferior = ids.filter((id) => EX_MAP.get(id)?.primarios.some((m) => MUSCULOS_INFERIORES.has(m))).length / Math.max(1, ids.length)
+      score += focoInferior * 1.5
+    }
     return { split: s, score }
   }).sort((a, b) => b.score - a.score)
 }

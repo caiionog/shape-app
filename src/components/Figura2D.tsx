@@ -4,16 +4,17 @@ import { ITEM_MAP, type Item, type Visual } from '../lib/itens'
 import type { Sexo } from '../lib/types'
 
 /** Paleta do personagem 2D */
-const PELE = '#e2a67f'
-const PELE_LINHA = '#a8613f'
-const PELE_ORELHA = '#cf8d66'
-const SOMBRA = '#5a200c'
-const LUZ = '#fff4e8'
-const CABELO = '#2a1f1a'
-const OLHO = '#1f1714'
-const LABIO = '#b5615a'
-const TECIDO = '#22252d'
-const TECIDO_COS = '#30343e'
+const PELE = '#dba27d'
+const PELE_LINHA = '#82543d'
+const PELE_ORELHA = '#c88763'
+const SOMBRA = '#46281e'
+const LUZ = '#fff3e8'
+const CABELO = '#242126'
+const OLHO = '#211b1b'
+const LABIO = '#a95c5c'
+const TECIDO = '#191d25'
+const TECIDO_COS = '#282d36'
+const TENIS = '#252d38'
 const ACENTO = { lime: '#c8ff4d', cyan: '#5ee7ff' } as const
 const OURO = '#ffc857'
 
@@ -111,24 +112,30 @@ function VistaFigura({ d, id, sexo, itens, acento, lendario }: {
             <stop offset="1" stopColor={top.cor} />
           </linearGradient>
         )}
+        {!top && sexo === 'M' && (
+          <linearGradient id={`base${id}`} x1="0" y1="0" x2="0.9" y2="1">
+            <stop offset="0" stopColor="#33404d" />
+            <stop offset="1" stopColor="#151a22" />
+          </linearGradient>
+        )}
       </defs>
 
-      {/* Chão */}
-      <ellipse cx={d.caixa.x + d.caixa.w / 2} cy={180} rx={d.caixa.w * 0.36} ry={2.6} fill="#000" opacity={0.45} />
-      <ellipse cx={d.caixa.x + d.caixa.w / 2} cy={180} rx={d.caixa.w * 0.36} ry={2.6} fill="none" stroke={acento} strokeWidth={0.35} opacity={0.55} />
+      {/* Chão leve, sem halo atrás da silhueta. */}
+      <ellipse cx={d.caixa.x + d.caixa.w / 2} cy={180} rx={d.caixa.w * 0.36} ry={2.4} fill="#000" opacity={0.25} />
+      <ellipse cx={d.caixa.x + d.caixa.w / 2} cy={180} rx={d.caixa.w * 0.36} ry={2.4} fill="none" stroke={acento} strokeWidth={0.25} opacity={0.25} />
 
       {d.cabeloAtras && <path d={d.cabeloAtras} fill={CABELO} />}
 
-      {/* Brilho dourado dos itens lendários e contorno de destaque, por trás de tudo */}
+      {/* Um halo discreto destaca raridades lendárias sem desenhar contorno neon no corpo. */}
       {lendario && (
-        <g fill="none" stroke={OURO} strokeWidth={3.2} strokeLinejoin="round" opacity={0.28}>
+        <g fill="none" stroke={OURO} strokeWidth={1.4} strokeLinejoin="round" opacity={0.15}>
           <path d={d.corpo} />
           {d.bracos.map((b, i) => <path key={i} d={b} />)}
           <path d={d.cabeca} />
           <path d={d.cabelo} />
         </g>
       )}
-      <g fill="none" stroke={acento} strokeWidth={1.1} strokeLinejoin="round" opacity={0.75}>
+      <g fill="none" stroke="#37251f" strokeWidth={0.45} strokeLinejoin="round" opacity={0.68}>
         <path d={d.corpo} />
         {d.bracos.map((b, i) => <path key={i} d={b} />)}
         <path d={d.cabeca} />
@@ -151,10 +158,20 @@ function VistaFigura({ d, id, sexo, itens, acento, lendario }: {
         {/* Top esportivo (mulher, sem regata) */}
         {sexo === 'F' && !top && r.top && (
           <>
-            <path d={r.top} fill={TECIDO} />
-            <path d={r.top} fill="none" stroke={acento} strokeWidth={0.7} />
+            <path d={r.top} fill="#292431" />
+            <path d={r.top} fill="none" stroke={acento} strokeWidth={0.8} opacity={0.9} />
             {r.alcas && <Linhas linhas={r.alcas} cor={TECIDO} />}
             {r.topLinhas && <Linhas linhas={r.topLinhas} cor="#0e1014" />}
+            <path d={`M ${r.emblema.x} ${r.emblema.y - 1.35} l 1.1 1.35 -1.1 1.35 -1.1 -1.35 Z`} fill={acento} opacity={0.9} />
+          </>
+        )}
+
+        {/* Regata esportiva padrão */}
+        {!top && sexo === 'M' && (
+          <>
+            <path d={r.regata} fill={`url(#base${id})`} />
+            <Linhas linhas={r.regataBorda} cor="#6a7888" />
+            <Emblema {...r.emblema} cor={acento} />
           </>
         )}
 
@@ -180,10 +197,13 @@ function VistaFigura({ d, id, sexo, itens, acento, lendario }: {
       <Volume d={d.corpo} id={`v${id}`} />
 
       {/* Tênis */}
-      {itens.pes && (
+      {(
         <>
-          <path d={r.tenis} fill={itens.pes.cor} />
-          <g clipPath={`url(#t${id})`}><path d={r.sola} fill="#f4f4f5" /></g>
+          <path d={r.tenis} fill={itens.pes?.cor ?? TENIS} />
+          <g clipPath={`url(#t${id})`}>
+            <path d={r.sola} fill="#d9e1e7" />
+            <path d={r.tenis} fill="none" stroke={itens.pes?.cor2 ?? acento} strokeWidth={0.65} opacity={0.85} />
+          </g>
           <Volume d={r.tenis} id={`p${id}`} sombra={0.8} luz={0.6} />
         </>
       )}

@@ -426,7 +426,14 @@ interface LinhaConquista { usuario_id: string; conquista_id: string; obtida_em: 
 interface LinhaItem { usuario_id: string; item_id: string; slot: string; equipado: boolean }
 
 async function conquistasEItens(api: Api, uid: string) {
-  const resposta = (await api.rpc<(string | Record<string, string>)[] | null>('verificar_conquistas')) ?? []
+  const antigas = (await api.rpc<(string | Record<string, string>)[] | null>('verificar_conquistas')) ?? []
+  let expandidas: (string | Record<string, string>)[] = []
+  try { expandidas = (await api.rpc<(string | Record<string, string>)[] | null>('verificar_conquistas_expandidas')) ?? [] }
+  catch (e) {
+    // Mantém a sincronização existente funcional enquanto uma instalação aplica a migração nova.
+    if ((e as { codigo?: string }).codigo !== 'PGRST202') throw e
+  }
+  const resposta = [...antigas, ...expandidas]
   const novas = resposta.map((x) => (typeof x === 'string' ? x : Object.values(x)[0]))
   const meu = { coluna: 'usuario_id', valores: [uid] }
   const [conq, itens] = await Promise.all([api.select<LinhaConquista>('conquistas_usuario', meu), api.select<LinhaItem>('itens_usuario', meu)])

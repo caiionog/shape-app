@@ -41,7 +41,7 @@ const como = async (uid) => { await db.exec('reset role'); if (uid) { await db.q
 
 // Caio registra corpo, pesagem e treinos (supino 102,5, terra 185)
 await como(A)
-await db.query(`insert into public.perfis_privados (id, sexo, altura_cm, peso_inicial, meta) values ($1, 'M', 178, 86, '{"pesoKg":84,"estado":"seco"}')`, [A])
+await db.query(`insert into public.perfis_privados (id, sexo, altura_cm, peso_inicial, meta, preferencias) values ($1, 'M', 178, 86, '{"pesoKg":84,"estado":"seco"}', '{"rankingPublico":true}')`, [A])
 await db.query(`insert into public.pesagens (data, kg) values ('2026-11-01', 86), ('2026-11-28', 84.3)`)
 for (let i = 0; i < 26; i++) {
   const d = new Date(Date.UTC(2026, 8, 1 + Math.floor(i * 7 / 3.2))).toISOString().slice(0, 10)
@@ -51,12 +51,17 @@ for (let i = 0; i < 26; i++) {
     { exerciseId: 'levantamento_terra', sets: [{ kg: Math.round(160 + 25 * f), reps: 2 }, { kg: 200, reps: 0 }] },
   ])])
 }
+await espera_erro(`insert into public.treinos (data, nome, exercicios) values ('2026-12-01', 'Registro absurdo', '[{"exerciseId":"supino_reto_barra","sets":[{"kg":999,"reps":1}]}]')`, 'limite anti-abuso barra registros acima da faixa do exercício')
 const novas = (await db.query('select * from public.verificar_conquistas() as id')).rows.map((r) => r.id).sort()
 console.log('novas:', novas)
 ok(JSON.stringify(novas) === JSON.stringify(['meta_peso', 'primeiro_treino', 'semanas_4', 'supino_100', 'supino_peso', 'terra_180', 'treinos_25'].sort()), 'verificar_conquistas concede as conquistas certas (série com 0 repetições não conta)')
 ok((await db.query('select count(*)::int n from public.verificar_conquistas()')).rows[0].n === 0, 'rodar de novo não duplica')
 const itens = (await db.query('select item_id, slot, equipado from public.itens_usuario order by item_id')).rows
 ok(itens.length === 7 && itens.some((i) => i.item_id === 'regata_centuriao' && i.slot === 'top'), 'itens entram com o slot certo')
+const expandidas = (await db.query('select * from public.verificar_conquistas_expandidas() as id')).rows.map((r) => r.id).sort()
+ok(JSON.stringify(expandidas) === JSON.stringify(['treinos_10']), 'novas conquistas de treino são concedidas pelo servidor')
+const rankingA = (await db.query('select usuario, total from public.ranking_forca()')).rows
+ok(rankingA.length === 1 && rankingA[0].usuario === 'caio.forte' && Number(rankingA[0].total) === 287.5, 'ranking só lista participantes que optaram e soma recordes válidos')
 
 await espera_erro(`insert into public.conquistas_usuario (usuario_id, conquista_id) values ('${A}', 'clube_1000')`, 'não dá para se dar uma conquista direto')
 await espera_erro(`insert into public.itens_usuario (usuario_id, item_id, slot) values ('${A}', 'regata_olimpo', 'top')`, 'não dá para se dar um item direto')
@@ -105,7 +110,7 @@ ok((await db.query(`update public.itens_usuario set equipado = false returning i
 
 // Visitante sem login
 await como(null)
-ok((await db.query('select count(*)::int n from public.itens')).rows[0].n === 12, 'catálogo de itens é público')
+ok((await db.query('select count(*)::int n from public.itens')).rows[0].n === 19, 'catálogo atualizado de itens é público')
 ok((await db.query('select count(*)::int n from public.perfis')).rows[0].n === 0, 'visitante não lista perfis')
 await espera_erro('select * from public.verificar_conquistas()', 'visitante não chama verificar_conquistas')
 

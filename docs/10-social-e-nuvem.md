@@ -59,6 +59,7 @@ Arquivos em `supabase/migrations/`:
 |---|---|
 | `20261201000000_shape_inicial.sql` | Tipos, tabelas, funções, gatilhos, RLS e permissões |
 | `20261201000100_catalogo.sql` | Catálogo de itens e conquistas (gerado por `npm run sql:catalogo`) |
+| `20261229000100_ranking_forca.sql` | Tetos de carga, ranking opcional e novas conquistas |
 
 ### Tabelas
 
@@ -88,7 +89,7 @@ Arquivos em `supabase/migrations/`:
 
 ### Projeto no ar (v0.9)
 
-O projeto do Supabase foi criado pelo Caio e as duas migrações já rodaram. O app usa a URL e a chave **publishable** do `.env` (valores públicos: a chave vai no app de qualquer jeito e só faz o que a RLS deixa). A chave secret nunca entra no app nem no repositório.
+O projeto do Supabase foi criado pelo Caio; as duas migrações iniciais já rodaram. A migração do ranking também precisa ser aplicada no banco para habilitar a aba e as novas conquistas. O app usa a URL e a chave **publishable** do `.env` (valores públicos: a chave vai no app de qualquer jeito e só faz o que a RLS deixa). A chave secret nunca entra no app nem no repositório.
 
 Configuração no painel do Supabase:
 
@@ -114,3 +115,15 @@ Com a conta na nuvem, a tela de Amigos troca o código pelo @usuário: **Pedir**
 ### Testes da sincronização
 
 `npm run test:sync` roda `sincronizar.ts` e `amigosNuvem.ts` contra as migrações reais num Postgres em memória (PGlite, com a RLS valendo) e um IndexedDB falso (`fake-indexeddb`). São 38 casos: envio inicial, edição e exclusão, mudança vinda de outro aparelho, aparelho novo juntando com cadastro local, conquistas e item vestido no servidor, pedido, aceite e desfazer de amizade, cartão com peso escondido ou mostrado, troca de conta no mesmo aparelho e RLS barrando a leitura e a exclusão de dados de outra pessoa.
+
+## Ranking de força e privacidade
+
+O ranking global soma a maior carga válida registrada no supino reto com barra, agachamento livre e levantamento terra (incluindo sumô). A pessoa só aparece depois de marcar **Aparecer no ranking**. O cartão público contém nome, @ e essas três marcas; não inclui peso corporal, dieta, histórico completo nem avatar. O RPC `ranking_forca()` retorna no máximo 100 participantes que optaram por participar.
+
+A migração `20261229000100_ranking_forca.sql` cria uma tabela interna com tetos anti-abuso por exercício, deriva-os do equipamento e do grupo muscular e bloqueia registros fora da faixa. Esses tetos são barreiras de plausibilidade, não recordes oficiais: máquinas e técnicas variam, e o app não tem como verificar fisicamente uma série. A mesma migração acrescenta a função segura do ranking e as conquistas novas servidas pela nuvem.
+
+## Monetização
+
+O componente `AnuncioAdSense` só monta um bloco quando `VITE_ADSENSE_CLIENT` e `VITE_ADSENSE_SLOT` têm valores. Copie `.env.example` para `.env.local`, preencha os IDs fornecidos pelo AdSense e refaça o build. Sem esses valores não carrega o script externo nem exibe espaço de anúncio.
+
+O botão **Apoiar o Habitus**, no Perfil, mostra a chave Pix por e-mail `caio.alves.nog@gmail.com` apenas quando aberto e permite copiá-la.

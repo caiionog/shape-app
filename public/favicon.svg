@@ -1,17 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>Habitus</title>
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#c8ff4d"/>
-      <stop offset="1" stop-color="#5ee7ff"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="120" fill="#0b0b10"/>
-  <circle cx="256" cy="150" r="40" fill="#c8ff4d"/>
-  <path d="M170 226 C 176 300 196 340 216 372 L 296 372 C 316 340 336 300 342 226 Z" fill="url(#g)"/>
-  <rect x="74" y="203" width="364" height="20" rx="10" fill="#f4f4f5"/>
-  <rect x="90" y="150" width="34" height="126" rx="13" fill="#f4f4f5"/>
-  <rect x="128" y="172" width="22" height="82" rx="9" fill="#f4f4f5"/>
-  <rect x="388" y="150" width="34" height="126" rx="13" fill="#f4f4f5"/>
-  <rect x="362" y="172" width="22" height="82" rx="9" fill="#f4f4f5"/>
+  <rect width="512" height="512" rx="128" fill="#101116"/>
+  <circle cx="256" cy="256" r="198" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="2"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#c8ff4d" stroke-opacity=".13" stroke-width="2"/>
+  <path d="M158 144v224M354 144v224M158 256h196" fill="none" stroke="#c8ff4d" stroke-linecap="round" stroke-linejoin="round" stroke-width="38"/>
+  <circle cx="354" cy="144" r="17" fill="#5ee7ff"/>
 </svg>

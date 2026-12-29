@@ -1,3 +1,5 @@
+import { EX_MAP } from './data'
+
 // Limites dos campos numéricos. Fontes e motivos em docs/03-ciencia-e-formulas.md ("Limites dos campos").
 // Os limites da nuvem (supabase/migrations) são mais largos, então tudo que passa aqui também passa lá.
 
@@ -21,9 +23,29 @@ export const LIMITES = {
   porcaoUn: { min: 0.5, max: 30 },
   cardioMin: { min: 5, max: 600, un: 'min' },
   sonoH: { min: 0, max: 16, un: 'h', casas: 1 },
-  cargaKg: { min: 0, max: 600, un: 'kg', casas: 1 },
+  cargaKg: { min: 0, max: 1500, un: 'kg', casas: 1 },
   reps: { min: 0, max: 100 },
 } satisfies Record<string, Limite>
+
+/**
+ * Teto amplo anti-abuso por exercício para registros e ranking. Não representa recorde mundial:
+ * é uma barreira de plausibilidade que aceita cargas avançadas e variações de equipamento.
+ */
+export function cargaMaximaExercicio(exercicioId: string) {
+  const ex = EX_MAP.get(exercicioId)
+  if (!ex) return 600
+  const inferior = ex.primarios.some((m) => ['quadriceps', 'posteriores', 'gluteos', 'panturrilhas'].includes(m))
+  if (ex.equipamento === 'peso_corporal') return 350
+  if (ex.equipamento === 'halteres') return 200
+  if (ex.equipamento === 'kettlebell') return 250
+  if (ex.equipamento === 'cabo') return ex.tipo === 'isolado' ? 250 : 350
+  if (ex.equipamento === 'maquina') {
+    if (ex.id.startsWith('leg_press_')) return 1500
+    return inferior ? 750 : 500
+  }
+  if (ex.equipamento === 'barra' || ex.equipamento === 'smith') return ex.tipo === 'isolado' ? 300 : inferior ? 750 : 450
+  return 600
+}
 
 /** IMC aceito para o peso-meta: 18,5 é o limite de baixo peso da OMS; acima de 35 deixa de ser meta de físico */
 export const IMC_META = { min: 18.5, max: 35 }

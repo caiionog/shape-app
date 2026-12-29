@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { Dumbbell, Home, LineChart, Salad, UserRound, Users } from 'lucide-react'
+import { Dumbbell, Home, LineChart, Salad, Trophy, UserRound, Users } from 'lucide-react'
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { cn } from './components/ui'
 import { useProfile } from './lib/hooks'
@@ -11,15 +11,18 @@ const Evolucao = lazy(() => import('./pages/Evolucao'))
 import Perfil from './pages/Perfil'
 import Amigos from './pages/Amigos'
 import Conquistas from './pages/Conquistas'
+const Ranking = lazy(() => import('./pages/Ranking'))
 import { NovaConquista } from './components/Itens'
 import { InstalarApp } from './components/InstalarApp'
+import { AnuncioAdSense } from './components/Monetizacao'
 
-export type Tab = 'hoje' | 'treino' | 'dieta' | 'evolucao' | 'amigos' | 'perfil' | 'conquistas'
+export type Tab = 'hoje' | 'treino' | 'dieta' | 'evolucao' | 'ranking' | 'amigos' | 'perfil' | 'conquistas'
 const TABS: { id: Tab; label: string; icon: typeof Home }[] = [
   { id: 'hoje', label: 'Hoje', icon: Home },
   { id: 'treino', label: 'Treino', icon: Dumbbell },
   { id: 'dieta', label: 'Dieta', icon: Salad },
   { id: 'evolucao', label: 'Evolução', icon: LineChart },
+  { id: 'ranking', label: 'Ranking', icon: Trophy },
   { id: 'amigos', label: 'Amigos', icon: Users },
   { id: 'perfil', label: 'Perfil', icon: UserRound },
 ]
@@ -45,7 +48,7 @@ export default function App() {
   if (profile === null) return <Splash />
   if (!profile) return <Onboarding />
 
-  const Page = { hoje: Hoje, treino: Treino, dieta: Dieta, evolucao: Evolucao, amigos: Amigos, perfil: Perfil, conquistas: Conquistas }[tab]
+  const Page = { hoje: Hoje, treino: Treino, dieta: Dieta, evolucao: Evolucao, ranking: Ranking, amigos: Amigos, perfil: Perfil, conquistas: Conquistas }[tab]
   // Conquistas é uma página do Perfil: o Perfil fica marcado na navegação
   const marcada: Tab = tab === 'conquistas' ? 'perfil' : tab
 
@@ -85,6 +88,7 @@ export default function App() {
             <Suspense fallback={null}><Page profile={profile} goTo={setTab} /></Suspense>
           </motion.div>
         </AnimatePresence>
+        <AnuncioAdSense key={tab} />
       </main>
 
       <NovaConquista profile={profile} />

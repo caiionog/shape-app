@@ -31,7 +31,7 @@ export default function Onboarding({ initial, onDone }: { initial?: Profile; onD
   const set = <K extends keyof Profile>(k: K, v: Profile[K]) => setP((x) => ({ ...x, [k]: v }))
   const m = useMemo(() => metas(p, p.pesoInicial), [p])
   const rec = useMemo(() => recomendarObjetivo({ ...p, meta: p.meta ?? metaPadrao(p, p.pesoInicial) }, p.pesoInicial), [p])
-  const recs = useMemo(() => recomendarSplits(p.diasTreino, p.experiencia), [p.diasTreino, p.experiencia])
+  const recs = useMemo(() => recomendarSplits(p.diasTreino, p.experiencia, p.sexo), [p.diasTreino, p.experiencia, p.sexo])
 
   const metaAtual = p.meta ?? metaPadrao(p, p.pesoInicial)
   const [gorduraOk, setGorduraOk] = useState(true)

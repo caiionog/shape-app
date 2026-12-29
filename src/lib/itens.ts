@@ -52,6 +52,13 @@ export const ITENS: Item[] = [
   { id: 'munhequeiras', nome: 'Munhequeiras', descricao: 'Supino com o próprio peso.', slot: 'punhos', raridade: 'raro', cor: '#c8ff4d', cor2: '#c8ff4d', padrao: 0, brilho: 0 },
   { id: 'faixa_foco', nome: 'Faixa do Foco', descricao: 'Quatro semanas sem falhar.', slot: 'cabeca', raridade: 'epico', cor: '#ff6b8b', cor2: '#ff6b8b', padrao: 0, brilho: 0 },
   { id: 'tenis_corrida', nome: 'Tênis de corrida', descricao: 'Dez sessões de cardio.', slot: 'pes', raridade: 'raro', cor: '#2f97b8', cor2: '#f4f4f5', padrao: 0, brilho: 0.2 },
+  { id: 'regata_primeira_dezena', nome: 'Regata de estreia', descricao: 'Dez treinos registrados.', slot: 'top', raridade: 'raro', cor: '#184b42', cor2: '#8ee3c1', padrao: 1, brilho: 0.1 },
+  { id: 'regata_lenda', nome: 'Regata Lenda', descricao: 'Duzentos e cinquenta treinos registrados.', slot: 'top', raridade: 'lendario', cor: '#29213d', cor2: '#d5b7ff', padrao: 3, brilho: 0.9 },
+  { id: 'munhequeiras_mil', nome: 'Munhequeiras de volume', descricao: 'Mil séries registradas.', slot: 'punhos', raridade: 'epico', cor: '#a78bfa', cor2: '#f0e8ff', padrao: 0, brilho: 0.4 },
+  { id: 'short_pista', nome: 'Shorts de pista', descricao: 'Vinte e cinco sessões de cardio.', slot: 'short', raridade: 'raro', cor: '#163b55', cor2: '#5ee7ff', padrao: 1, brilho: 0.1 },
+  { id: 'tenis_maratonista', nome: 'Tênis de maratonista', descricao: 'Cinquenta sessões de cardio.', slot: 'pes', raridade: 'epico', cor: '#ef6f91', cor2: '#ffe4ec', padrao: 0, brilho: 0.5 },
+  { id: 'faixa_recordes', nome: 'Faixa de progressão', descricao: 'Registre carga em dez exercícios diferentes.', slot: 'cabeca', raridade: 'raro', cor: '#e6a83d', cor2: '#fff0c2', padrao: 0, brilho: 0.3 },
+  { id: 'regata_disciplina_30', nome: 'Regata 30 dias', descricao: 'Registre refeições por trinta dias seguidos.', slot: 'top', raridade: 'epico', cor: '#275a33', cor2: '#c8ff4d', padrao: 2, brilho: 0.4 },
 ]
 
 export const ITEM_MAP = new Map(ITENS.map((i) => [i.id, i]))

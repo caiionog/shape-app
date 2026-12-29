@@ -34,6 +34,8 @@ export interface Profile {
   conquistas?: Record<string, string>
   /** O que o cartão de amigo mostra além do avatar */
   compartilhar?: { peso: boolean; gordura: boolean }
+  /** Participar do ranking público de força, mostrando apenas nome, @ e três recordes. */
+  rankingPublico?: boolean
   /** Preferências da dieta automática */
   dieta?: PrefsDieta
 }

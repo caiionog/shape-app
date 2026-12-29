@@ -271,13 +271,14 @@ export function ExercisePicker({ open, onClose, onPick }: { open: boolean; onClo
   const list = EXERCISES.filter((e) => (grupo === 'todos' || e.primarios.includes(grupo)) && normalizar(e.nome).includes(normalizar(q)))
   return (
     <Sheet open={open} onClose={onClose} title="Adicionar exercício">
-      <div className="space-y-4">
+      <div className="-mx-5 sticky top-0 z-20 -mt-2 space-y-3 border-b border-white/[0.07] bg-[#121219] px-5 pb-3 pt-2">
         <SearchBox value={q} onChange={setQ} placeholder="Buscar exercício" />
-        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 scrollbar-none">
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 scrollbar-none">
           <Chip active={grupo === 'todos'} onClick={() => setGrupo('todos')}>Todos</Chip>
           {GROUPS.map((g) => <Chip key={g.id} active={grupo === g.id} onClick={() => setGrupo(g.id)}>{g.nome}</Chip>)}
         </div>
-        <div className="space-y-1">
+      </div>
+      <div className="space-y-1 pt-2">
           {list.map((e) => (
             <button key={e.id} onClick={() => { onPick(e.id); onClose() }} className="flex w-full items-center justify-between gap-3 rounded-2xl px-3 py-2.5 text-left transition hover:bg-white/[0.05]">
               <span className="min-w-0">
@@ -290,7 +291,6 @@ export function ExercisePicker({ open, onClose, onPick }: { open: boolean; onClo
               <span className="shrink-0 text-xs text-zinc-500">{EQUIPAMENTOS[e.equipamento ?? ''] ?? ''}</span>
             </button>
           ))}
-        </div>
       </div>
     </Sheet>
   )

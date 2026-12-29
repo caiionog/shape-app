@@ -15,6 +15,15 @@ const URL_NUVEM = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const CHAVE_NUVEM = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
 export const nuvemConfigurada = !!(URL_NUVEM && CHAVE_NUVEM)
 
+export interface EntradaRankingForca {
+  usuario: string
+  nome: string
+  supino: number
+  agachamento: number
+  terra: number
+  total: number
+}
+
 let cliente: SupabaseClient | null = null
 function sb() {
   if (!cliente) cliente = createClient(URL_NUVEM!, CHAVE_NUVEM!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
@@ -62,6 +71,12 @@ export function apiSupabase(s: SupabaseClient): Api {
       return checar(await s.rpc(nome, args)) as T
     },
   }
+}
+
+/** Ranking global só retorna perfis que optaram por compartilhar os três recordes. */
+export async function carregarRankingForca(): Promise<EntradaRankingForca[]> {
+  if (!nuvemConfigurada || !est.uid || !navigator.onLine) return []
+  return apiSupabase(sb()).rpc<EntradaRankingForca[]>('ranking_forca')
 }
 
 // ---------------------------------------------------------------------------------------

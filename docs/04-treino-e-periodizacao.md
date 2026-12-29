@@ -36,3 +36,7 @@ Cada mesociclo tem semanas de trabalho e termina com **1 semana de deload** (50%
   - repetições: blocos e DUP trocam a faixa dos compostos, e os isoladores mantêm a da divisão;
   - RIR inicial de cada série = RIR alvo da semana;
   - o alvo aparece em cada exercício, por exemplo "Alvo: 3× 8–12 · RIR 2".
+
+## Registro e continuidade dos treinos
+
+O treino em edição pode ser salvo como rascunho no aparelho e retomado pela tela de Registro. O rascunho usa armazenamento local do navegador; não sincroniza entre aparelhos. Ao iniciar uma divisão, o app parte dos exercícios personalizados do último treino registrado daquele dia (por exemplo, Upper 1), preservando a ordem e as séries para facilitar a continuidade. As recomendações de divisão consideram o sexo selecionado como um desempate leve em favor de rotinas com mais trabalho de inferiores para perfis femininos; todas as opções continuam disponíveis.

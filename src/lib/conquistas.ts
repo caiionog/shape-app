@@ -91,6 +91,28 @@ function contagem<T extends { date: string }>(lista: T[], alvo: number) {
   return { atual: s.length, data: s.length >= alvo ? s[alvo - 1].date : undefined }
 }
 
+/** Séries de trabalho concluídas (ao menos uma repetição), com data do marco. */
+function contarSeries(workouts: Workout[], alvo: number) {
+  let total = 0
+  let data: string | undefined
+  for (const w of porData(workouts)) {
+    total += w.exercises.reduce((n, e) => n + e.sets.filter((s) => s.reps >= 1).length, 0)
+    if (!data && total >= alvo) data = w.date
+  }
+  return { atual: total, data }
+}
+
+/** Quantos exercícios diferentes têm uma série válida com carga anotada. */
+function exerciciosComCarga(workouts: Workout[], alvo: number) {
+  const ids = new Set<string>()
+  let data: string | undefined
+  for (const w of porData(workouts)) {
+    for (const e of w.exercises) if (e.sets.some((s) => s.reps >= 1 && s.kg > 0)) ids.add(e.exerciseId)
+    if (!data && ids.size >= alvo) data = w.date
+  }
+  return { atual: ids.size, data }
+}
+
 /** Segunda-feira da semana de uma data (YYYY-MM-DD) */
 export function inicioSemana(s: string) {
   const d = parseISO(s)
@@ -159,6 +181,21 @@ export const CONQUISTAS: Conquista[] = [
     alvo: () => 100, medir: (d, a) => contagem(d.workouts, a),
   },
   {
+    id: 'treinos_10', nome: 'Ritmo criado', categoria: 'constancia', item: 'regata_primeira_dezena', unidade: 'treinos',
+    descricao: () => 'Registre 10 treinos.',
+    alvo: () => 10, medir: (d, a) => contagem(d.workouts, a),
+  },
+  {
+    id: 'treinos_250', nome: 'Lenda em construção', categoria: 'constancia', item: 'regata_lenda', unidade: 'treinos',
+    descricao: () => 'Registre 250 treinos.',
+    alvo: () => 250, medir: (d, a) => contagem(d.workouts, a),
+  },
+  {
+    id: 'series_1000', nome: 'Mil séries', categoria: 'constancia', item: 'munhequeiras_mil', unidade: 'séries',
+    descricao: () => 'Complete mil séries com ao menos uma repetição registrada.',
+    alvo: () => 1000, medir: (d, a) => contarSeries(d.workouts, a),
+  },
+  {
     id: 'semanas_4', nome: 'Sem falhar', categoria: 'constancia', item: 'faixa_foco', unidade: 'semanas',
     descricao: () => 'Treine 3 vezes ou mais por semana, 4 semanas seguidas.',
     alvo: () => 4,
@@ -187,6 +224,11 @@ export const CONQUISTAS: Conquista[] = [
     id: 'terra_180', nome: 'Puxada de ferro', categoria: 'forca', item: 'cinturao_ferro', unidade: 'kg',
     descricao: (s) => (s === 'F' ? 'Levantamento terra: 115 kg.' : 'Levantamento terra: 180 kg.'),
     alvo: porSexo(180, 115), medir: (d, a) => cargaAte(d, RECORDES.terra.ids, a),
+  },
+  {
+    id: 'cargas_10_exercicios', nome: 'Progressão anotada', categoria: 'forca', item: 'faixa_recordes', unidade: 'exercícios',
+    descricao: () => 'Registre uma série com carga em dez exercícios diferentes.',
+    alvo: () => 10, medir: (d, a) => exerciciosComCarga(d.workouts, a),
   },
   {
     id: 'clube_1000', nome: 'Clube dos 1000 lb', categoria: 'forca', item: 'regata_olimpo', unidade: 'kg',
@@ -224,9 +266,24 @@ export const CONQUISTAS: Conquista[] = [
     alvo: () => 14, medir: (d, a) => diasComRefeicao(d.meals, a),
   },
   {
+    id: 'dieta_30', nome: 'Mês consistente', categoria: 'dieta', item: 'regata_disciplina_30', unidade: 'dias',
+    descricao: () => 'Registre refeições por trinta dias seguidos.',
+    alvo: () => 30, medir: (d, a) => diasComRefeicao(d.meals, a),
+  },
+  {
     id: 'cardio_10', nome: 'Fôlego', categoria: 'corpo', item: 'tenis_corrida', unidade: 'sessões',
     descricao: () => 'Registre 10 sessões de cardio.',
     alvo: () => 10, medir: (d, a) => contagem(d.cardio, a),
+  },
+  {
+    id: 'cardio_25', nome: 'Passo firme', categoria: 'corpo', item: 'short_pista', unidade: 'sessões',
+    descricao: () => 'Registre 25 sessões de cardio.',
+    alvo: () => 25, medir: (d, a) => contagem(d.cardio, a),
+  },
+  {
+    id: 'cardio_50', nome: 'Fôlego de sobra', categoria: 'corpo', item: 'tenis_maratonista', unidade: 'sessões',
+    descricao: () => 'Registre 50 sessões de cardio.',
+    alvo: () => 50, medir: (d, a) => contagem(d.cardio, a),
   },
 ]
 

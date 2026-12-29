@@ -16,6 +16,7 @@ import { SPLIT_MAP } from '../lib/splits'
 import type { Objetivo, Profile } from '../lib/types'
 import Onboarding from './Onboarding'
 import { Figura2D } from '../components/Figura2D'
+import { ApoiarHabitus } from '../components/Monetizacao'
 import { EscolhaMeta, EstimativaGordura, personagemDe, personagemMeta } from '../components/Corpo'
 import { ESTADOS, bfEstimado, estadoCorporal, metaPadrao, previsaoMeta, recomendarObjetivo, type EstadoId } from '../lib/corpo'
 
@@ -209,6 +210,7 @@ export default function Perfil({ profile, goTo }: { profile: Profile; goTo: (t: 
           <p className="text-sm leading-relaxed text-zinc-400">
             Cálculos baseados em Mifflin-St Jeor / Cunningham (TMB), Morton et al. 2018 (proteína), Schoenfeld 2017 e Pelland 2024 (volume), Helms 2014 e Iraki 2019 (bulking/cutting) e Compendium of Physical Activities (cardio). O app informa, não prescreve: para gestantes, menores de idade, doenças renais, diabetes ou histórico de transtorno alimentar, procure nutricionista e médico.
           </p>
+          <ApoiarHabitus />
         </Card>
       </div>
 

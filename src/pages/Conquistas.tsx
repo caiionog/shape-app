@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, Lock } from 'lucide-react'
+import { Activity, ArrowLeft, Award, CalendarCheck, CalendarDays, ChartColumnIncreasing, Check, Dumbbell, Flag, Flame, Footprints, HeartPulse, Lock, Medal, Route, Salad, Sparkles, Target, Timer, TrendingUp, Trophy, Weight, type LucideIcon } from 'lucide-react'
 import type { Tab } from '../App'
 import { Bar, Button, Card, SectionTitle, cn, fmt } from '../components/ui'
 import { Figura2D } from '../components/Figura2D'
@@ -9,6 +9,14 @@ import { CATEGORIAS, type Categoria, type Estado } from '../lib/conquistas'
 import { ITENS, RARIDADES, SLOTS, type Slot } from '../lib/itens'
 import { fmtShort } from '../lib/date'
 import type { Profile } from '../lib/types'
+
+const ICONES: Record<string, LucideIcon> = {
+  primeiro_treino: Flag, treinos_25: Flame, treinos_100: Medal, semanas_4: CalendarCheck,
+  treinos_10: Activity, treinos_250: Trophy, series_1000: ChartColumnIncreasing,
+  supino_100: Dumbbell, supino_peso: Weight, agachamento_140: Footprints, terra_180: TrendingUp,
+  cargas_10_exercicios: Sparkles, clube_1000: Award, meta_peso: Target,
+  dieta_14: Salad, dieta_30: CalendarDays, cardio_10: Timer, cardio_25: Route, cardio_50: HeartPulse,
+}
 
 export default function Conquistas({ profile, goTo }: { profile: Profile; goTo: (t: Tab) => void }) {
   const c = useConquistas()
@@ -106,10 +114,12 @@ function LinhaConquista({ e, profile }: { e: Estado; profile: Profile }) {
   const val = e.conquista.id === 'meta_peso'
     ? `${fmt(e.atual, 1)} → ${fmt(e.alvo, 1)} kg`
     : `${fmt(Math.min(e.atual, e.alvo), u === 'kg' ? 1 : 0)} de ${fmt(e.alvo)} ${u}`
+  const Icone = ICONES[e.conquista.id] ?? Award
   return (
     <div className="flex items-center gap-3 border-b border-white/[0.05] py-2.5 last:border-0">
-      <span className={cn('grid h-8 w-8 shrink-0 place-items-center rounded-xl', e.obtida ? 'bg-lime/15 text-lime' : 'bg-white/[0.05] text-zinc-500')}>
-        {e.obtida ? <Check size={16} /> : <Lock size={14} />}
+      <span className={cn('relative grid h-9 w-9 shrink-0 place-items-center rounded-xl', e.obtida ? 'bg-lime/15 text-lime' : 'bg-white/[0.05] text-zinc-500')}>
+        <Icone size={17} strokeWidth={1.8} />
+        {e.obtida && <span className="absolute -bottom-1 -right-1 grid h-4 w-4 place-items-center rounded-full bg-bg text-lime"><Check size={11} strokeWidth={3} /></span>}
       </span>
       <div className="min-w-0 flex-1">
         <p className="flex items-baseline justify-between gap-2">

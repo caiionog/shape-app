@@ -9,6 +9,7 @@
 | Média | Testes automatizados (Vitest para `lib/`, Playwright para fluxos) | — |
 | Média | Editar e criar divisões próprias; trocar exercício por equivalente | — |
 | Média | Timer de descanso entre séries | — |
+| Média | Redesenhar a identidade visual: logo, ícone do app e variantes para fundos claros/escuros | Definir direção visual |
 | Média | Notificações (lembrete de check-in e pesagem) | PWA instalado |
 | Baixa | Tema claro | — |
 | Baixa | Personagem: vista de costas, poses (bíceps contraído, costas abertas), tom de pele e cabelo escolhidos pelo usuário | — |

@@ -14,7 +14,7 @@ import { PeriodizacaoCard } from '../components/Periodizacao'
 import { analiseFadiga, epley, nomeMusculo } from '../lib/science'
 import { SPLITS, SPLIT_MAP, proximoDia, recomendarSplits, type Split } from '../lib/splits'
 import type { CardioEntry, Profile, Workout } from '../lib/types'
-import { LIMITES } from '../lib/limites'
+import { cargaMaximaExercicio, LIMITES } from '../lib/limites'
 import { apagarRascunho, lerRascunho, salvarRascunho } from '../lib/rascunho'
 
 const SEMANA = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
@@ -39,21 +39,26 @@ export default function Treino({ profile }: { profile: Profile; goTo: (t: Tab) =
     const naSemana = workouts.filter((w) => w.date >= inicioSemana()).length
     const dup = per.modelo === 'ondulatoria' && !per.semana.deload ? sessaoDup(naSemana) : undefined
     const rir = per.semana.rir + (dup?.rirExtra ?? 0)
+    const anterior = day ? workouts.find((w) => w.splitDay === day.nome) : undefined
+    const exercicios = anterior?.exercises.length
+      ? anterior.exercises.map((we) => ({
+          ...structuredClone(we),
+          sets: we.sets.map((s) => ({ ...s })),
+        }))
+      : day?.exercicios.map((e) => {
+          const isolado = EX_MAP.get(e.id)?.tipo === 'isolado'
+          // Reps: blocos e DUP mudam a faixa dos compostos; isoladores mantêm a da divisão
+          const reps = !isolado && (per.semana.reps || dup?.reps) ? (per.semana.reps ?? dup!.reps) : e.reps
+          const n = seriesAjustadas(e.series, per.semana.multSeries, fadiga.prontidao, per.modelo === 'autorregulada')
+          const last = ultimaVez(workouts, e.id)
+          const base = last?.sets[0] ?? { kg: 0, reps: parseInt(reps) || 10 }
+          return { exerciseId: e.id, alvo: `${n}× ${reps} · RIR ${rir}`, sets: Array.from({ length: n }, () => ({ kg: base.kg, reps: parseInt(reps) || base.reps, rir: Math.min(3, rir) })) }
+        }) ?? []
     setEditing({
       date: today(),
       nome: day ? (dup ? `${day.nome} · ${dup.nome}` : day.nome) : 'Treino livre',
       splitDay: day?.nome,
-      exercises: day
-        ? day.exercicios.map((e) => {
-            const isolado = EX_MAP.get(e.id)?.tipo === 'isolado'
-            // Reps: blocos e DUP mudam a faixa dos compostos; isoladores mantêm a da divisão
-            const reps = !isolado && (per.semana.reps || dup?.reps) ? (per.semana.reps ?? dup!.reps) : e.reps
-            const n = seriesAjustadas(e.series, per.semana.multSeries, fadiga.prontidao, per.modelo === 'autorregulada')
-            const last = ultimaVez(workouts, e.id)
-            const base = last?.sets[0] ?? { kg: 0, reps: parseInt(reps) || 10 }
-            return { exerciseId: e.id, alvo: `${n}× ${reps} · RIR ${rir}`, sets: Array.from({ length: n }, () => ({ kg: base.kg, reps: parseInt(reps) || base.reps, rir: Math.min(3, rir) })) }
-          })
-        : [],
+      exercises: exercicios,
     })
   }
 
@@ -108,6 +113,7 @@ export default function Treino({ profile }: { profile: Profile; goTo: (t: Tab) =
                         {i === proxIdx && <Badge tone="lime">Próximo</Badge>}
                       </div>
                       <p className="mt-0.5 text-sm text-zinc-400">{d.foco} · {d.exercicios.length} exercícios</p>
+                      {workouts.find((w) => w.splitDay === d.nome) && <p className="mt-1 text-xs text-zinc-500">Último: {fmtLong(workouts.find((w) => w.splitDay === d.nome)!.date).toLowerCase()} · seus exercícios personalizados serão retomados</p>}
                     </button>
                   ))}
                 </div>
@@ -201,7 +207,7 @@ function WorkoutEditor({ w, onClose, workouts }: { w: Workout | null; onClose: (
   useEffect(() => setDraft(w ? structuredClone(w) : null), [w])
   // Guarda o que mudou como rascunho, para não perder se o app fechar antes de salvar
   useEffect(() => {
-    if (draft && w && draft.exercises.length && JSON.stringify(draft) !== JSON.stringify(w)) salvarRascunho(draft)
+    if (draft && w && JSON.stringify(draft) !== JSON.stringify(w)) salvarRascunho(draft)
   }, [draft, w])
   if (!draft) return <Sheet open={false} onClose={onClose}>{null}</Sheet>
   const split = (i: number, fn: (e: Workout['exercises'][number]) => void) => {
@@ -249,7 +255,7 @@ function WorkoutEditor({ w, onClose, workouts }: { w: Workout | null; onClose: (
                 {we.sets.map((s, j) => (
                   <motion.div key={j} layout initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="grid grid-cols-[16px_minmax(0,1fr)_minmax(0,1fr)_auto_18px] items-center gap-1.5 sm:grid-cols-[24px_1fr_1fr_auto_28px] sm:gap-2">
                     <span className="text-center text-xs font-semibold text-zinc-500 sm:text-sm">{j + 1}</span>
-                    <Stepper value={s.kg} step={2.5} min={LIMITES.cargaKg.min} max={LIMITES.cargaKg.max} onChange={(v) => split(i, (e) => { e.sets[j].kg = v })} suffix="kg" label={`Carga da série ${j + 1}`} />
+                    <Stepper value={s.kg} step={2.5} min={LIMITES.cargaKg.min} max={cargaMaximaExercicio(we.exerciseId)} onChange={(v) => split(i, (e) => { e.sets[j].kg = v })} suffix="kg" label={`Carga da série ${j + 1}`} />
                     <Stepper value={s.reps} step={1} min={LIMITES.reps.min} max={LIMITES.reps.max} onChange={(v) => split(i, (e) => { e.sets[j].reps = Math.round(v) })} label={`Repetições da série ${j + 1}`} />
                     <div className="flex w-[96px] gap-0.5 sm:w-[124px] sm:gap-1">
                       {[0, 1, 2, 3].map((r) => (
@@ -269,9 +275,10 @@ function WorkoutEditor({ w, onClose, workouts }: { w: Workout | null; onClose: (
           )
         })}
         <p className="text-xs text-zinc-500">RIR = repetições que ainda sobravam no tanque. Para hipertrofia, mire 0–3 (Robinson et al., 2024).</p>
-        <div className="flex gap-2">
-          <Button variant="secondary" className="flex-1" onClick={() => setPicker(true)}><Plus size={16} /> Exercício</Button>
-          <Button className="flex-1" onClick={save} disabled={!draft.exercises.length}><Check size={16} /> Salvar treino</Button>
+        <div className="grid grid-cols-2 gap-2">
+          <Button variant="secondary" onClick={() => setPicker(true)}><Plus size={16} /> Exercício</Button>
+          <Button variant="secondary" onClick={() => { salvarRascunho(draft); onClose() }}><Copy size={16} /> Salvar rascunho</Button>
+          <Button className="col-span-2" onClick={save} disabled={!draft.exercises.length}><Check size={16} /> Finalizar treino</Button>
         </div>
         {draft.id && (
           <Button variant="danger" size="sm" className="w-full" onClick={async () => { await db.workouts.delete(draft.id!); apagarRascunho(); onClose() }}><Trash2 size={14} /> Excluir treino</Button>
@@ -288,7 +295,7 @@ function WorkoutEditor({ w, onClose, workouts }: { w: Workout | null; onClose: (
 
 function Divisoes({ profile }: { profile: Profile }) {
   const [dias, setDias] = useState(profile.diasTreino)
-  const recs = useMemo(() => recomendarSplits(dias, profile.experiencia), [dias, profile.experiencia])
+  const recs = useMemo(() => recomendarSplits(dias, profile.experiencia, profile.sexo), [dias, profile.experiencia, profile.sexo])
   const [open, setOpen] = useState<string | undefined>(profile.splitId)
   const ativar = (s: Split) => db.profile.update('me', { splitId: s.id, diasTreino: dias })
   return (
